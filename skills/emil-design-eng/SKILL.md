@@ -616,9 +616,7 @@ When multiple elements enter together, stagger their appearance. Each element an
 
 ```css
 .item {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: fadeIn 300ms var(--ease-out) forwards;
+  animation: fadeIn 300ms var(--ease-out) backwards;
 }
 
 .item:nth-child(1) {
@@ -635,12 +633,14 @@ When multiple elements enter together, stagger their appearance. Each element an
 }
 
 @keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 ```
+
+Use `animation-fill-mode: backwards` (not `forwards` or `both`) when animating into an element's resting state so the transform releases to `none` after completion — persisting an identity transform turns wrappers into containing blocks that trap `position: fixed` descendants.
 
 Keep stagger delays short (30-80ms between items). Long delays make the interface feel slow. Stagger is decorative — never block interaction while stagger animations are playing. For group entrances, follow `../choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 

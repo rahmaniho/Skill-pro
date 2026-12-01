@@ -171,6 +171,8 @@ A browser can hand an animation from the CPU to the GPU mid-flight, and that han
 
 Where it earns its place is an expensive paint, like a large blurred or filtered element. Promote it and keep the layer small; a small layer is cheaper to composite than a full-screen one.
 
+**Containing-block side effect:** Any non-`none` `transform`, `filter`, `backdrop-filter`, `perspective`, or `will-change: transform` turns that element into the containing block for `position: fixed` descendants — so FABs, modals, dropdowns, and sticky composers inside it scroll with the wrapper or clip to its bounds. Never leave `will-change: transform` or an entrance keyframe's `animation-fill-mode: forwards` / `both` on a page or screen wrapper that renders fixed children; use `animation-fill-mode: backwards` so the transform releases to `none` when the entrance finishes, and portal floating UI to `document.body`.
+
 ## Should You Avoid JS Animation?
 
 No. Main-thread animation only suffers when the page is busy during it, which is rare, and now you know how to spot it.

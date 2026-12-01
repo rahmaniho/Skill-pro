@@ -1,1 +1,5 @@
 .DS_Store
+node_modules/
+playground/node_modules/
+playground/dist/
+.vite/

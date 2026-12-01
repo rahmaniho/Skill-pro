@@ -17,7 +17,7 @@ For one-shot entrances (a hero, a personal site intro). Each element carries its
 
 ```css
 .stagger > * {
-  animation: enter 0.6s ease both;
+  animation: enter 0.6s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) backwards;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -39,7 +39,7 @@ For one-shot entrances (a hero, a personal site intro). Each element carries its
 }
 ```
 
-- `both` is required. `backwards` applies the first keyframe during the delay, so later items don't flash their final state before they animate. `forwards` keeps the end state.
+- `backwards` is the right fill mode for entrances whose end state is the element's natural style: it applies the `from` keyframe during `animation-delay` (so delayed items never flash before animating), then releases cleanly to `transform: none` on completion. Avoid `both` or `forwards` on wrappers with transforms — a persisted identity transform creates a containing block that traps `position: fixed` descendants.
 - Omitting `to` makes the keyframe animate to the element's own styles.
 - Changing a custom property on a parent recalculates styles for every descendant. That's fine for a one-shot entrance, but don't drive per-frame values (a drag) through an inherited variable on a large tree.
 

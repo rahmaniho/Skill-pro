@@ -1,72 +1,71 @@
-<a href="https://aiforui.dev/">
-<img width="360" height="202" alt="opengraph-image 2" src="https://github.com/user-attachments/assets/84fca9a6-0b2b-4927-8f48-f3ce194a5c47" />
-</a>
+# Skill-pro — Design Engineering Skills for AI Agents
 
-# Skills For Designers and Engineers
+> Expanded, validated, multi-agent edition built upon [Emil Kowalski's Skills](https://github.com/emilkowalski/skills) (MIT License).
 
-[![skills.sh](https://skills.sh/b/emilkowalski/skills)](https://skills.sh/emilkowalski/skills)
+For designers and engineers who want AI coding agents to build interfaces with **real craft and taste** — crisp motion, optical alignment, resilient layouts, native-grade touch & gestures, accessible surfaces, and multilingual/RTL precision.
 
-For designers and engineers to help them build better user interfaces.
-
-Knowing whether you made a right choice when it comes to animations, or design in general, is hard. These skills aim to help you get to those right decisions faster.
-
-They are based on my years of experience working at companies like Vercel and Linear.
-
-All the skills here are a side-effect of domain-expertise. AI doesn’t replace such expertise, it amplifies what you can get out of it and makes you way better relative to others.
-
-So learn to code, design, or develop expertise in any other field. It’s extremely valuable.
-
-You can stay up to date with my skills here:
-
-[Sign Up To The Newsletter](https://aiforui.dev/newsletter)
+Agents don't have great taste out of the box. They pick `ease-in` for entrances, animate from `scale(0)`, draw heavy solid borders in dark mode, hardcode `left`/`right` in multilingual layouts, and trap `position: fixed` elements inside persisted transforms. **Skill-pro** turns hard-won design-engineering expertise into strict decision gates, exact tokens, recipes, and automated checks.
 
 ## Install
 
+### Skills CLI (`npx skills`)
+
 ```bash
-npx skills@latest add emilkowalski/skills
+npx skills@latest add rahmaniho/Skill-pro
 ```
 
-Or, in Claude Code, install it as a plugin:
+### Claude Code Plugin
 
 ```
-/plugin marketplace add emilkowalski/skills
-/plugin install emil@emilkowalski
+/plugin marketplace add rahmaniho/Skill-pro
+/plugin install skill-pro@skill-pro
 ```
 
-Plugin skills are namespaced, so you call them as `/emil:animate`, `/emil:review-animations`, and so on. Claude still picks them up on its own when your request matches.
+Plugin skills are namespaced as `/skill-pro:animate`, `/skill-pro:review-animations`, `/skill-pro:ask-emil`, and so on, while Claude also loads them automatically when your task matches.
 
-Every skill page at [aiforui.dev/skills](https://aiforui.dev/skills) shows when to use the skill, an example of the result, and prompts to try.
+### Validation & Tooling
 
-## Why use it?
+```bash
+npm run validate         # Verify skill frontmatter, links, router coverage & anti-regressions
+npm run export           # Generate Cursor, GitHub Copilot, Windsurf & AGENTS.md bundles
+npm run playground:dev   # Launch interactive Before/After UI & Motion Playground
+```
 
-Agents don’t have great taste
+## Quick Cheatsheets
 
-I have seen plenty of times that agents don’t pick the right ingredients for an animation. An `ease-in` easing for an enter animation when it’s supposed to be `ease-out` ([here’s why](https://emilkowal.ski/ui/7-practical-animation-tips#4.-choose-the-right-easing)). Or they choose a solid border instead of a semi-transparent shadow for your UIs.
+- **[UI Cheatsheet](./ui-cheatsheet.md)** — Fast symptom → fix lookup for typography, borders, radii, motion, and pluralization.
+- **[Performance Cheatsheet](./performance-cheatsheet.md)** — Fast symptom → fix lookup for jank, layout thrashing, blur, and containing-block traps.
 
-All these small things compound and make your interface either amazing, or just... not that great.
+## Skill Catalog
 
-As explained in [Agents with Taste](https://emilkowal.ski/ui/agents-with-taste), these skills list all the little mistakes agents can potentially make and explain how to fix them.
+### Router & Taste Loop
+- **[ask-emil](./skills/ask-emil/SKILL.md)** — Router over every skill in Skill-pro: describe your situation and get the exact skill or sequence from idea to shipped.
+- **[learn-taste](./skills/learn-taste/SKILL.md)** — Collect every design correction from a session and turn each into a permanent rule (with its *why*) in `DESIGN.md` or a lint check.
 
-This is your shortcut to great interfaces. A shortcut to stand out in a sea of slop.
+### Foundations & References
+- **[emil-design-eng](./skills/emil-design-eng/SKILL.md)** — Core design-engineering philosophy for UI polish, animation decisions, component craft, and invisible details.
+- **[apple-design](./skills/apple-design/SKILL.md)** — Apple's WWDC principles for fluid interfaces, springs, velocity handoff, translucent materials, and typography, translated for the web.
+- **[animation-vocabulary](./skills/animation-vocabulary/SKILL.md)** — Reverse-lookup glossary turning vague motion descriptions into exact technical terms.
 
-## Reference
+### Construction & Prototyping
+- **[prototype](./skills/prototype/SKILL.md)** — Build 3–5 genuinely divergent versions of a UI piece behind a live glass switcher (`PICKER.md`) and promote the winner.
+- **[pick-ui-library](./skills/pick-ui-library/SKILL.md)** — Opinionated curated picks for UI primitives, drawers, command menus, toasts, charts, virtualization, drag-and-drop, and state.
+- **[animate](./skills/animate/SKILL.md)** — Build web animations step by step (frequency gate → purpose → tool → GPU properties → custom curves & duration → interruption → reduced motion) with 14 recipes.
+- **[choreograph](./skills/choreograph/SKILL.md)** — Coordinate multi-element entrances, view swaps, and exits: casting Lead/Support/Decoration/Static roles and avoiding uniform staggers.
+- **[gestures](./skills/gestures/SKILL.md)** — Direct-manipulation drag, swipe, and sheet interactions with 1:1 tracking, rubber-banding, and velocity-seeded release springs.
+- **[animate-expo](./skills/animate-expo/SKILL.md)** — 60/120fps motion for React Native & Expo using Reanimated 4 worklets, Gesture Handler, Expo Router native sheets, and synced haptics.
+- **[ask-sonner](./skills/ask-sonner/SKILL.md)** — Complete setup, styling ladder, and troubleshooting guide for Sonner toasts (`API.md`).
+- **[write-swift](./skills/write-swift/SKILL.md)** — Modern Swift (through Swift 6.4): value types, approachable concurrency (`@concurrent`, main-actor-by-default), `some` vs `any`, `Span`/`InlineArray`, and Swift Testing.
 
-- **[emil-design-eng](https://aiforui.dev/skills/emil-design-eng)** — The main skill that consists of mostly animation, but also some design advice.
-- **[animate](https://aiforui.dev/skills/animate)** — Builds an animation from scratch while choosing the correct curve, duration, properties, and so on.
-- **[animate-expo](https://aiforui.dev/skills/animate-expo)** — The same bar, for React Native and Expo: gestures, sheets, haptics, screen transitions, and keeping motion off the JS thread.
-- **[review-animations](https://aiforui.dev/skills/review-animations)** — Review your animations in a strict way, based on my rules.
-- **[improve-animations](https://aiforui.dev/skills/improve-animations)** — Audit all the animations in your codebase and get prioritized, self-contained plans that any agent can execute.
-- **[find-animation-opportunities](https://aiforui.dev/skills/find-animation-opportunities)** — Search your UI for places that would genuinely benefit from motion, while also telling you what not to animate.
-- **[remove-animations](https://aiforui.dev/skills/remove-animations)** — The opposite of finding opportunities: remove the animations your app doesn't need, think of motion on keyboard shortcuts, fade-ins on every section, and delay on every tooltip in a group.
-- **[choreograph](https://aiforui.dev/skills/choreograph)** — Coordinate several elements that animate together: what leads, what follows, what runs in parallel, and what shouldn't move at all.
-- **[animation-performance](https://aiforui.dev/skills/animation-performance)** — Fix animations that drop frames. It includes lots of subtle issues that most agents miss.
-- **[animation-vocabulary](https://aiforui.dev/skills/animation-vocabulary)** — Get better animations from an AI by telling it exactly what you want by using the right words.
-- **[apple-design](https://aiforui.dev/skills/apple-design)** — Apple’s principles for interface design and fluid motion, distilled from their WWDC design talks and translated for the web.
-- **[gestures](https://aiforui.dev/skills/gestures)** — Build drag, swipe, and sheet interactions that track the finger 1:1, carry the speed of the release, and can be caught mid-animation.
-- **[pick-ui-library](https://aiforui.dev/skills/pick-ui-library)** — Have your agent pick the right library for the task based on libraries I use and trust, instead of letting AI hand-roll a toast component or install an abandoned package.
-- **[prototype](https://aiforui.dev/skills/prototype)** — Build multiple different versions of a UI piece you describe and go through them using a switcher.
-- **[mobile-native](https://aiforui.dev/skills/mobile-native)** — Make your web app feel native on a phone: sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, safe areas, and the rest of the small fixes that separate a website from an app.
-- **[break-ui](https://aiforui.dev/skills/break-ui)** — Try to break the UI you built with worst-case data: long names, unusual emails, one-letter names, huge counts, empty lists, long labels.
-- **[learn-taste](https://aiforui.dev/skills/learn-taste)** — Run it at the end of a session. It collects every design correction you made, including the edits you made yourself, and turns each one into a rule with its reason in your `DESIGN.md`, so the next agent doesn’t make the same mistake.
-- **[ask-emil](https://aiforui.dev/skills/ask-emil)** — Not sure which skill to use? Describe your situation and it points you to the right skill, or the right sequence of them, from idea to shipped.
-- **[ask-sonner](https://aiforui.dev/skills/ask-sonner)** — Your guide to working with [Sonner](https://sonner.emilkowal.ski), my toast library. Contains setup, styling, recipes, and fixes for the most common issues.
+### Review, QA & Upkeep
+- **[review-animations](./skills/review-animations/SKILL.md)** — Strict motion diff review against 10 non-negotiable standards (`STANDARDS.md`) with `Before | After | Why` tables and Block/Approve verdicts.
+- **[improve-animations](./skills/improve-animations/SKILL.md)** — Read-only codebase motion audit (`AUDIT.md`) that emits self-contained execution plans (`PLAN-TEMPLATE.md`) for any agent.
+- **[find-animation-opportunities](./skills/find-animation-opportunities/SKILL.md)** — Restrained search for high-leverage motion seams, paired with explicit rejected candidates.
+- **[remove-animations](./skills/remove-animations/SKILL.md)** — Subtract unneeded motion on keyboard shortcuts, high-frequency UI, and data views while guarding against removal hazards.
+- **[animation-performance](./skills/animation-performance/SKILL.md)** — Diagnose dropped frames inside 16.7ms/8ms budgets: composite-only properties, WAAPI vs rAF, inherited CSS var traps, and containing blocks.
+- **[mobile-native](./skills/mobile-native/SKILL.md)** — Remove every "website in a browser" tell on mobile web: sticky hovers, tap flash, `100dvh`/`100svh`, 16px inputs, safe areas, and `touch-action`.
+- **[break-ui](./skills/break-ui/SKILL.md)** — Adversarial worst-case UI stress testing (`CATALOG.md`) behind a live `Demo / Worst case / Empty / One / 1,000 rows` toggle.
+
+## License & Attribution
+
+MIT License. Originally created by [Emil Kowalski](https://github.com/emilkowalski/skills) and expanded by **Skill-pro**.

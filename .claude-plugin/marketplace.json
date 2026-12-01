@@ -1,15 +1,15 @@
 {
-  "name": "emilkowalski",
-  "description": "Emil Kowalski's skills for designers and engineers.",
+  "name": "skill-pro",
+  "description": "Skill-pro marketplace: Expanded design-engineering skills for designers and engineers.",
   "owner": {
-    "name": "Emil Kowalski",
-    "url": "https://emilkowal.ski"
+    "name": "rahmaniho",
+    "url": "https://github.com/rahmaniho/Skill-pro"
   },
   "plugins": [
     {
-      "name": "emil",
+      "name": "skill-pro",
       "source": "./",
-      "description": "Skills for designers and engineers to build better user interfaces: animation, motion, gestures, polish, and design review."
+      "description": "Design-engineering skills for AI agents — animation, motion, gestures, typography, surfaces & dark mode, optical layout, RTL/i18n, forms, accessibility, Expo, and SwiftUI."
     }
   ]
 }

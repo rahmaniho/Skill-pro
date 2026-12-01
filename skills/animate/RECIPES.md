@@ -173,9 +173,7 @@ For a list or grid the user sees occasionally — not for a list they scroll pas
 
 ```css
 .item {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: fadeIn 300ms var(--ease-out) forwards;
+  animation: fadeIn 300ms var(--ease-out) backwards;
 }
 
 .item:nth-child(2) { animation-delay: 50ms; }
@@ -183,12 +181,14 @@ For a list or grid the user sees occasionally — not for a list they scroll pas
 .item:nth-child(4) { animation-delay: 120ms; }
 
 @keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 ```
+
+Use `backwards` (not `forwards` or `both`) when animating *into* an element's natural resting state: `backwards` holds the `from` keyframe during `animation-delay`, then releases cleanly to `transform: none` when finished. Persisting `transform: translateY(0)` via `forwards`/`both` leaves an identity matrix (`matrix(1, 0, 0, 1, 0, 0)`) that turns the element into a containing block and traps any `position: fixed` descendants (FABs, modals, composers).
 
 Stagger is decorative — it must never block interaction while it plays.
 

@@ -192,6 +192,7 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 | Motion `x`/`y`/`scale` props under load on versions before 14.2 | Upgrade to 14.2+, or a full `transform` string |
 | Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
 | Missing `prefers-reduced-motion` | Gentler variant, not zero |
+| `animation-fill-mode: forwards` / `both` on an entrance wrapper with `transform` | `backwards` (releases to `transform: none` so `position: fixed` descendants aren't trapped) |
 | Everything entering at once | 30–80ms stagger |
 
 ## Output

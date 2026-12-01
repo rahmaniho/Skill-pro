@@ -1,0 +1,22 @@
+name: Validate Skills & Exports
+
+on:
+  push:
+    branches: ["main", "arena/**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate skill frontmatter, links, and consistency
+        run: npm run validate
+      - name: Verify multi-agent exports are up to date
+        run: |
+          if [ -f scripts/export-agents.mjs ]; then
+            npm run export -- --check
+          fi

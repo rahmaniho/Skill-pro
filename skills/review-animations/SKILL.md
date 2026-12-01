@@ -62,6 +62,7 @@ Flag these on sight, hard:
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
+- Entrance keyframes persisting `transform` via `animation-fill-mode: forwards` / `both` on wrappers that host `position: fixed` descendants (use `backwards` so the transform clears to `none`)
 - Symmetric enter/exit timing on a press-and-release or hold interaction
 - Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see `../choreograph/SKILL.md`)
 

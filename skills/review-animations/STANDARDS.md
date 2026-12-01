@@ -151,11 +151,13 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `../choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 
 ```css
-.item { opacity: 0; transform: translateY(8px); animation: fadeIn 300ms var(--ease-out) forwards; }
+.item { animation: fadeIn 300ms var(--ease-out) backwards; }
 .item:nth-child(2) { animation-delay: 50ms; }
 .item:nth-child(3) { animation-delay: 90ms; }
-@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
 ```
+
+Use `backwards` (not `forwards`/`both`) on entrance keyframes so the transform clears to `none` after settling instead of trapping `position: fixed` descendants inside an identity matrix.
 
 ## Accessibility
 

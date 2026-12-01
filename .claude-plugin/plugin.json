@@ -1,19 +1,25 @@
 {
-  "name": "emil",
-  "description": "Skills for designers and engineers to build better user interfaces: animation, motion, gestures, polish, and design review.",
+  "name": "skill-pro",
+  "description": "Skill-pro: Design-engineering skills for AI agents — motion, typography, surfaces, dark mode, optical layout, RTL/i18n, forms, accessibility, Web/Expo/SwiftUI, and adversarial UI testing.",
   "author": {
-    "name": "Emil Kowalski",
-    "url": "https://emilkowal.ski"
+    "name": "Skill-pro (built on Emil Kowalski's skills)",
+    "url": "https://github.com/rahmaniho/Skill-pro"
   },
-  "homepage": "https://aiforui.dev/skills",
-  "repository": "https://github.com/emilkowalski/skills",
+  "homepage": "https://github.com/rahmaniho/Skill-pro",
+  "repository": "https://github.com/rahmaniho/Skill-pro",
   "license": "MIT",
   "keywords": [
-    "design",
+    "skill-pro",
+    "agent-skills",
+    "design-engineering",
     "animation",
     "motion",
     "ui",
-    "design-engineering"
+    "typography",
+    "rtl",
+    "accessibility",
+    "swiftui",
+    "expo"
   ],
   "icon": "./.claude-plugin/icon.png"
 }
