@@ -9,6 +9,17 @@ export default defineConfig({
       '@catalog': path.resolve(__dirname, '../integrations/catalog.json'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) return 'vendor';
+          if (id.includes('integrations/catalog.json')) return 'catalog';
+          if (id.includes('/src/data/')) return 'persian-data';
+        },
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 5173,

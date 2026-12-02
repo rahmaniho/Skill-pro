@@ -1,747 +1,823 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { toFaNum } from '../utils/fa.js';
+import {
+  IconPlay,
+  IconCheck,
+  IconX,
+  IconTrash,
+  IconArrowForward,
+  IconRefresh,
+} from './Icons.jsx';
 
-const DEMO_MEMBERS = [
-  { name: 'Sara Ahmadi', email: 'sara@acme.dev', role: 'Design Engineer', initials: 'SA' },
-  { name: 'Liam Chen', email: 'liam@acme.dev', role: 'Frontend Lead', initials: 'LC' },
-];
-
-const WORST_MEMBERS = [
-  {
-    name: 'Aleksandra Wiśniewska-Kowalczyk',
-    email: 'bartholomew.fitzgerald@northwind-industries-holdings.example.com',
-    role: 'Senior Principal Product Design Engineer, Platform Core',
-    initials: 'AW',
-  },
-  {
-    name: 'نور الهدى عبد الرحمن',
-    email: 'first.last+billing-notifications@sub.region.example.test',
-    role: 'مهندس طراحی رابط کاربری و سیستم‌های چندزبانه',
-    initials: 'ن',
-  },
-];
-
-export function LabsView({ t, isFA }) {
-  // Lab 1: Popover Curve & Origin
-  const [popOpen, setPopOpen] = useState(false);
+export function LabsView({ onOpenSkill }) {
+  // Lab 1: Easing curve + Popover Origin + Slow-Mo
+  const [badOpen, setBadOpen] = useState(false);
+  const [goodOpen, setGoodOpen] = useState(false);
   const [slowMo, setSlowMo] = useState(false);
 
-  // Lab 2: Concentric Radii & Optical Centering
-  const [outerRadius, setOuterRadius] = useState(18);
-  const [pad, setPad] = useState(8);
-  const innerConcentric = Math.max(0, outerRadius - pad);
+  // Lab 2: Concentric radius & optical icon alignment
+  const [outerRadius, setOuterRadius] = useState(20);
+  const [padding, setPadding] = useState(8);
+  const concentricInner = Math.max(0, outerRadius - padding);
 
-  // Lab 3: Break UI Adversarial Data
-  const [dataMode, setDataMode] = useState('worst'); // demo | worst | one | empty
-  const [hardenedCss, setHardenedCss] = useState(true);
+  // Lab 3: Break-UI Stress Test
+  const [stressMode, setStressMode] = useState('worst');
+  const [resilientLayout, setResilientLayout] = useState(true);
 
-  // Lab 4: Zero-Shift Async Button & Hold-to-Confirm
-  const [loadingBad, setLoadingBad] = useState(false);
-  const [loadingGood, setLoadingGood] = useState(false);
-  const [holding, setHolding] = useState(false);
-  const [deletedCount, setDeletedCount] = useState(0);
-  const holdTimerRef = useRef(null);
+  // Lab 4: Forms — Reward Early Punish Late + OTP + Grid-lock Button + Hold-to-Delete
+  const [email, setEmail] = useState('');
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [emailError, setEmailError] = useState('');
+  const [otp, setOtp] = useState('۴۸۱۹');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [deletedItem, setDeletedItem] = useState(false);
+  const [holdTimer, setHoldTimer] = useState(null);
 
-  // Lab 5: RTL Bidirectional & Mirroring
-  const [rtlFixed, setRtlFixed] = useState(true);
+  // Lab 5: RTL BiDi & Icon Mirroring
+  const [useBdi, setUseBdi] = useState(true);
 
-  // Lab 6: Prototype Picker
-  const [variantIdx, setVariantIdx] = useState(0);
+  // Lab 6: Dark Mode Surfaces & Eased Gradients
+  const [goodDarkCard, setGoodDarkCard] = useState(true);
+
+  // Lab 7: Upstream Bug #46 — forwards vs backwards fixed containment
   const [replayKey, setReplayKey] = useState(0);
-  const pickerRef = useRef(null);
-  const [hlStyle, setHlStyle] = useState({ width: 58, x: 4 });
 
-  useEffect(() => {
-    if (!pickerRef.current) return;
-    const btns = pickerRef.current.querySelectorAll('.proto-picker-item[data-variant]');
-    const activeEl = btns[variantIdx];
-    if (activeEl) {
-      setHlStyle({ width: activeEl.offsetWidth, x: activeEl.offsetLeft });
+  // Lab 8: Prototype Variant Switcher (PICKER.md)
+  const [variant, setVariant] = useState(0);
+  const [pickerHidden, setPickerHidden] = useState(false);
+
+  const validateEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+
+  const handleEmailBlur = () => {
+    setEmailTouched(true);
+    if (!email.trim()) {
+      setEmailError('لطفاً نشانی ایمیل کاری خود را وارد نمایید.');
+    } else if (!validateEmail(email)) {
+      setEmailError('ساختار ایمیل معتبر نیست؛ مانند name@company.ir بنویسید.');
+    } else {
+      setEmailError('');
     }
-  }, [variantIdx, isFA]);
+  };
+
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setEmail(val);
+    // Reward early: clear error immediately when valid!
+    if (emailTouched && validateEmail(val)) {
+      setEmailError('');
+    }
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    setEmailTouched(true);
+    if (!validateEmail(email)) {
+      setEmailError('پیش از ارسال دعوت‌نامه، یک ایمیل معتبر وارد کنید.');
+      return;
+    }
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitted(false);
+    setTimeout(() => {
+      setSubmitting(false);
+      setSubmitted(true);
+    }, 900);
+  };
 
   const startHold = () => {
-    setHolding(true);
-    clearTimeout(holdTimerRef.current);
-    holdTimerRef.current = setTimeout(() => {
-      setHolding(false);
-      setDeletedCount((c) => c + 1);
-    }, 1600);
+    if (deletedItem) return;
+    const id = setTimeout(() => {
+      setDeletedItem(true);
+    }, 1000);
+    setHoldTimer(id);
   };
 
   const cancelHold = () => {
-    clearTimeout(holdTimerRef.current);
-    setHolding(false);
+    if (holdTimer) clearTimeout(holdTimer);
+    setHoldTimer(null);
   };
 
-  const triggerLoading = () => {
-    setLoadingBad(true);
-    setLoadingGood(true);
-    setTimeout(() => {
-      setLoadingBad(false);
-      setLoadingGood(false);
-    }, 1300);
-  };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === '1') setVariant(0);
+      if (e.key === '2') setVariant(1);
+      if (e.key === '3') setVariant(2);
+      if (e.key.toLowerCase() === 'r') setPickerHidden((h) => !h);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-  const activeRows =
-    dataMode === 'demo'
-      ? DEMO_MEMBERS
-      : dataMode === 'worst'
-      ? WORST_MEMBERS
-      : dataMode === 'one'
-      ? [DEMO_MEMBERS[0]]
+  const stressRows =
+    stressMode === 'ideal'
+      ? [
+          { name: 'سارا محمدی', role: 'طراح ارشد محصول', amount: '۱۲,۴۰۰,۰۰۰ تومان' },
+          { name: 'امیرحسین رضایی', role: 'مهندس رابط کاربری', amount: '۸,۹۵۰,۰۰۰ تومان' },
+        ]
+      : stressMode === 'worst'
+      ? [
+          {
+            name: 'عبدالرحمن بن محمدرضا طباطبایی بزرگ‌مهر اصفهانی',
+            role: 'سرپرست ارشد زیرساخت بین‌المللی پرداخت‌های فرامرزی (EMEA/MENA-Enterprise-v2026)',
+            amount: '۹۹۹,۸۴۵,۱۲۰,۰۰۰ تومان',
+          },
+          {
+            name: 'آ. ک',
+            role: 'https://checkout.enterprise-gateway.example.ir/webhooks/v4/settlement/9f8c7b6a5d4e3f2a1b0c9d8e7f6a5b4c',
+            amount: '۰ تومان',
+          },
+        ]
+      : stressMode === 'one'
+      ? [{ name: 'نگار فرهادی', role: 'مالک فضای کاری', amount: '۴,۲۰۰,۰۰۰ تومان' }]
       : [];
 
-  const countLabel = hardenedCss
-    ? isFA
-      ? `${new Intl.NumberFormat('fa-IR').format(activeRows.length)} عضو فعال`
-      : `${activeRows.length} ${new Intl.PluralRules('en-US').select(activeRows.length) === 'one' ? 'member' : 'members'}`
-    : `${activeRows.length} members`;
-
   return (
-    <div className="labs-grid">
-      {/* LAB 1: Easing, scale(0) vs scale(0.95), and transform-origin */}
+    <div className="stack-lg">
+      {/* Lab 1: Motion Easing Curve + Trigger-Aware Origin */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۱. منحنی حرکت، scale(0.95) و مبدأ باز شدن پاپ‌اور'
-                : '1. Easing Curve, scale(0.95) & Origin-Aware Popover'}
-            </h2>
+            <h2>۱. منحنی حرکت و مبدأ باز شدن پاپ‌اور (Easing & Trigger Origin)</h2>
             <p>
-              {isFA
-                ? 'مقایسهٔ ease-in 420ms از مرکز با scale(0) در برابر منحنی سفارشی ease-out 180ms از دکمهٔ ماشه.'
-                : 'Compare sluggish ease-in + scale(0) from center vs strong cubic-bezier(0.23, 1, 0.32, 1) + scale(0.95) anchored to the trigger.'}
+              مقایسهٔ مستقیم پاپ‌اور استاندارد اسکیل‌پرو (<bdi>180ms --ease-out</bdi> از گوشهٔ دکمه، شروع از{' '}
+              <bdi>scale(0.95)</bdi>) با ضدالگوی رایج (<bdi>420ms ease-in</bdi> از مرکز و <bdi>scale(0)</bdi>).
             </p>
           </div>
-          <span className="skill-tag">/animate</span>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('animate')}
+          >
+            /animate
+          </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-primary" onClick={() => setPopOpen((o) => !o)}>
-            {popOpen
-              ? isFA
-                ? 'بستن منو'
-                : 'Close Popover'
-              : isFA
-              ? 'باز کردن هر دو منو هم‌زمان'
-              : 'Toggle Both Popovers'}
-          </button>
+        <div className="controls-bar">
           <button
             type="button"
             className="btn"
+            data-active={slowMo}
             onClick={() => setSlowMo((s) => !s)}
-            aria-pressed={slowMo}
           >
-            {slowMo ? '✓ ' : ''}
-            {t.slowMo}
+            {slowMo
+              ? 'حالت صحنه‌آهسته (۴ برابر کندتر): فعال'
+              : 'فعال‌سازی صحنه‌آهسته برای کالبدشکافی فریم‌ها'}
           </button>
         </div>
 
-        <div
-          className="compare-split"
-          style={{
-            '--bad-dur': slowMo ? '1680ms' : '420ms',
-            '--good-dur': slowMo ? '720ms' : '180ms',
-          }}
-        >
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="bad">
-              ✗ {t.badLabel}
-            </span>
-            <code style={{ fontSize: 11.5, color: 'var(--fg-muted)' }} dir="ltr">
-              ease-in · 420ms · scale(0) · center
-            </code>
-            <div className="demo-popover demo-popover-bad" data-open={popOpen}>
-              <strong>{isFA ? 'شروع کند و مصنوعی' : 'Sluggish & comes from nowhere'}</strong>
-              <div style={{ color: 'var(--fg-secondary)', marginTop: 3 }}>
-                {isFA
-                  ? 'از وسط هوا ظاهر می‌شود و با مکث اولیه شروع به حرکت می‌کند.'
-                  : 'Delays initial frames and grows from its middle instead of the button.'}
+        <div className="compare-grid">
+          <div className="compare-pane pane-bad">
+            <div className="pane-badge bad">
+              <IconX size={14} />
+              <span>ضدالگو: ease-in کند + scale(0) + مبدأ وسط</span>
+            </div>
+            <div className="curve-mini-row">
+              <svg viewBox="0 0 100 60" className="bezier-svg" aria-hidden="true">
+                <path d="M8 52 L92 8" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="3 3" fill="none" />
+                <path d="M8 52 C 48 52, 82 32, 92 8" stroke="var(--danger)" strokeWidth="2.5" fill="none" />
+              </svg>
+              <span>شروع مردد و شتاب ناگهانی در انتها؛ حس تأخیر در کلیک.</span>
+            </div>
+            <div className="popover-stage">
+              <button type="button" className="btn" onClick={() => setBadOpen((o) => !o)}>
+                {badOpen ? 'بستن منو' : 'باز کردن منوی غیراستاندارد'}
+              </button>
+              <div
+                className="demo-popover bad-popover"
+                data-open={badOpen}
+                style={{ '--demo-mult': slowMo ? 4 : 1 }}
+              >
+                <div className="popover-item">ویرایش تنظیمات پروژه</div>
+                <div className="popover-item">کپی شناسهٔ یکتا</div>
+                <div className="popover-item danger">بایگانی فضای کاری</div>
               </div>
             </div>
           </div>
 
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="good">
-              ✓ {t.goodLabel}
-            </span>
-            <code style={{ fontSize: 11.5, color: 'var(--fg-muted)' }} dir="ltr">
-              --ease-out · 180ms · scale(0.95) · trigger
-            </code>
-            <div className="demo-popover demo-popover-good" data-open={popOpen}>
-              <strong>{isFA ? 'واکنش آنی و فیزیکی' : 'Instant response & anchored'}</strong>
-              <div style={{ color: 'var(--fg-secondary)', marginTop: 3 }}>
-                {isFA
-                  ? 'بلافاصله از گوشهٔ دکمه باز می‌شود و نرم آرام می‌گیرد.'
-                  : 'Starts fast in frame 1 and scales cleanly from the trigger corner.'}
+          <div className="compare-pane pane-good">
+            <div className="pane-badge good">
+              <IconCheck size={14} />
+              <span>استاندارد اسکیل‌پرو: cubic-bezier(0.23, 1, 0.32, 1)</span>
+            </div>
+            <div className="curve-mini-row">
+              <svg viewBox="0 0 100 60" className="bezier-svg" aria-hidden="true">
+                <path d="M8 52 L92 8" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="3 3" fill="none" />
+                <path d="M8 52 C 26 8, 36 8, 92 8" stroke="var(--success)" strokeWidth="2.5" fill="none" />
+              </svg>
+              <span>پاسخ آنی در فریم اول و فرود نرم در انتها؛ مبدأ دقیقاً روی دکمه.</span>
+            </div>
+            <div className="popover-stage">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setGoodOpen((o) => !o)}
+              >
+                {goodOpen ? 'بستن منو' : 'باز کردن منوی استاندارد'}
+              </button>
+              <div
+                className="demo-popover good-popover"
+                data-open={goodOpen}
+                style={{ '--demo-mult': slowMo ? 4 : 1 }}
+              >
+                <div className="popover-item">ویرایش تنظیمات پروژه</div>
+                <div className="popover-item">کپی شناسهٔ یکتا</div>
+                <div className="popover-item danger">بایگانی فضای کاری</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* LAB 2: Concentric Border Radii & Optical Play Triangle */}
+      {/* Lab 2: Concentric Border Radius & Optical Alignment */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۲. شعاع هم‌مرکز گوشه‌ها و تراز بصری در برابر ریاضی'
-                : '2. Concentric Radii & Optical vs Mathematical Centering'}
-            </h2>
+            <h2>۲. شعاع هم‌مرکز گوشه‌ها و تراز بصری آیکون (Optical Precision)</h2>
             <p>
-              {isFA
-                ? 'قانون طلایی R_inner = max(0, R_outer - padding) و اصلاح بصری +1.5px برای آیکون پخش مثلثی.'
-                : 'Enforce R_inner = max(0, R_outer - padding) on nested frames and nudge asymmetric play glyphs toward their visual centroid.'}
+              فرمول طلایی گوشه‌های تودرتو: <bdi>R_outer = R_inner + padding</bdi>. در کنار آن، جبران گرانیگاه
+              بصری آیکون مثلثی پخش نسبت به مرکز ریاضی دایره.
             </p>
           </div>
-          <span className="skill-tag">/layout-and-optical-alignment</span>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('polish')}
+          >
+            /polish
+          </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 16, marginBottom: 12, flexWrap: 'wrap', fontSize: 12.5 }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span>R_outer: <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{outerRadius}px</strong></span>
+        <div className="controls-bar">
+          <label className="slider-control">
+            <span>شعاع بیرونی: {toFaNum(outerRadius)}px</span>
             <input
               type="range"
-              min="8"
-              max="28"
+              min="12"
+              max="34"
               value={outerRadius}
               onChange={(e) => setOuterRadius(Number(e.target.value))}
             />
           </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span>Padding: <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{pad}px</strong></span>
+          <label className="slider-control">
+            <span>فاصلهٔ داخلی (Padding): {toFaNum(padding)}px</span>
             <input
               type="range"
               min="4"
-              max="16"
-              value={pad}
-              onChange={(e) => setPad(Number(e.target.value))}
+              max="18"
+              value={padding}
+              onChange={(e) => setPadding(Number(e.target.value))}
             />
           </label>
+          <span className="formula-chip">
+            شعاع داخلی هم‌مرکز = {toFaNum(outerRadius)} − {toFaNum(padding)} ={' '}
+            <strong>{toFaNum(concentricInner)}px</strong>
+          </span>
         </div>
 
-        <div className="compare-split">
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="bad">
-              ✗ {isFA ? 'شعاع یکسان + مرکز ریاضی' : 'Same Radius + Math Center'}
-            </span>
-            <div
-              style={{
-                borderRadius: outerRadius,
-                padding: pad,
-                background: 'var(--bg-surface-2)',
-                border: '1px solid var(--border-strong)',
-              }}
-            >
+        <div className="compare-grid">
+          <div className="compare-pane pane-bad">
+            <div className="pane-badge bad">
+              <IconX size={14} />
+              <span>ضدالگو: شعاع یکسان ({toFaNum(outerRadius)}px داخل و خارج) + مرکز ریاضی</span>
+            </div>
+            <div className="concentric-row">
               <div
-                style={{
-                  borderRadius: outerRadius,
-                  padding: '12px',
-                  background: 'var(--accent-soft)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                }}
+                className="outer-shell"
+                style={{ borderRadius: `${outerRadius}px`, padding: `${padding}px` }}
               >
-                <span style={{ fontSize: 12, fontFamily: 'var(--font-mono)' }} dir="ltr">
-                  inner: {outerRadius}px (pinched)
-                </span>
-                <span
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: '50%',
-                    background: 'var(--fg-primary)',
-                    color: 'var(--bg-canvas)',
-                    display: 'grid',
-                    placeItems: 'center',
-                  }}
-                  title="0px offset (looks shifted left)"
-                >
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M3 2.5v11l10-5.5-10-5.5z" />
-                  </svg>
-                </span>
+                <div className="inner-shell" style={{ borderRadius: `${outerRadius}px` }}>
+                  ضخامت ناهماهنگ در کنج‌ها
+                </div>
               </div>
+              <button
+                type="button"
+                className="play-circle"
+                aria-label="پخش با مرکز ریاضی"
+                title="مرکز ریاضی (متمایل به چپ دیده می‌شود)"
+              >
+                <IconPlay size={18} />
+              </button>
             </div>
           </div>
 
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="good">
-              ✓ {isFA ? `هم‌مرکز (${innerConcentric}px) + مرکز بصری` : `Concentric (${innerConcentric}px) + Optical`}
-            </span>
-            <div
-              style={{
-                borderRadius: outerRadius,
-                padding: pad,
-                background: 'var(--bg-surface-2)',
-                border: '1px solid var(--border-strong)',
-              }}
-            >
+          <div className="compare-pane pane-good">
+            <div className="pane-badge good">
+              <IconCheck size={14} />
+              <span>استاندارد: شعاع داخلی هم‌مرکز ({toFaNum(concentricInner)}px) + جبران نوری +۲px</span>
+            </div>
+            <div className="concentric-row">
               <div
-                style={{
-                  borderRadius: innerConcentric,
-                  padding: '12px',
-                  background: 'var(--accent-soft)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                }}
+                className="outer-shell"
+                style={{ borderRadius: `${outerRadius}px`, padding: `${padding}px` }}
               >
-                <span style={{ fontSize: 12, fontFamily: 'var(--font-mono)' }} dir="ltr">
-                  inner: {innerConcentric}px
-                </span>
-                <span
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: '50%',
-                    background: 'var(--fg-primary)',
-                    color: 'var(--bg-canvas)',
-                    display: 'grid',
-                    placeItems: 'center',
-                  }}
-                  title="+1.5px optical nudge"
-                >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    style={{ transform: 'translateX(1.5px)' }}
-                    aria-hidden="true"
-                  >
-                    <path d="M3 2.5v11l10-5.5-10-5.5z" />
-                  </svg>
-                </span>
+                <div className="inner-shell" style={{ borderRadius: `${concentricInner}px` }}>
+                  انحنای کاملاً موازی و چشم‌نواز
+                </div>
               </div>
+              <button
+                type="button"
+                className="play-circle optical"
+                aria-label="پخش با تراز بصری"
+                title="جبران بصری ۲ پیکسل به راست برای تعادل مثلث"
+              >
+                <IconPlay size={18} />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* LAB 3: Break UI Adversarial Worst-Case Toggle */}
+      {/* Lab 3: Adversarial Break-UI Stress Simulator */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۳. تست مخرب دادهٔ واقعی (Demo در برابر Worst-Case)'
-                : '3. Adversarial UI Stress Test (Demo vs Worst-Case Data)'}
-            </h2>
+            <h2>۳. شبیه‌ساز تهاجمی لبه‌های شکنندهٔ چیدمان (Break-UI Stress Test)</h2>
             <p>
-              {isFA
-                ? 'سوییچر دادهٔ واقعی همراه با مقایسهٔ CSS شکننده (آواتار بیضی‌شده و دکمهٔ بیرون‌زده) در برابر CSS مقاوم.'
-                : 'Flip realistic worst-case data while toggling between fragile flex defaults and hardened CSS.'}
+              تزریق نام‌های طولانی فارسی، URLهای بدون فاصله، مبالغ میلیاردی، حالت تک‌آیتم و وضعیت خالی؛ همراه با
+              اعمال قانون طلایی <bdi>min-width: 0</bdi> و <bdi>tabular-nums</bdi>.
             </p>
           </div>
-          <span className="skill-tag">/break-ui</span>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('break-ui')}
+          >
+            /break-ui
+          </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 12 }}>
-          <div className="nav-tabs" role="group" aria-label="Dataset mode">
+        <div className="controls-bar">
+          <div className="segmented">
             {[
-              ['demo', 'Demo'],
-              ['worst', 'Worst case'],
-              ['one', 'One (1)'],
-              ['empty', 'Empty (0)'],
-            ].map(([id, label]) => (
+              { id: 'ideal', label: 'دادهٔ نمایشی تمیز' },
+              { id: 'worst', label: 'بدترین حالت واقعی' },
+              { id: 'one', label: 'تک‌آیتم (۱)' },
+              { id: 'zero', label: 'وضعیت خالی (۰)' },
+            ].map((m) => (
               <button
-                key={id}
+                key={m.id}
                 type="button"
-                className="pill-tab"
-                data-active={dataMode === id}
-                onClick={() => setDataMode(id)}
+                className="seg-btn"
+                data-active={stressMode === m.id}
+                onClick={() => setStressMode(m.id)}
               >
-                {label}
+                {m.label}
               </button>
             ))}
           </div>
 
-          <button type="button" className="btn" onClick={() => setHardenedCss((h) => !h)}>
-            {hardenedCss
-              ? isFA
-                ? '✓ محافظ CSS فعال (کلیک برای شکستن)'
-                : '✓ Hardened CSS On (Click to Break)'
-              : isFA
-              ? '✗ محافظ غیرفعال (آواتار و منو شکست!)'
-              : '✗ Fragile CSS (Broken Layout!)'}
+          <button
+            type="button"
+            className="btn"
+            data-active={resilientLayout}
+            onClick={() => setResilientLayout((r) => !r)}
+          >
+            {resilientLayout
+              ? 'حالت فعلی: مقاوم‌شده با min-width: 0 و اعداد هم‌عرض'
+              : 'حالت فعلی: چیدمان شکنندهٔ معمولی (مشاهدهٔ بیرون‌زدگی)'}
           </button>
         </div>
 
-        <div
-          style={{
-            background: 'var(--bg-recessed)',
-            borderRadius: 12,
-            border: '1px solid var(--border-subtle)',
-            padding: 12,
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              fontSize: 12.5,
-              color: 'var(--fg-secondary)',
-              marginBottom: 8,
-              fontVariantNumeric: 'tabular-nums',
-            }}
-          >
-            <span>{isFA ? 'اعضای تیم' : 'Workspace Members'}</span>
-            <strong>{countLabel}</strong>
-          </div>
-
-          {activeRows.length === 0 ? (
-            <div style={{ padding: '18px 12px', textAlign: 'center', fontSize: 13, color: 'var(--fg-secondary)' }}>
-              {hardenedCss
-                ? isFA
-                  ? 'هیچ عضوی یافت نشد — اولین همکار خود را دعوت کنید.'
-                  : 'No members yet — Invite your first teammate to start collaborating.'
-                : 'No data'}
+        <div className="stress-card" data-resilient={resilientLayout}>
+          {stressRows.length === 0 ? (
+            <div className="empty-state-box">
+              <strong>هنوز هیچ تراکنشی در این دوره ثبت نشده است</strong>
+              <p>با ایجاد اولین صورت‌حساب، گزارش تسویه‌ها در این بخش نمایش داده می‌شود.</p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setStressMode('ideal')}
+              >
+                ایجاد نمونهٔ آزمایشی
+              </button>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {activeRows.map((m, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    alignItems: hardenedCss ? 'flex-start' : 'center',
-                    gap: 10,
-                    padding: '9px 10px',
-                    borderRadius: 9,
-                    background: 'var(--bg-surface-1)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: '50%',
-                      background: 'var(--accent-soft)',
-                      color: 'var(--accent)',
-                      display: 'grid',
-                      placeItems: 'center',
-                      fontWeight: 700,
-                      fontSize: 12,
-                      flexShrink: hardenedCss ? 0 : 1,
-                    }}
-                  >
-                    {m.initials}
-                  </div>
-                  <div style={{ minWidth: hardenedCss ? 0 : 'auto', flex: 1 }}>
-                    <div dir="auto" style={{ fontWeight: 600, fontSize: 13 }}>
-                      {m.name}
-                    </div>
-                    <div
-                      dir="ltr"
-                      style={{
-                        fontSize: 12,
-                        color: 'var(--fg-secondary)',
-                        overflowWrap: hardenedCss ? 'anywhere' : 'normal',
-                        whiteSpace: hardenedCss ? 'normal' : 'nowrap',
-                      }}
-                    >
-                      {m.email}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn"
-                    style={{
-                      minHeight: 28,
-                      paddingInline: 8,
-                      fontSize: 12,
-                      flexShrink: hardenedCss ? 0 : 1,
-                    }}
-                  >
-                    {isFA ? 'مدیریت' : 'Manage'}
-                  </button>
+            stressRows.map((r, idx) => (
+              <div key={idx} className="stress-row">
+                <div className="stress-avatar">{r.name.slice(0, 1)}</div>
+                <div className="stress-meta">
+                  <div className="stress-name">{r.name}</div>
+                  <div className="stress-role">{r.role}</div>
                 </div>
-              ))}
-            </div>
+                <div className="stress-amount">{r.amount}</div>
+              </div>
+            ))
           )}
         </div>
       </section>
 
-      {/* LAB 4: Forms & States — Zero-shift Grid Button + Asymmetric Hold-to-Delete */}
+      {/* Lab 4: Forms, OTP, Grid-Locked Submit & Hold-to-Confirm */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۴. دکمهٔ بدون پرش عرض (Grid 1×1) و نگه‌داشتن نامتقارن برای حذف'
-                : '4. Zero-Shift Async Button & Asymmetric Hold-to-Delete'}
-            </h2>
+            <h2>۴. فرم هوشمند، کد تایید چپ‌به‌راست، دکمهٔ قفل‌شده و حذف ایمن</h2>
             <p>
-              {isFA
-                ? 'حفظ دقیق عرض دکمه هنگام لودینگ + الگوی ۲ ثانیه linear در فشردن و بازگشت ۲۰۰ms ease-out در رهاسازی.'
-                : 'Preserve intrinsic button width via grid-area: 1/1 + blur(2px), and guard destructive clicks with a linear clip-path hold.'}
+              الگوی <em>پاداش زودهنگام، خطای دیرهنگام</em> (نمایش خطا فقط در خروج از فیلد، پاک شدن آنی به محض
+              اصلاح)، قفل ابعاد دکمه با <bdi>grid-area: 1/1</bdi> و الگوی نگه‌داشتن برای حذف.
             </p>
           </div>
-          <span className="skill-tag">/forms-and-states</span>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('forms-and-inputs')}
+          >
+            /forms-and-inputs
+          </button>
         </div>
 
-        <div className="compare-split">
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="bad">
-              ✗ {isFA ? 'پرش عرض دکمه و عناصر کناری' : 'Width Jump on Loading'}
-            </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
-              <button type="button" className="btn btn-primary" onClick={triggerLoading} disabled={loadingBad}>
-                {loadingBad ? <span className="spinner-ring" /> : isFA ? 'ذخیرهٔ تغییرات' : 'Save changes'}
-              </button>
-              <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>
-                {isFA ? '← دکمهٔ کناری تکان می‌خورد' : '← Neighbor shifts!'}
-              </span>
+        <div className="compare-grid">
+          <form className="compare-pane form-lab" onSubmit={handleFormSubmit} noValidate>
+            <div className="form-row-grid">
+              <div>
+                <label htmlFor="demo-email" className="field-label">
+                  نشانی ایمیل همکار
+                </label>
+                <input
+                  id="demo-email"
+                  type="email"
+                  dir="ltr"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="sara@company.ir…"
+                  value={email}
+                  onChange={handleEmailChange}
+                  onBlur={handleEmailBlur}
+                  aria-invalid={Boolean(emailError)}
+                  className="text-input"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="demo-otp" className="field-label">
+                  کد تایید ۴ رقمی (همیشه چپ‌به‌راست)
+                </label>
+                <input
+                  id="demo-otp"
+                  type="text"
+                  dir="ltr"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={4}
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="text-input otp-input"
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="compare-pane">
-            <span className="pane-badge" data-kind="good">
-              ✓ {isFA ? 'ابعاد قفل‌شده + نگه‌داشتن امن' : 'Locked Width + Hold-to-Confirm'}
-            </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
-              <button
-                type="button"
-                className="zero-shift-btn"
-                onClick={triggerLoading}
-                disabled={loadingGood}
-                aria-busy={loadingGood}
-              >
-                <span className="zs-label" data-loading={loadingGood}>
-                  {isFA ? 'ذخیرهٔ تغییرات' : 'Save changes'}
+            <div className="field-feedback" aria-live="polite">
+              {emailError ? (
+                <span className="err-text">{emailError}</span>
+              ) : submitted ? (
+                <span className="ok-text">دعوت‌نامه با موفقیت برای {email} ارسال شد.</span>
+              ) : (
+                <span className="hint-text">
+                  یک ایمیل ناقص بنویسید و از فیلد خارج شوید؛ سپس آن را کامل کنید تا خطا بلافاصله محو شود.
                 </span>
-                <span className="zs-spin" data-loading={loadingGood} aria-hidden="true">
-                  <span className="spinner-ring" />
-                </span>
-              </button>
+              )}
+            </div>
 
+            <button type="submit" className="btn btn-primary grid-lock-btn" aria-busy={submitting}>
+              <span className="btn-label" data-hidden={submitting}>
+                ارسال دعوت‌نامهٔ همکاری
+              </span>
+              <span className="btn-spinner" data-visible={submitting} aria-hidden={!submitting}>
+                <span className="spinner-ring" />
+              </span>
+            </button>
+          </form>
+
+          <div className="compare-pane hold-lab">
+            <div className="field-label">الگوی جایگزین مودال تایید خسته‌کننده (Hold-to-Confirm)</div>
+            <p className="hint-text">
+              دکمهٔ زیر را به مدت ۱ ثانیه نگه دارید. با رها کردن زودتر، نوار با سرعت بالا به عقب برمی‌گردد تا
+              هیچ حذف تصادفی رخ ندهد.
+            </p>
+            {deletedItem ? (
+              <div className="deleted-notice">
+                <span>توکن دسترسی با موفقیت باطل شد.</span>
+                <button type="button" className="btn" onClick={() => setDeletedItem(false)}>
+                  بازگردانی آزمایشی
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
                 className="hold-delete-btn"
-                data-holding={holding}
+                data-holding={Boolean(holdTimer)}
                 onPointerDown={startHold}
                 onPointerUp={cancelHold}
                 onPointerLeave={cancelHold}
                 onPointerCancel={cancelHold}
               >
-                <span>
-                  {isFA ? 'نگه‌دارید تا حذف شود' : 'Hold to delete'} ({deletedCount})
-                </span>
-                <span className="hold-delete-overlay" aria-hidden="true">
-                  {isFA ? 'در حال حذف...' : 'Deleting...'}
+                <span className="hold-fill" aria-hidden="true" />
+                <span className="hold-label">
+                  <IconTrash size={16} />
+                  <span>برای ابطال توکن تولیدی نگه دارید</span>
                 </span>
               </button>
-            </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* LAB 5: RTL Bidirectional Isolation & Smart Mirroring */}
+      {/* Lab 5: RTL BiDi Isolation & Selective Icon Mirroring */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۵. مهندسی RTL، ایزوله‌سازی دوجهته (<bdi>) و آینه‌سازی هوشمند'
-                : '5. Native RTL, Bidirectional <bdi> Isolation & Smart Icon Mirroring'}
-            </h2>
+            <h2>۵. مهندسی راست‌به‌چپ: ایزوله‌سازی متن دوزبانه و آینه‌سازی هوشمند آیکون‌ها</h2>
             <p>
-              {isFA
-                ? 'جلوگیری از به‌هم‌ریختگی ایمیل و تلفن داخل متن فارسی و معکوس نکردن تیک (✓) و آیکون پخش (▶).'
-                : 'Prevent punctuation scrambling on LTR tokens inside Persian/Arabic prose and never mirror checkmarks or media play icons.'}
+              جلوگیری از به‌هم‌ریختگی علائم نگارشی در ترکیب متن فارسی با ایمیل، شماره تلفن و مسیر فایل با تگ{' '}
+              <bdi>&lt;bdi&gt;</bdi> و تفکیک آیکون‌های جهتی از نمادهای جهانی.
             </p>
           </div>
-          <span className="skill-tag">/rtl-and-i18n</span>
-        </div>
-
-        <div style={{ marginBottom: 12 }}>
-          <button type="button" className="btn" onClick={() => setRtlFixed((v) => !v)}>
-            {rtlFixed
-              ? isFA
-                ? '✓ استاندارد Skill-pro فعال (کلیک برای مشاهدهٔ باگ رایج RTL)'
-                : '✓ Skill-pro RTL Active (Click to see naive RTL bug)'
-              : isFA
-              ? '✗ حالت خام بدون <bdi> و با scaleX(-1) کورکورانه'
-              : '✗ Naive RTL (Scrambled Bidi + Backwards Checkmark)'}
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('rtl-and-i18n')}
+          >
+            /rtl-and-i18n
           </button>
         </div>
 
-        <div
-          dir="rtl"
-          lang="fa"
-          style={{
-            background: 'var(--bg-recessed)',
-            borderRadius: 12,
-            border: '1px solid var(--border-subtle)',
-            padding: 14,
-            fontSize: 13.5,
-            letterSpacing: rtlFixed ? 0 : '0.06em',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span
-                style={{
-                  display: 'inline-grid',
-                  placeItems: 'center',
-                  width: 24,
-                  height: 24,
-                  borderRadius: '50%',
-                  background: 'var(--badge-good-bg)',
-                  color: 'var(--badge-good-fg)',
-                  transform: rtlFixed ? 'none' : 'scaleX(-1)',
-                }}
-                title={rtlFixed ? 'Checkmark never mirrors' : 'Bug: Checkmark mirrored backward!'}
-              >
-                ✓
-              </span>
-              <strong>تایید تراکنش و ارسال رسید</strong>
+        <div className="controls-bar">
+          <button
+            type="button"
+            className="btn"
+            data-active={useBdi}
+            onClick={() => setUseBdi((b) => !b)}
+          >
+            {useBdi
+              ? 'حالت فعلی: ایزوله‌شده با <bdi> و dir="ltr" (استاندارد)'
+              : 'حالت فعلی: بدون ایزوله‌سازی (مشاهدهٔ پرش پرانتز و علامت مثبت تلفن)'}
+          </button>
+        </div>
+
+        <div className="compare-grid">
+          <div className={`compare-pane ${useBdi ? 'pane-good' : 'pane-bad'}`}>
+            <div className={`pane-badge ${useBdi ? 'good' : 'bad'}`}>
+              {useBdi ? <IconCheck size={14} /> : <IconX size={14} />}
+              <span>{useBdi ? 'رندر صحیح متن‌های ترکیبی در فارسی' : 'شکست الگوریتم BiDi مرورگر بدون <bdi>'}</span>
             </div>
-            <span
-              style={{
-                fontSize: 12,
-                color: 'var(--fg-secondary)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-              }}
-            >
-              <span>ادامه</span>
-              <span style={{ display: 'inline-block', transform: 'scaleX(-1)' }}>→</span>
-            </span>
+            <div className="bidi-sample-list">
+              {useBdi ? (
+                <>
+                  <p>
+                    فاکتور به نشانی <bdi dir="ltr">billing@skill-pro.ir</bdi> و شمارهٔ{' '}
+                    <bdi dir="ltr">+98 21 8877 6655</bdi> ارسال شد.
+                  </p>
+                  <p>
+                    فایل پیکربندی در مسیر <bdi dir="ltr">skills/rtl-and-i18n/SKILL.md (v2.0)</bdi> ذخیره گردید.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    فاکتور به نشانی billing@skill-pro.ir و شمارهٔ +98 21 8877 6655 ارسال شد.
+                  </p>
+                  <p>
+                    فایل پیکربندی در مسیر skills/rtl-and-i18n/SKILL.md (v2.0) ذخیره گردید.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
 
-          {rtlFixed ? (
-            <p style={{ margin: 0, color: 'var(--fg-secondary)' }}>
-              رسید نسخهٔ <bdi>v2.4.0-rc1</bdi> به آدرس <bdi>dev.team@skill-pro.io!</bdi> و شمارهٔ{' '}
-              <span dir="ltr" style={{ fontFamily: 'var(--font-mono)' }}>
-                +98 21 8877 6655
-              </span>{' '}
-              ارسال شد.
-            </p>
-          ) : (
-            <p style={{ margin: 0, color: 'var(--fg-secondary)' }}>
-              رسید نسخهٔ v2.4.0-rc1! به آدرس dev.team@skill-pro.io! و شمارهٔ +98 21 8877 6655 ارسال شد.
-            </p>
-          )}
+          <div className="compare-pane">
+            <div className="field-label">قانون آینه‌سازی آیکون‌ها در رابط فارسی:</div>
+            <div className="rtl-icon-rules">
+              <div className="rtl-rule-box">
+                <span className="icon-pill">
+                  <IconArrowForward size={17} />
+                </span>
+                <div>
+                  <strong>فلش ادامه / بعد (آینه می‌شود)</strong>
+                  <span>در فارسی جریان حرکت به سمت چپ است.</span>
+                </div>
+              </div>
+              <div className="rtl-rule-box">
+                <span className="icon-pill ok">
+                  <IconCheck size={17} />
+                </span>
+                <div>
+                  <strong>تیک تایید و دکمهٔ پخش (هرگز آینه نمی‌شود!)</strong>
+                  <span>تیک برعکس و مثلث پخش معکوس خطای رایج آماتوری در RTL است.</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* LAB 6: Live Prototype Picker (PICKER.md spec) */}
+      {/* Lab 6: Dark Mode Surface Elevation & Eased Gradients */}
       <section className="surface-card">
-        <div className="lab-header">
+        <div className="section-head">
           <div>
-            <h2>
-              {isFA
-                ? '۶. نوار سوییچر شناور پروتوتایپ (مشخصات دقیق PICKER.md)'
-                : '6. Live Divergent Prototype Switcher (PICKER.md Spec)'}
-            </h2>
+            <h2>۶. سلسله‌مراتب ۴ سطحی تم تاریک و گرادیان منحنی‌دار (Dark Mode & Color Craft)</h2>
             <p>
-              {isFA
-                ? 'تعویض آنی بدون انیمیشن مزاحم روی محتوا (قانون تکرار بالا)، همراه با لغزش شیشه‌ای هایلایت فعال.'
-                : 'Instant variant switching (100+/session frequency rule) paired with a 250ms sliding glass highlight pill.'}
+              در تم تاریک، سایه‌های روشن شبیه مه‌گرفتگی مصنوعی دیده می‌شوند؛ عمق واقعی با پله‌های ظریف روشنایی
+              پس‌زمینه و حاشیهٔ نیمه‌شفاف <bdi>1px</bdi> ساخته می‌شود.
             </p>
           </div>
-          <span className="skill-tag">/prototype</span>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('dark-mode-and-theming')}
+          >
+            /dark-mode-and-theming
+          </button>
         </div>
 
-        <div className="proto-stage-wrap">
-          <div key={`${variantIdx}-${replayKey}`}>
-            {variantIdx === 0 && (
-              <div
-                style={{
-                  padding: '12px 14px',
-                  borderRadius: 8,
-                  background: 'var(--bg-surface-1)',
-                  boxShadow: 'var(--card-shadow)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: 13,
-                }}
-              >
-                <span>
-                  <strong>Quiet</strong> — {isFA ? 'مرز ۱px نیمه‌شفاف برای ابزارهای روزمره' : 'Crisp 1px alpha ring for daily-use tools'}
-                </span>
-                <span style={{ color: 'var(--fg-muted)', fontVariantNumeric: 'tabular-nums' }}>128ms</span>
-              </div>
-            )}
-            {variantIdx === 1 && (
-              <div
-                style={{
-                  padding: '18px 20px',
-                  borderRadius: 14,
-                  background: 'var(--bg-surface-1)',
-                  boxShadow: 'var(--card-shadow)',
-                }}
-              >
-                <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--fg-muted)' }}>
-                  Release 2.0
-                </div>
-                <div style={{ fontSize: 19, fontWeight: 650, letterSpacing: '-0.02em', marginTop: 2 }}>
-                  Editorial — {isFA ? 'تایپوگرافی درشت و فضای تنفس باز' : 'Generous whitespace & display hierarchy'}
-                </div>
-              </div>
-            )}
-            {variantIdx === 2 && (
-              <div
-                style={{
-                  padding: '14px 16px',
-                  borderRadius: 999,
-                  background: 'linear-gradient(135deg, oklch(0.32 0.09 265), oklch(0.26 0.08 300))',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22)',
-                }}
-              >
-                <span style={{ fontWeight: 600, fontSize: 13.5 }}>
-                  ✦ Playful — {isFA ? 'کپسول زنده برای لحظات خاص و اول‌بار' : 'Expressive capsule for rare delight moments'}
-                </span>
-                <span style={{ fontSize: 12, opacity: 0.85 }}>Spring 0.5s</span>
-              </div>
-            )}
+        <div className="controls-bar">
+          <button
+            type="button"
+            className="btn"
+            data-active={goodDarkCard}
+            onClick={() => setGoodDarkCard((g) => !g)}
+          >
+            {goodDarkCard
+              ? 'نمایش فعلی: سیستم ۴ سطحی روشنایی + گرادیان Eased (استاندارد)'
+              : 'نمایش فعلی: مشکی مطلق #000 + سایهٔ سفید + گرادیان خطی دو نقطه‌ای (ضدالگو)'}
+          </button>
+        </div>
+
+        <div className="dark-lab-canvas" data-good={goodDarkCard}>
+          <div className="dark-lab-card">
+            <div className="dark-lab-badge">سطح ۲ — کارت مرتفع</div>
+            <h3>تفکیک نوری تمیز در محیط تاریک</h3>
+            <p>
+              {goodDarkCard
+                ? 'پس‌زمینهٔ خاکستری عمیق (#151821) با حاشیهٔ داخلی rgba(255,255,255,0.08) بدون هیچ هالهٔ سفید مصنوعی.'
+                : 'مشکی خالص (#000000) همراه با box-shadow روشن که باعث پخش‌شدگی کدر و خستگی چشم در OLED می‌شود.'}
+            </p>
+            <div className="dark-lab-elevated">سطح ۳ — المان شناور روی کارت</div>
           </div>
 
-          <nav className="proto-picker" aria-label="Prototype variants" ref={pickerRef}>
-            <span
-              className="proto-picker-highlight"
-              aria-hidden="true"
-              style={{
-                width: `${hlStyle.width}px`,
-                transform: `translateX(${hlStyle.x}px)`,
-              }}
-            />
-            {['Quiet', 'Editorial', 'Playful'].map((label, idx) => (
-              <button
-                key={label}
-                type="button"
-                data-variant={idx}
-                className="proto-picker-item"
-                data-active={variantIdx === idx}
-                aria-current={variantIdx === idx ? 'true' : undefined}
-                onClick={() => setVariantIdx(idx)}
-              >
-                {label}
+          <div className="gradient-compare-box" data-good={goodDarkCard}>
+            <div className="gradient-scrim" />
+            <div className="gradient-caption">
+              <strong>{goodDarkCard ? 'گرادیان ۷ ایستگاهی منحنی‌دار (Scrim نرم)' : 'گرادیان خطی ساده (خط شکست محسوس)'}</strong>
+              <span>تضمین خوانایی متن روی تصاویر پس‌زمینه</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Lab 7: Upstream Bug #46 Fix — position: fixed Trap */}
+      <section className="surface-card">
+        <div className="section-head">
+          <div>
+            <h2>۷. رفع باگ تلهٔ المان‌های شناور در انیمیشن ورود (Upstream Fix #46)</h2>
+            <p>
+              استفاده از <bdi>animation-fill-mode: forwards</bdi> همراه با <bdi>transform</bdi> پس از اتمام
+              انیمیشن، ماتریس همانی را نگه می‌دارد و دکمه‌های <bdi>position: fixed</bdi> داخل آن را هنگام اسکرول
+              گیر می‌اندازد! هر دو کادر زیر را اسکرول کنید:
+            </p>
+          </div>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('animation-performance')}
+          >
+            /animation-performance
+          </button>
+        </div>
+
+        <div className="controls-bar">
+          <button
+            type="button"
+            className="btn btn-with-icon"
+            onClick={() => setReplayKey((k) => k + 1)}
+          >
+            <IconRefresh size={15} />
+            <span>پخش مجدد انیمیشن ورود هر دو کادر</span>
+          </button>
+        </div>
+
+        <div className="compare-grid" key={replayKey}>
+          <div className="compare-pane pane-bad">
+            <div className="pane-badge bad">
+              <IconX size={14} />
+              <span>باگ forwards: دکمهٔ شناور همراه متن اسکرول و ناپدید می‌شود!</span>
+            </div>
+            {/* Simulates how transform on an ancestor traps fixed children */}
+            <div className="scroll-trap-viewport">
+              <div className="scroll-trap-content trapped-transform">
+                <p>این کادر را به پایین اسکرول کنید تا ببینید دکمهٔ شناور پایین به دام افتاده است.</p>
+                <p>خط آزمایشی ۲ — ماتریس همانی transform یک Containing Block جدید ساخته است.</p>
+                <p>خط آزمایشی ۳ — در نتیجه position: fixed دیگر نسبت به پنجرهٔ اصلی سنجیده نمی‌شود.</p>
+                <p>خط آزمایشی ۴ — این دقیقاً باگ گزارش‌شده در مخزن اصلی بود که در اسکیل‌پرو اصلاح شد.</p>
+                <button type="button" className="simulated-fab bad-fab">
+                  دکمهٔ شناور به‌دام‌افتاده
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="compare-pane pane-good">
+            <div className="pane-badge good">
+              <IconCheck size={14} />
+              <span>استاندارد backwards: دکمهٔ شناور هنگام اسکرول کاملاً ثابت می‌ماند</span>
+            </div>
+            <div className="scroll-trap-viewport fixed-anchor-host">
+              <div className="scroll-trap-content clean-backwards">
+                <p>این کادر را به پایین اسکرول کنید؛ دکمهٔ شناور در گوشهٔ کادر کاملاً میخکوب است.</p>
+                <p>خط آزمایشی ۲ — با fill-mode: backwards، پس از پایان انیمیشن مقدار transform برابر none است.</p>
+                <p>خط آزمایشی ۳ — هیچ بلوک مهارکنندهٔ ناخواسته‌ای برای مودال‌ها و نوارهای پایین شکل نمی‌گیرد.</p>
+                <p>خط آزمایشی ۴ — اسکریپت اعتبارسنج اسکیل‌پرو این باگ را به صورت خودکار مسدود می‌کند.</p>
+              </div>
+              <button type="button" className="simulated-fab good-fab">
+                دکمهٔ شناور پایدار ✓
               </button>
-            ))}
-            <span className="proto-picker-divider" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Lab 8: Prototype Variant Switcher (PICKER.md) */}
+      <section className="surface-card">
+        <div className="section-head">
+          <div>
+            <h2>۸. نوار سوییچر شناور اکتشاف طراحی (Prototype Variant Switcher)</h2>
+            <p>
+              پیاده‌سازی زندهٔ الگوی <bdi>/prototype</bdi>: مقایسهٔ ۳ جهت‌گیری کاملاً متمایز طراحی بدون رفرش صفحه
+              (با کلیدهای میانبر کیبورد <kbd>1</kbd>، <kbd>2</kbd>، <kbd>3</kbd> و <kbd>R</kbd>).
+            </p>
+          </div>
+          <button
+            type="button"
+            className="skill-tag skill-tag-btn"
+            dir="ltr"
+            onClick={() => onOpenSkill('prototype')}
+          >
+            /prototype
+          </button>
+        </div>
+
+        <div className="proto-stage">
+          <div className={`proto-card variant-${variant}`}>
+            <div className="proto-eyebrow">
+              {variant === 0
+                ? 'نسخهٔ اول · ابزاری، فشرده و مهندسی'
+                : variant === 1
+                ? 'نسخهٔ دوم · تحریریه، خلوت و تایپوگرافیک'
+                : 'نسخهٔ سوم · جسورانه، گرم و داستان‌محور'}
+            </div>
+            <h3>گزارش سلامت استقرار نسخهٔ ۴.۲</h3>
+            <p>
+              تمامی ۲۸ بستهٔ مهارت و ۶۱ خروجی چندایجنتی بدون هیچ خطایی از ممیزی خودکار عبور کردند و آمادهٔ
+              انتشار در محیط تولید هستند.
+            </p>
+            <div className="proto-stats">
+              <span>تأخیر میانه: ۴۲ میلی‌ثانیه</span>
+              <span>نرخ پایداری: ۹۹.۹۸٪</span>
+            </div>
+          </div>
+
+          {!pickerHidden ? (
+            <div className="floating-picker" role="toolbar" aria-label="سوییچر نسخه‌های طراحی">
+              {[
+                { idx: 0, label: '۱. ابزاری' },
+                { idx: 1, label: '۲. تحریریه' },
+                { idx: 2, label: '۳. جسورانه' },
+              ].map((v) => (
+                <button
+                  key={v.idx}
+                  type="button"
+                  className="picker-pill"
+                  data-active={variant === v.idx}
+                  onClick={() => setVariant(v.idx)}
+                >
+                  {v.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="picker-hide-btn"
+                onClick={() => setPickerHidden(true)}
+                title="پنهان‌سازی نوار (کلید R)"
+              >
+                پنهان (R)
+              </button>
+            </div>
+          ) : (
             <button
               type="button"
-              className="proto-picker-item"
-              aria-label="Replay animation"
-              onClick={() => setReplayKey((k) => k + 1)}
+              className="btn"
+              onClick={() => setPickerHidden(false)}
             >
-              ↻
+              نمایش مجدد نوار سوییچر (یا فشردن کلید R)
             </button>
-          </nav>
+          )}
         </div>
       </section>
     </div>
