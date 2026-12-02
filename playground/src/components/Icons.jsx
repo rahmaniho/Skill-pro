@@ -732,6 +732,63 @@ export function IconChoreo({ size, className }) {
   );
 }
 
+export function IconTicket({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M3 7.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a2.3 2.3 0 0 0 0 4.6v2.2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.2a2.3 2.3 0 0 0 0-4.6V7.5Z" fill="currentColor" fillOpacity="0.16" />
+      <path d="M9.5 6v12" strokeDasharray="2.5 2.5" />
+    </svg>
+  );
+}
+
+export function IconGraduation({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="12 4 22 9 12 14 2 9 12 4" fill="currentColor" fillOpacity="0.22" />
+      <path d="M6 11.2v4.8c0 1.8 2.7 3.3 6 3.3s6-1.5 6-3.3v-4.8" />
+      <path d="M22 9v6" />
+    </svg>
+  );
+}
+
+export function IconHeartPulse({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 20.5s-7.5-4.7-9.2-9.3A5.2 5.2 0 0 1 12 6.8a5.2 5.2 0 0 1 9.2 4.4c-1.7 4.6-9.2 9.3-9.2 9.3Z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M6.5 12.5h2.8l1.4-2.8 2.4 5.2 1.5-2.4h2.9" />
+    </svg>
+  );
+}
+
+export function IconClock({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.15" />
+      <path d="M12 7v5.2l3.4 2" />
+    </svg>
+  );
+}
+
+export function IconSpring({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 12h2.5c1-4.5 2.5-4.5 3.5 0s2.5 4.5 3.5 0 2.5-4.5 3.5 0H20" />
+      <circle cx="4" cy="12" r="1.6" fill="currentColor" />
+      <circle cx="20" cy="12" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconFileText({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M6 3h8.5L19 7.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="currentColor" fillOpacity="0.16" />
+      <path d="M14 3v5h5" />
+      <path d="M8 12h8M8 16h5.5" />
+    </svg>
+  );
+}
+
 export function getSkillIconComponent(skillName) {
   switch (skillName) {
     case 'accessibility-craft':

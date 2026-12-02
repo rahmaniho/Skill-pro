@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SKILLS_FA } from '../data/skillsFa.js';
 import { toFaNum } from '../utils/fa.js';
 import {
@@ -12,9 +12,11 @@ import {
   IconCode,
   IconSmartphone,
   IconMotion,
+  IconFileText,
   getSkillIconComponent,
   getSkillTone,
 } from './Icons.jsx';
+import { DesignSystemGenerator } from './DesignSystemGenerator.jsx';
 
 const AGENT_TARGETS = [
   {
@@ -97,7 +99,12 @@ const FORMAT_OPTIONS = [
   },
 ];
 
-export function InstallView({ catalog, onNotify }) {
+export function InstallView({ catalog, onNotify, initialSubTab = 'rules' }) {
+  const [subTab, setSubTab] = useState(initialSubTab);
+
+  useEffect(() => {
+    if (initialSubTab) setSubTab(initialSubTab);
+  }, [initialSubTab]);
   const [copiedId, setCopiedId] = useState(null);
   const [selectedSkills, setSelectedSkills] = useState(() => [
     'emil-design-eng',
@@ -242,6 +249,43 @@ export function InstallView({ catalog, onNotify }) {
 
   return (
     <div className="stack-lg">
+      {/* Sub-workspace option cards: AI Rule-Pack vs DESIGN.md System Builder */}
+      <div className="glass-options-grid two-col">
+        <button
+          type="button"
+          className="glass-option-card"
+          data-active={subTab === 'rules'}
+          onClick={() => setSubTab('rules')}
+        >
+          <IconBadge tone="rose" size="sm">
+            <IconDownload size={16} />
+          </IconBadge>
+          <div className="glass-option-body">
+            <strong>سازندهٔ بستهٔ قوانین ایجنت‌ها (AGENTS.md / Cursor / CLI)</strong>
+            <span>انتخاب از میان ۲۸ مهارت مهندسی رابط کاربری و دریافت خروجی آماده برای هوش مصنوعی</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          className="glass-option-card"
+          data-active={subTab === 'design-md'}
+          onClick={() => setSubTab('design-md')}
+        >
+          <IconBadge tone="cyan" size="sm">
+            <IconFileText size={16} />
+          </IconBadge>
+          <div className="glass-option-body">
+            <strong>طراح سیستم دیزاین پروژه (DESIGN.md + tokens.css)</strong>
+            <span>تولید سند هویت بصری و متغیرهای CSS پروژه با رنگ برند، فونت و هندسهٔ دلخواه</span>
+          </div>
+        </button>
+      </div>
+
+      {subTab === 'design-md' ? (
+        <DesignSystemGenerator onNotify={onNotify} />
+      ) : (
+        <>
       {/* Interactive Custom Rule-Pack Builder */}
       <section className="surface-card stack-md">
         <div className="section-head">
@@ -408,6 +452,8 @@ export function InstallView({ catalog, onNotify }) {
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

@@ -125,6 +125,42 @@ export const LIVE_TEMPLATES = [
     aiPrompt:
       'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-states، /rtl-and-i18n و /mobile-native)، یک فرم ورود دو مرحله‌ای فارسی با فیلد موبایل ۱۶ پیکسلی (ضد زوم خودکار iOS) و کد تایید OTP چپ‌به‌راست بساز.',
   },
+  {
+    id: 'helpdesk-crm',
+    tone: 'amber',
+    title: 'پنل تیکتینگ و پشتیبانی مشتریان',
+    shortDesc: 'فیلتر اولویت تیکت‌ها، مشاهدهٔ رشته گفتگو، ارسال پاسخ آنی و بستن تیکت',
+    badge: 'جدید · CRM',
+    usageHint:
+      'روی یکی از تیکت‌های لیست کلیک کنید تا گفتگوی مشتری باز شود، پاسخ خودتان را ارسال نمایید یا با دکمهٔ بالا وضعیت تیکت را به «حل‌شده ✓» تغییر دهید.',
+    skillsUsed: ['forms-and-states', 'layout-and-optical-alignment', 'rtl-and-i18n', 'ask-sonner'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-states، /layout-and-optical-alignment و /rtl-and-i18n)، یک پنل تیکتینگ و پشتیبانی مشتریان شیشه‌ای و موبایل‌فرندلی با فیلتر وضعیت، نمایش گفتگوی دوطرفه و پاسخ سریع بساز.',
+  },
+  {
+    id: 'lms-course-player',
+    tone: 'violet',
+    title: 'پلتفرم آموزش آنلاین و پلیر دوره',
+    shortDesc: 'پخش‌کنندهٔ جلسه، سرفصل‌های تیک‌خور، نوار پیشرفت دوره و دفترچه یادداشت',
+    badge: 'جدید · آموزشی',
+    usageHint:
+      'بین جلسات دوره جابه‌جا شوید، جلسات را «تکمیل‌شده» علامت بزنید تا درصد پیشرفت دوره در لحظه محاسبه شود و در تب یادداشت‌ها نکتهٔ شخصی ثبت کنید.',
+    skillsUsed: ['choreograph', 'typography-craft', 'surfaces-and-dark-mode', 'mobile-native'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/choreograph، /typography-craft و /surfaces-and-dark-mode)، یک صفحهٔ پلیر دورهٔ آموزشی آنلاین فارسی با نوار پیشرفت هم‌عرض (tabular-nums)، لیست جلسات تعاملی و بخش یادداشت‌برداری دانشجو بساز.',
+  },
+  {
+    id: 'wellness-tracker',
+    tone: 'rose',
+    title: 'عادت‌ساز روزانه و تایمر پومودورو',
+    shortDesc: 'تایمر زندهٔ تمرکز ۲۵ دقیقه‌ای، شمارندهٔ آب روزانه و پیگیری عادت‌ها',
+    badge: 'جدید · سلامت و تمرکز',
+    usageHint:
+      'تایمر پومودورو را روشن کنید تا ثانیه‌شمار زنده با اعداد بدون پرش (tabular-nums) کار کند، عادت‌های امروز را تیک بزنید و تعداد لیوان آب را تغییر دهید.',
+    skillsUsed: ['apple-design', 'typography-craft', 'gestures', 'animate'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/apple-design، /typography-craft و /animate)، یک وب‌اپلیکیشن شیشه‌ای عادت‌ساز و تایمر تمرکز پومودورو با ثانیه‌شمار بدون لرزش (tabular-nums)، دکمه‌های لمسی با بازخورد فشاری و کارت‌های پیشرفت روزانه بساز.',
+  },
 ];
 
 export function buildStandaloneTemplateHtml(
@@ -488,6 +524,49 @@ export function buildStandaloneTemplateHtml(
 </html>`;
 }
 
+const TEMPLATE_REACT_PRESETS = {
+  'glass-os-dashboard': {
+    kpi1: ['صحنهٔ نوری فعال', 'شفق قطبی'],
+    kpi2: ['اشباع شیشه', '۱۷۵٪'],
+    kpi3: ['نرخ فریم', '۱۲۰ fps'],
+    rows: [
+      { id: 1, title: 'ماژول تمرکز عمیق و حذف نویز', status: 'active', meta: 'روشن ●' },
+      { id: 2, title: 'همگام‌سازی ابری رمزنگاری‌شده', status: 'active', meta: 'متصل ✓' },
+      { id: 3, title: 'پروفایل صدای فضایی سه‌بعدی', status: 'pending', meta: 'آماده به کار' },
+    ],
+  },
+  'helpdesk-crm': {
+    kpi1: ['تیکت‌های باز', '۴ مورد'],
+    kpi2: ['میانگین پاسخگویی', '۶ دقیقه'],
+    kpi3: ['رضایت مشتریان', '۹۸.۶٪'],
+    rows: [
+      { id: 1, title: 'عدم دریافت پیامک تایید در اپ موبایل', status: 'pending', meta: 'فوری · #۴۰۹۲' },
+      { id: 2, title: 'درخواست ارتقای پلن سازمانی ۵۰ کاربره', status: 'active', meta: 'پاسخ داده شد' },
+      { id: 3, title: 'راهنمای اتصال وب‌هوک درگاه پرداخت', status: 'active', meta: 'حل‌شده ✓' },
+    ],
+  },
+  'lms-course-player': {
+    kpi1: ['پیشرفت دوره', '۷۵٪'],
+    kpi2: ['جلسات تکمیل‌شده', '۹ از ۱۲'],
+    kpi3: ['مدت کل دوره', '۸ ساعت و ۴۰ دقیقه'],
+    rows: [
+      { id: 1, title: 'فصل ۱: معماری سیستم‌های شیشه‌ای (Glassmorphism)', status: 'active', meta: 'تکمیل شد ✓' },
+      { id: 2, title: 'فصل ۲: منحنی‌های حرکتی زیر ۳۰۰ میلی‌ثانیه', status: 'active', meta: 'تکمیل شد ✓' },
+      { id: 3, title: 'فصل ۳: مهندسی راست‌به‌چپ و اعداد هم‌عرض', status: 'pending', meta: 'در حال پخش ▶' },
+    ],
+  },
+  'wellness-tracker': {
+    kpi1: ['تایمر تمرکز امروز', '۴ نشست پومودورو'],
+    kpi2: ['آبرسانی روزانه', '۶ از ۸ لیوان'],
+    kpi3: ['پیوستگی عادت‌ها', '۱۴ روز متوالی'],
+    rows: [
+      { id: 1, title: '۲۵ دقیقه کدنویسی عمیق بدون اعلان', status: 'active', meta: 'انجام شد ✓' },
+      { id: 2, title: 'پیاده‌روی عصرگاهی ۳۰ دقیقه‌ای', status: 'pending', meta: 'در برنامهٔ امروز' },
+      { id: 3, title: 'مطالعهٔ ۲۰ صفحه کتاب تخصصی', status: 'active', meta: 'انجام شد ✓' },
+    ],
+  },
+};
+
 export function buildReactComponentCode(
   templateId,
   { brandName = 'اسکیل‌پرو', accent = '#5c7cfa', outerRadius = 16 } = {}
@@ -495,31 +574,59 @@ export function buildReactComponentCode(
   const safeBrand = brandName.trim() || 'اسکیل‌پرو';
   const innerRadius = Math.max(6, outerRadius - 6);
   const tpl = LIVE_TEMPLATES.find((t) => t.id === templateId) || LIVE_TEMPLATES[0];
+  const preset = TEMPLATE_REACT_PRESETS[templateId] || {
+    kpi1: ['شاخص کلیدی اول', '۱۴۸,۵۰۰,۰۰۰ تومان'],
+    kpi2: ['کاربران فعال', '۱,۲۸۴ نفر'],
+    kpi3: ['پایداری سرویس', '۹۹.۹٪'],
+    rows: [
+      { id: 1, title: `رکورد فعال اول در ${safeBrand}`, status: 'active', meta: 'تاییدشده ✓' },
+      { id: 2, title: `رکورد در جریان دوم در ${safeBrand}`, status: 'pending', meta: 'در حال بررسی' },
+    ],
+  };
 
   return `import React, { useState } from 'react';
 
 /**
- * ${tpl.title} — تولیدشده توسط استودیو اسکیل‌پرو
- * استانداردها: حرکت زیر ۳۰۰ms، گوشه‌های هم‌مرکز (${outerRadius}px / ${innerRadius}px)، اعداد tabular-nums و موبایل‌فرندلی
+ * ${tpl.title} — تولیدشده توسط استودیو اسکیل‌پرو (نسخهٔ شیشه‌ای Glass v6)
+ * مهارت‌های اعمال‌شده: ${tpl.skillsUsed.map((s) => '/' + s).join(' · ')}
+ * استانداردها: گوشه‌های هم‌مرکز (${outerRadius}px / ${innerRadius}px)، اعداد tabular-nums،
+ *              سطوح شیشه‌ای مات با پشتیبانی از prefers-reduced-transparency و موبایل‌فرندلی
  */
-export default function SkillProTemplate() {
-  const [items, setItems] = useState([
-    { id: 1, title: 'رکورد نمونه اول — ${safeBrand}', value: '۱۲,۵۰۰,۰۰۰ تومان' },
-    { id: 2, title: 'رکورد نمونه دوم — ${safeBrand}', value: '۶,۸۰۰,۰۰۰ تومان' },
-  ]);
+export default function SkillProGlassApp() {
+  const [filter, setFilter] = useState('all');
   const [input, setInput] = useState('');
+  const [items, setItems] = useState(${JSON.stringify(preset.rows, null, 4)});
+
+  const visibleItems = items.filter((item) => filter === 'all' || item.status === filter);
 
   const addItem = (e) => {
     e.preventDefault();
     if (!input.trim()) return;
-    setItems((prev) => [{ id: Date.now(), title: input.trim(), value: 'ثبت جدید' }, ...prev]);
+    setItems((prev) => [
+      { id: Date.now(), title: input.trim(), status: 'active', meta: 'ثبت جدید ✓' },
+      ...prev,
+    ]);
     setInput('');
+  };
+
+  const toggleStatus = (id) => {
+    setItems((prev) =>
+      prev.map((it) =>
+        it.id === id
+          ? {
+              ...it,
+              status: it.status === 'active' ? 'pending' : 'active',
+              meta: it.status === 'active' ? 'در انتظار' : 'تکمیل شد ✓',
+            }
+          : it
+      )
+    );
   };
 
   return (
     <div
       dir="rtl"
-      className="relative min-h-dvh overflow-hidden bg-[#070b14] text-slate-100 p-4 md:p-8 font-sans"
+      className="relative min-h-dvh overflow-hidden bg-[#070b14] text-slate-100 p-4 md:p-8 font-sans tabular-nums"
       style={{ '--accent': '${accent}' }}
     >
       {/* گوی‌های نوری پس‌زمینه برای شکست نور واقعی در سطوح شیشه‌ای (Glassmorphism Aurora) */}
@@ -534,6 +641,7 @@ export default function SkillProTemplate() {
       />
 
       <div className="relative z-10 max-w-4xl mx-auto space-y-4">
+        {/* هدر شیشه‌ای با فرم افزودن سریع */}
         <header
           className="backdrop-blur-xl bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] p-5 flex flex-wrap items-center justify-between gap-3"
           style={{ borderRadius: '${outerRadius}px' }}
@@ -562,22 +670,71 @@ export default function SkillProTemplate() {
           </form>
         </header>
 
-        <section
-          className="backdrop-blur-xl bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-5 space-y-2 tabular-nums"
-          style={{ borderRadius: '${outerRadius}px' }}
-        >
-          {items.map((item) => (
+        {/* کارت‌های شاخص کلیدی هم‌عرض (KPI Grid) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            ['${preset.kpi1[0]}', '${preset.kpi1[1]}'],
+            ['${preset.kpi2[0]}', '${preset.kpi2[1]}'],
+            ['${preset.kpi3[0]}', '${preset.kpi3[1]}'],
+          ].map(([label, val]) => (
             <div
-              key={item.id}
-              className="flex items-center justify-between gap-3 p-3.5 bg-white/[0.05] border border-white/10"
-              style={{ borderRadius: '${innerRadius}px' }}
+              key={label}
+              className="backdrop-blur-xl bg-white/[0.06] border border-white/15 p-4"
+              style={{ borderRadius: '${outerRadius}px' }}
             >
-              <strong className="text-sm">{item.title}</strong>
-              <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
-                {item.value}
-              </span>
+              <span className="text-xs text-slate-400">{label}</span>
+              <strong className="block text-lg font-extrabold mt-1" style={{ color: 'var(--accent)' }}>
+                {val}
+              </strong>
             </div>
           ))}
+        </div>
+
+        {/* لیست تعاملی با فیلتر وضعیت */}
+        <section
+          className="backdrop-blur-xl bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-5 space-y-3"
+          style={{ borderRadius: '${outerRadius}px' }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <strong className="text-sm">مدیریت رکوردها ({visibleItems.length})</strong>
+            <div className="flex gap-1.5">
+              {[
+                ['all', 'همه'],
+                ['active', 'فعال / تکمیل'],
+                ['pending', 'در انتظار'],
+              ].map(([id, lbl]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setFilter(id)}
+                  className="min-h-9 px-3 text-xs font-bold border border-white/15 transition-colors"
+                  style={{
+                    borderRadius: '${innerRadius}px',
+                    background: filter === id ? 'var(--accent)' : 'rgba(255,255,255,0.05)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            {visibleItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => toggleStatus(item.id)}
+                className="w-full text-right flex items-center justify-between gap-3 p-3.5 bg-white/[0.05] border border-white/10 transition-transform duration-150 active:scale-[0.99]"
+                style={{ borderRadius: '${innerRadius}px' }}
+              >
+                <strong className="text-sm">{item.title}</strong>
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/10" style={{ color: 'var(--accent)' }}>
+                  {item.meta}
+                </span>
+              </button>
+            ))}
+          </div>
         </section>
       </div>
     </div>

@@ -40,6 +40,11 @@ import {
   IconX,
   IconPrism,
   IconWand,
+  IconTicket,
+  IconGraduation,
+  IconHeartPulse,
+  IconClock,
+  IconPlay,
 } from './Icons.jsx';
 
 function getTemplateIcon(id) {
@@ -62,6 +67,12 @@ function getTemplateIcon(id) {
       return IconLayers;
     case 'auth-otp':
       return IconLock;
+    case 'helpdesk-crm':
+      return IconTicket;
+    case 'lms-course-player':
+      return IconGraduation;
+    case 'wellness-tracker':
+      return IconHeartPulse;
     default:
       return IconSparkles;
   }
@@ -1292,10 +1303,411 @@ function AuthOtpLiveApp({ brand }) {
 }
 
 /* ============================================================================
-   Main Studio View: 8 Live Templates + Brand Customizer + Mobile-First Controls
+   9. NEW: Helpdesk & Customer Support Ticketing CRM Live App
    ============================================================================ */
-export function TemplateStudioView({ onOpenSkill }) {
-  const [activeTemplateId, setActiveTemplateId] = useState(LIVE_TEMPLATES[0].id);
+function HelpdeskLiveApp({ brand }) {
+  const [filter, setFilter] = useState('all'); // 'all' | 'open' | 'resolved'
+  const [selectedId, setSelectedId] = useState(101);
+  const [replyText, setReplyText] = useState('');
+  const [tickets, setTickets] = useState([
+    {
+      id: 101,
+      customer: 'مهسا کاظمی',
+      subject: 'عدم همگام‌سازی فاکتور ماهانه در پنل سازمانی',
+      priority: 'فوری',
+      status: 'open',
+      messages: [
+        { from: 'customer', text: 'سلام وقت بخیر، فاکتور آذرماه ما هنوز در بخش مالی نمایش داده نشده است.' },
+        { from: 'agent', text: `سلام خانم کاظمی عزیز؛ واحد مالی ${brand} در حال بررسی تراکنش شماست.` },
+      ],
+    },
+    {
+      id: 102,
+      customer: 'کیوان شریفی',
+      subject: 'درخواست کلید API اختصاصی برای وب‌هوک',
+      priority: 'عادی',
+      status: 'open',
+      messages: [
+        { from: 'customer', text: 'لطفاً دسترسی محیط Sandbox را برای تیم فنی ما فعال بفرمایید.' },
+      ],
+    },
+    {
+      id: 103,
+      customer: 'الناز رحیمی',
+      subject: 'تایید ارتقای اشتراک سالانهٔ ۲۰ کاربره',
+      priority: 'عادی',
+      status: 'resolved',
+      messages: [
+        { from: 'customer', text: 'پرداخت انجام شد، ممنون از سرعت پشتیبانی عالی شما!' },
+      ],
+    },
+  ]);
+
+  const visible = tickets.filter((t) => filter === 'all' || t.status === filter);
+  const activeTicket = tickets.find((t) => t.id === selectedId) || visible[0] || tickets[0];
+
+  const sendReply = (e) => {
+    e.preventDefault();
+    if (!replyText.trim() || !activeTicket) return;
+    setTickets((prev) =>
+      prev.map((t) =>
+        t.id === activeTicket.id
+          ? { ...t, messages: [...t.messages, { from: 'agent', text: replyText.trim() }] }
+          : t
+      )
+    );
+    setReplyText('');
+  };
+
+  const toggleResolved = (id) => {
+    setTickets((prev) =>
+      prev.map((t) =>
+        t.id === id ? { ...t, status: t.status === 'resolved' ? 'open' : 'resolved' } : t
+      )
+    );
+  };
+
+  return (
+    <div className="tpl-app">
+      <div className="tpl-gos-header tpl-gos-panel">
+        <div className="tpl-brand-row">
+          <IconBadge tone="amber" size="sm">
+            <IconTicket size={18} />
+          </IconBadge>
+          <div>
+            <strong>مرکز پشتیبانی و تیکتینگ {brand}</strong>
+            <span className="tpl-muted">پاسخگویی زنده، اولویت‌بندی و مدیریت رضایت مشتریان</span>
+          </div>
+        </div>
+        <div className="tpl-seg">
+          {[
+            { id: 'all', label: `همه (${toFaNum(tickets.length)})` },
+            { id: 'open', label: `باز (${toFaNum(tickets.filter((t) => t.status === 'open').length)})` },
+            { id: 'resolved', label: 'حل‌شده ✓' },
+          ].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className="tpl-seg-btn"
+              data-active={filter === f.id}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="tpl-main-split">
+        <div className="tpl-subcard tpl-stack">
+          <strong>فهرست تیکت‌ها (برای مشاهده کلیک کنید)</strong>
+          {visible.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className="tpl-select-box"
+              data-active={activeTicket?.id === t.id}
+              onClick={() => setSelectedId(t.id)}
+            >
+              <div className="tpl-row-between" style={{ width: '100%' }}>
+                <strong>
+                  #{toFaNum(t.id)} · {t.customer}
+                </strong>
+                <span className={t.status === 'resolved' ? 'tpl-pill-ok' : 'tpl-pill-warn'}>
+                  {t.status === 'resolved' ? 'حل‌شده ✓' : t.priority}
+                </span>
+              </div>
+              <span>{t.subject}</span>
+            </button>
+          ))}
+        </div>
+
+        {activeTicket && (
+          <div className="tpl-subcard tpl-stack">
+            <div className="tpl-row-between">
+              <strong>{activeTicket.subject}</strong>
+              <button
+                type="button"
+                className="tpl-btn"
+                onClick={() => toggleResolved(activeTicket.id)}
+              >
+                {activeTicket.status === 'resolved' ? 'بازگشایی تیکت' : 'علامت به‌عنوان حل‌شده ✓'}
+              </button>
+            </div>
+
+            <div className="tpl-chat-feed">
+              {activeTicket.messages.map((m, idx) => (
+                <div key={idx} className={`tpl-bubble ${m.from === 'agent' ? 'user' : 'assistant'}`}>
+                  <small style={{ display: 'block', opacity: 0.78, marginBottom: 3 }}>
+                    {m.from === 'agent' ? `پشتیبان ${brand}` : activeTicket.customer}
+                  </small>
+                  {m.text}
+                </div>
+              ))}
+            </div>
+
+            <form className="tpl-chat-bar" onSubmit={sendReply}>
+              <input
+                className="tpl-input"
+                placeholder="پاسخ رسمی پشتیبانی را بنویسید..."
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+              />
+              <button type="submit" className="tpl-btn tpl-btn-primary">
+                <IconSend size={15} />
+                <span>ارسال پاسخ</span>
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   10. NEW: Online Course & LMS Video Player Live App
+   ============================================================================ */
+function LmsCourseLiveApp({ brand }) {
+  const [activeLessonId, setActiveLessonId] = useState(2);
+  const [doneIds, setDoneIds] = useState([1, 2]);
+  const [noteInput, setNoteInput] = useState('');
+  const [notes, setNotes] = useState([
+    'نکتهٔ جلسه ۱: همیشه برای انیمیشن منوها از --ease-out زیر ۲۰۰ میلی‌ثانیه استفاده شود.',
+  ]);
+
+  const lessons = [
+    { id: 1, title: '۱. مبانی هندسهٔ شیشه‌ای و کنتراست خوانا', dur: '۱۲:۴۰', summary: 'تنظیم اصولی backdrop-filter، لبهٔ بازتابی ۱ پیکسلی و تست کنتراست.' },
+    { id: 2, title: '۲. فرمول طلایی گوشه‌های هم‌مرکز تودرتو', dur: '۱۶:۱۵', summary: 'محاسبهٔ شعاع کارت بیرونی و دکمهٔ داخلی بدون شکستگی بصری.' },
+    { id: 3, title: '۳. معماری راست‌به‌چپ فارسی و اعداد هم‌عرض', dur: '۱۹:۰۰', summary: 'کاربرد ویژگی‌های منطقی CSS، ایزوله‌سازی <bdi> و tabular-nums.' },
+    { id: 4, title: '۴. بهینه‌سازی ۶۰ و ۱۲۰ فریم در موبایل', dur: '۱۴:۲۰', summary: 'اجرای انیمیشن روی ترد Compositor و پرهیز از پرش چیدمان.' },
+  ];
+
+  const currentLesson = lessons.find((l) => l.id === activeLessonId) || lessons[0];
+  const pct = Math.round((doneIds.length / lessons.length) * 100);
+
+  const toggleLessonDone = (id) => {
+    setDoneIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const addNote = (e) => {
+    e.preventDefault();
+    if (!noteInput.trim()) return;
+    setNotes((prev) => [noteInput.trim(), ...prev]);
+    setNoteInput('');
+  };
+
+  return (
+    <div className="tpl-app">
+      <div className="tpl-gos-header tpl-gos-panel">
+        <div className="tpl-brand-row">
+          <IconBadge tone="violet" size="sm">
+            <IconGraduation size={18} />
+          </IconBadge>
+          <div>
+            <strong>آکادمی تخصصی {brand}</strong>
+            <span className="tpl-muted">دورهٔ جامع مهندسی رابط کاربری مدرن و سیستم دیزاین</span>
+          </div>
+        </div>
+        <span className="tpl-pill-ok">پیشرفت شما: {toFaNum(pct)}٪</span>
+      </div>
+
+      <div className="progress-track">
+        <div className="progress-fill" style={{ width: `${pct}%` }} />
+      </div>
+
+      <div className="tpl-main-split">
+        <div className="tpl-subcard tpl-stack">
+          <div className="tpl-video-stage">
+            <button
+              type="button"
+              className="play-circle optical"
+              onClick={() => toggleLessonDone(currentLesson.id)}
+              title="پخش / ثبت تکمیل این جلسه"
+            >
+              <IconPlay size={18} />
+            </button>
+            <strong>{currentLesson.title}</strong>
+            <span className="tpl-muted">{currentLesson.summary}</span>
+            <button
+              type="button"
+              className="tpl-btn tpl-btn-primary"
+              onClick={() => toggleLessonDone(currentLesson.id)}
+            >
+              <IconCheck size={15} />
+              <span>
+                {doneIds.includes(currentLesson.id)
+                  ? 'تکمیل‌شده ✓ (لغو وضعیت)'
+                  : 'علامت زدن این جلسه به‌عنوان تکمیل‌شده'}
+              </span>
+            </button>
+          </div>
+
+          <form className="tpl-chat-bar" onSubmit={addNote}>
+            <input
+              className="tpl-input"
+              placeholder="ثبت یادداشت شخصی از این جلسه..."
+              value={noteInput}
+              onChange={(e) => setNoteInput(e.target.value)}
+            />
+            <button type="submit" className="tpl-btn">
+              + ذخیره نکته
+            </button>
+          </form>
+          {notes.map((n, i) => (
+            <div key={i} className="tpl-summary-line">
+              <span>{n}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="tpl-subcard tpl-stack">
+          <strong>سرفصل جلسات دوره ({toFaNum(doneIds.length)} از {toFaNum(lessons.length)})</strong>
+          {lessons.map((ls) => {
+            const done = doneIds.includes(ls.id);
+            return (
+              <button
+                key={ls.id}
+                type="button"
+                className="tpl-select-box"
+                data-active={activeLessonId === ls.id}
+                onClick={() => setActiveLessonId(ls.id)}
+              >
+                <div className="tpl-row-between" style={{ width: '100%' }}>
+                  <strong>{ls.title}</strong>
+                  <small>{done ? '✓ دیده شد' : ls.dur}</small>
+                </div>
+                <span>مدت زمان: {ls.dur}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   11. NEW: Wellness Habit Tracker & Live Pomodoro Focus Timer App
+   ============================================================================ */
+function WellnessTrackerLiveApp({ brand }) {
+  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+  const [waterGlasses, setWaterGlasses] = useState(5);
+  const [habits, setHabits] = useState([
+    { id: 1, title: '۹۰ دقیقه کار عمیق بدون شبکه‌های اجتماعی', done: true },
+    { id: 2, title: '۳۰ دقیقه پیاده‌روی یا نرمش روزانه', done: true },
+    { id: 3, title: 'مطالعهٔ ۲۰ دقیقه مستندات فنی', done: false },
+    { id: 4, title: 'ثبت گزارش دستاوردهای پایان روز', done: false },
+  ]);
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => {
+      setSecondsLeft((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const secs = String(secondsLeft % 60).padStart(2, '0');
+
+  const toggleHabit = (id) => {
+    setHabits((prev) => prev.map((h) => (h.id === id ? { ...h, done: !h.done } : h)));
+  };
+
+  return (
+    <div className="tpl-app">
+      <div className="tpl-gos-header tpl-gos-panel">
+        <div className="tpl-brand-row">
+          <IconBadge tone="rose" size="sm">
+            <IconHeartPulse size={18} />
+          </IconBadge>
+          <div>
+            <strong>دستیار تمرکز و سلامت {brand}</strong>
+            <span className="tpl-muted">تایمر پومودورو با اعداد هم‌عرض بدون لرزش و پیگیری عادت‌ها</span>
+          </div>
+        </div>
+        <span className="tpl-pill-ok">
+          {toFaNum(habits.filter((h) => h.done).length)} از {toFaNum(habits.length)} عادت امروز ✓
+        </span>
+      </div>
+
+      <div className="tpl-main-split">
+        <div className="tpl-gos-panel tpl-stack" style={{ textAlign: 'center', alignItems: 'center' }}>
+          <span className="tpl-muted">تایمر نشست تمرکز عمیق (پومودورو)</span>
+          <div className="tpl-pomodoro-clock" dir="ltr">
+            {toFaNum(mins)}:{toFaNum(secs)}
+          </div>
+          <div className="tpl-chat-bar" style={{ justifyContent: 'center' }}>
+            <button
+              type="button"
+              className="tpl-btn tpl-btn-primary"
+              onClick={() => setRunning((r) => !r)}
+            >
+              <IconClock size={15} />
+              <span>{running ? 'توقف موقت تایمر' : 'شروع نشست تمرکز'}</span>
+            </button>
+            <button
+              type="button"
+              className="tpl-btn"
+              onClick={() => {
+                setRunning(false);
+                setSecondsLeft(25 * 60);
+              }}
+            >
+              بازنشانی ۲۵:۰۰
+            </button>
+          </div>
+
+          <div className="tpl-summary-line" style={{ width: '100%', alignItems: 'center' }}>
+            <span>آبرسانی امروز: {toFaNum(waterGlasses)} از ۸ لیوان</span>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button
+                type="button"
+                className="tpl-btn"
+                onClick={() => setWaterGlasses((w) => Math.max(0, w - 1))}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className="tpl-btn tpl-btn-primary"
+                onClick={() => setWaterGlasses((w) => Math.min(12, w + 1))}
+              >
+                + لیوان
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="tpl-subcard tpl-stack">
+          <strong>چک‌لیست عادت‌های روزانه (برای ثبت لمس کنید)</strong>
+          {habits.map((h) => (
+            <button
+              key={h.id}
+              type="button"
+              className="tpl-gos-switch-card"
+              data-on={h.done}
+              onClick={() => toggleHabit(h.id)}
+            >
+              <strong>{h.title}</strong>
+              <span className="tpl-gos-pill">{h.done ? 'انجام شد ✓' : 'در انتظار'}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   Main Studio View: 12 Live Templates + Brand Customizer + Mobile-First Controls
+   ============================================================================ */
+export function TemplateStudioView({ onOpenSkill, initialTemplateId, onNotify }) {
+  const [activeTemplateId, setActiveTemplateId] = useState(
+    initialTemplateId || LIVE_TEMPLATES[0].id
+  );
   const [brandName, setBrandName] = useState('اسکیل‌پرو');
   const [paletteId, setPaletteId] = useState('indigo');
   const [radiusId, setRadiusId] = useState('balanced');
@@ -1306,6 +1718,13 @@ export function TemplateStudioView({ onOpenSkill }) {
   const [mobileCustomizerOpen, setMobileCustomizerOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [copiedType, setCopiedType] = useState('');
+
+  useEffect(() => {
+    if (initialTemplateId) {
+      setActiveTemplateId(initialTemplateId);
+      setStudioMode('live');
+    }
+  }, [initialTemplateId]);
 
   const activeTemplate =
     LIVE_TEMPLATES.find((t) => t.id === activeTemplateId) || LIVE_TEMPLATES[0];
@@ -1347,11 +1766,13 @@ export function TemplateStudioView({ onOpenSkill }) {
     a.download = `skill-pro-${activeTemplateId}.html`;
     a.click();
     URL.revokeObjectURL(url);
+    onNotify?.(`فایل مستقل ${activeTemplate.title} دانلود شد`);
   };
 
   const copyToClipboard = (text, key) => {
     navigator.clipboard?.writeText(text);
     setCopiedType(key);
+    onNotify?.('کد قالب شیشه‌ای در کلیپ‌بورد کپی شد');
     setTimeout(() => setCopiedType(''), 1600);
   };
 
@@ -1398,7 +1819,7 @@ export function TemplateStudioView({ onOpenSkill }) {
         </div>
 
         <div className="mobile-swipe-hint">
-          <span>۹ قالب شیشه‌ای زنده — روی موبایل به چپ و راست بکشید:</span>
+          <span>۱۲ قالب شیشه‌ای زنده — روی موبایل به چپ و راست بکشید:</span>
         </div>
 
         <div className="template-cards-strip" role="listbox" aria-label="انتخاب قالب زنده">
@@ -1622,6 +2043,9 @@ export function TemplateStudioView({ onOpenSkill }) {
                 {activeTemplateId === 'kanban-board' && <KanbanLiveApp brand={displayBrand} />}
                 {activeTemplateId === 'saas-landing' && <SaasLandingLiveApp brand={displayBrand} />}
                 {activeTemplateId === 'auth-otp' && <AuthOtpLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'helpdesk-crm' && <HelpdeskLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'lms-course-player' && <LmsCourseLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'wellness-tracker' && <WellnessTrackerLiveApp brand={displayBrand} />}
               </div>
             </div>
           </div>

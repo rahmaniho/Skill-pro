@@ -48,7 +48,7 @@ const NAV_ITEMS = [
     tone: 'indigo',
     label: 'قالب‌های زنده',
     mobileLabel: 'قالب‌ها',
-    sub: `${toFaNum(9)} اپ شیشه‌ای در مرورگر`,
+    sub: `${toFaNum(12)} اپ شیشه‌ای در مرورگر`,
     Icon: IconTemplate,
   },
   {
@@ -56,7 +56,7 @@ const NAV_ITEMS = [
     tone: 'cyan',
     label: 'جعبه ابزار و شیشه',
     mobileLabel: 'ابزارها',
-    sub: `${toFaNum(7)} کدساز + گلس‌مورفیسم`,
+    sub: `${toFaNum(10)} کدساز + گلس‌مورفیسم`,
     Icon: IconPrism,
   },
   {
@@ -86,21 +86,47 @@ const NAV_ITEMS = [
   {
     id: 'install',
     tone: 'rose',
-    label: 'نصب در ایجنت',
+    label: 'نصب و DESIGN.md',
     mobileLabel: 'نصب',
-    sub: 'ساخت فایل قوانین پروژه',
+    sub: 'قوانین ایجنت + سیستم دیزاین',
     Icon: IconDownload,
   },
 ];
 
 export default function App() {
-  const [theme, setTheme] = useState('dark');
-  const [aura, setAura] = useState('aurora');
-  const [reducedTransparency, setReducedTransparency] = useState(false);
-  const [dir, setDir] = useState('rtl');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('sp_theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const [aura, setAura] = useState(() => {
+    try {
+      return localStorage.getItem('sp_aura') || 'aurora';
+    } catch {
+      return 'aurora';
+    }
+  });
+  const [reducedTransparency, setReducedTransparency] = useState(() => {
+    try {
+      return localStorage.getItem('sp_reduced_transparency') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [dir, setDir] = useState(() => {
+    try {
+      return localStorage.getItem('sp_dir') || 'rtl';
+    } catch {
+      return 'rtl';
+    }
+  });
   const [activeNav, setActiveNav] = useState('studio');
   const [labsSubTab, setLabsSubTab] = useState('labs');
   const [knowledgeSubTab, setKnowledgeSubTab] = useState('skills');
+  const [installSubTab, setInstallSubTab] = useState('rules');
+  const [focusedTemplateId, setFocusedTemplateId] = useState('');
   const [focusedSkill, setFocusedSkill] = useState('emil-design-eng');
   const [focusedVocab, setFocusedVocab] = useState('');
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -121,6 +147,14 @@ export default function App() {
     document.documentElement.dataset.reducedTransparency = reducedTransparency ? 'true' : 'false';
     document.documentElement.dir = dir;
     document.documentElement.lang = dir === 'rtl' ? 'fa' : 'en';
+    try {
+      localStorage.setItem('sp_theme', theme);
+      localStorage.setItem('sp_aura', aura);
+      localStorage.setItem('sp_reduced_transparency', reducedTransparency ? 'true' : 'false');
+      localStorage.setItem('sp_dir', dir);
+    } catch {
+      // ignore storage errors
+    }
   }, [theme, aura, reducedTransparency, dir]);
 
   useEffect(() => {
@@ -128,6 +162,15 @@ export default function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((o) => !o);
+        return;
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-6]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (NAV_ITEMS[idx]) {
+          e.preventDefault();
+          setActiveNav(NAV_ITEMS[idx].id);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -150,6 +193,22 @@ export default function App() {
     setFocusedVocab(term);
     setActiveNav('knowledge');
     setKnowledgeSubTab('vocab');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleOpenTemplate = (templateId) => {
+    setFocusedTemplateId(templateId);
+    setActiveNav('studio');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleOpenWorkspace = (workspaceKey) => {
+    if (workspaceKey === 'design-md') {
+      setInstallSubTab('design-md');
+      setActiveNav('install');
+    } else if (workspaceKey === 'tools' || workspaceKey === 'auditor') {
+      setActiveNav(workspaceKey);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -216,7 +275,7 @@ export default function App() {
             <div className="brand-title-row">
               <span className="brand-fa">استودیو اسکیل‌پرو</span>
               <span className="brand-en" dir="ltr">
-                Glass v5
+                Glass v6
               </span>
             </div>
             <span className="brand-sub">پلتفرم شیشه‌ای قالب‌های زنده، ابزارها و مهندسی رابط کاربری</span>
@@ -380,9 +439,15 @@ export default function App() {
         </aside>
 
         <main id="main-content" className="software-workspace">
-          {activeNav === 'studio' && <TemplateStudioView onOpenSkill={handleOpenSkill} />}
+          {activeNav === 'studio' && (
+            <TemplateStudioView
+              onOpenSkill={handleOpenSkill}
+              initialTemplateId={focusedTemplateId}
+              onNotify={showToast}
+            />
+          )}
 
-          {activeNav === 'tools' && <QuickToolsView />}
+          {activeNav === 'tools' && <QuickToolsView onNotify={showToast} />}
 
           {activeNav === 'auditor' && <AuditorView onOpenSkill={handleOpenSkill} />}
 
@@ -491,7 +556,11 @@ export default function App() {
           {activeNav === 'install' && (
             <div className="stack-lg">
               <SectionGuide sectionKey="install" />
-              <InstallView catalog={catalog} onNotify={showToast} />
+              <InstallView
+                catalog={catalog}
+                onNotify={showToast}
+                initialSubTab={installSubTab}
+              />
             </div>
           )}
         </main>
@@ -532,6 +601,8 @@ export default function App() {
         catalog={catalog}
         onSelectSkill={handleOpenSkill}
         onSelectVocab={handleOpenVocab}
+        onSelectTemplate={handleOpenTemplate}
+        onSelectWorkspace={handleOpenWorkspace}
       />
     </div>
   );

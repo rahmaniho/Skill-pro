@@ -17,7 +17,76 @@ import {
   IconPrism,
   IconSun,
   IconMoon,
+  IconSpring,
+  IconRtl,
+  IconPackage,
 } from './Icons.jsx';
+
+const SPRING_PRESETS = [
+  { id: 'snappy', label: 'چابک و سریع (Snappy UI)', stiffness: 420, damping: 32, mass: 0.9, swiftDur: '0.28', swiftBounce: '0.08' },
+  { id: 'fluid', label: 'سیال اپل (Apple Fluid)', stiffness: 300, damping: 28, mass: 1.0, swiftDur: '0.38', swiftBounce: '0.12' },
+  { id: 'gentle', label: 'نرم و سنگین (Sheet / Modal)', stiffness: 220, damping: 26, mass: 1.1, swiftDur: '0.45', swiftBounce: '0.04' },
+  { id: 'bouncy', label: 'فنری زنده (Micro-Feedback)', stiffness: 380, damping: 18, mass: 0.85, swiftDur: '0.36', swiftBounce: '0.28' },
+];
+
+const CURATED_LIBRARIES = [
+  {
+    id: 'primitives',
+    task: 'پرایمیتیوها، مودال، پاپ‌اور و منو',
+    lib: 'Base UI (@base-ui-components/react)',
+    install: 'npm install @base-ui-components/react',
+    why: 'مدیریت بی‌نقص تلهٔ فوکوس، مبدأ باز شدن (--transform-origin)، پشتیبانی بومی از RTL و استایل‌پذیری کامل با CSS/Tailwind.',
+    gotcha: 'برای انیمیشن خروج از ویژگی‌های data-[starting-style] و data-[ending-style] استفاده کنید.',
+  },
+  {
+    id: 'toast',
+    task: 'اعلان‌های شناور و وضعیت (Toast)',
+    lib: 'Sonner',
+    install: 'npm install sonner',
+    why: 'پشتیبانی پیش‌فرض از ژست کشیدن انگشت، پشته‌سازی سه‌بعدی نرم، حالت Promise و سازگاری عالی با راست‌به‌چپ.',
+    gotcha: 'در رابط فارسی حتماً prop مربوط به dir="rtl" و position="bottom-left" را روی <Toaster /> تنظیم نمایید.',
+  },
+  {
+    id: 'drawer',
+    task: 'شیت و دراور لمسی موبایل (Bottom Sheet)',
+    lib: 'Vaul',
+    install: 'npm install vaul',
+    why: 'ردیابی ۱:۱ انگشت، نقاط توقف (Snap Points)، پس‌زمینهٔ مقیاس‌شونده به سبک iOS و انتقال سرعت پرتاب.',
+    gotcha: 'روی بدنهٔ اسکرول‌دار داخل دراور حتماً overscroll-behavior: contain بدهید.',
+  },
+  {
+    id: 'command',
+    task: 'پالت فرمان و جستجوی فوری (⌘K)',
+    lib: 'cmdk',
+    install: 'npm install cmdk',
+    why: 'سریع‌ترین کامندمنوی React بدون لگ تایپ، مسیریابی کیبوردی کامل و دسته‌بندی هوشمند نتایج.',
+    gotcha: 'طبق مهارت /remove-animations هرگز روی باز شدن دیالوگ cmdk انیمیشن نگذارید تا در ۰ میلی‌ثانیه باز شود.',
+  },
+  {
+    id: 'otp',
+    task: 'ورودی کد تایید دو مرحله‌ای (OTP)',
+    lib: 'input-otp',
+    install: 'npm install input-otp',
+    why: 'تک‌اینپوت نامرئی با سلول‌های بصری؛ پشتیبانی کامل از Paste خودکار پیامک iOS/Android و کیبورد عددی.',
+    gotcha: 'کانتینر اصلی OTP باید حتی در صفحات فارسی همیشه dir="ltr" داشته باشد.',
+  },
+  {
+    id: 'motion',
+    task: 'انیمیشن‌های تعاملی و Layout در React',
+    lib: 'Motion (motion/react)',
+    install: 'npm install motion',
+    why: 'بهترین موتور انیمیشن ترکیبی وب و فیزیک فنر با پشتیبانی از layoutId، ژست‌ها و AnimatePresence.',
+    gotcha: 'فقط زمانی سراغ Motion بروید که ترنزیشن CSS ساده کافی نباشد (مثل فنر یا تغییر چیدمان).',
+  },
+  {
+    id: 'virtual',
+    task: 'لیست‌ها و جداول سنگین (+۱۰۰۰ ردیف)',
+    lib: 'TanStack Virtual (@tanstack/react-virtual)',
+    install: 'npm install @tanstack/react-virtual',
+    why: 'بدون تحمیل مارکاپ اضافی، هزاران ردیف را با حفظ ۶۰/۱۲۰ فریم بر ثانیه روی موبایل مجازی‌سازی می‌کند.',
+    gotcha: 'همراه با مجازی‌سازی از font-variant-numeric: tabular-nums استفاده کنید تا عرض ستون‌ها نلرزد.',
+  },
+];
 
 const MOTION_RECIPES = [
   {
@@ -124,7 +193,7 @@ function contrastRatio(hex1, hex2) {
   return (bright + 0.05) / (dark + 0.05);
 }
 
-export function QuickToolsView() {
+export function QuickToolsView({ onNotify }) {
   // Tool 0 (Flagship): Live Glassmorphism Generator
   const [glassBlur, setGlassBlur] = useState(20);
   const [glassAlpha, setGlassAlpha] = useState(8); // 8% -> 0.08
@@ -151,7 +220,19 @@ export function QuickToolsView() {
   // Tool 5: Shadow & Scrim Generator
   const [shadowId, setShadowId] = useState('elevated');
 
-  // Tool 6: Persistent Pre-Ship Checklist
+  // Tool 6 (NEW): Multi-Platform Spring Physics Studio
+  const [springId, setSpringId] = useState('fluid');
+  const [springFlip, setSpringFlip] = useState(false);
+
+  // Tool 7 (NEW): RTL BiDi & Persian Number Sanitizer
+  const [rawBidiText, setRawBidiText] = useState(
+    'فاکتور سفارش 48920 به مبلغ 12500000 تومان برای ایمیل support@skill-pro.ir و شماره +98 912 345 6789 صادر شد.'
+  );
+
+  // Tool 8 (NEW): Curated UI Library Picker (/pick-ui-library)
+  const [selectedLibId, setSelectedLibId] = useState(CURATED_LIBRARIES[0].id);
+
+  // Tool 9: Persistent Pre-Ship Checklist
   const [checkedMap, setCheckedMap] = useState(() => {
     try {
       const saved = localStorage.getItem('sp_ship_checklist_v4');
@@ -201,9 +282,34 @@ export function QuickToolsView() {
   const glassCssCode = `.glass-surface {\n  background: rgba(${glassBaseRgb}, ${glassEffectiveAlpha});\n  backdrop-filter: blur(${glassBlur}px) saturate(${glassSat}%);\n  -webkit-backdrop-filter: blur(${glassBlur}px) saturate(${glassSat}%);\n  border: 1px solid rgba(255, 255, 255, ${glassBorderDec});\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, ${(Math.min(55, glassBorderAlpha + 8) / 100).toFixed(2)}),\n    0 18px 40px -12px rgba(2, 6, 23, 0.36);\n  border-radius: 20px;\n}`;
   const glassTailwindCode = `backdrop-blur-[${glassBlur}px] backdrop-saturate-[${glassSat}%] ${glassLightMode ? `bg-white/[${glassEffectiveAlpha}]` : `bg-slate-900/[${glassEffectiveAlpha}]`} border border-white/[${glassBorderDec}] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_18px_40px_-12px_rgba(2,6,23,0.36)] rounded-[20px]`;
 
+  const activeSpring = SPRING_PRESETS.find((s) => s.id === springId) || SPRING_PRESETS[1];
+  const activeLib = CURATED_LIBRARIES.find((l) => l.id === selectedLibId) || CURATED_LIBRARIES[0];
+
+  const springWebCode = `// Motion (React / Web)\ntransition={{ type: 'spring', stiffness: ${activeSpring.stiffness}, damping: ${activeSpring.damping}, mass: ${activeSpring.mass} }}`;
+  const springExpoCode = `// Expo / React Native Reanimated 4\nwithSpring(targetValue, { stiffness: ${activeSpring.stiffness}, damping: ${activeSpring.damping}, mass: ${activeSpring.mass} })`;
+  const springSwiftCode = `// SwiftUI (iOS 17+ / Swift 6)\n.animation(.spring(duration: ${activeSpring.swiftDur}, bounce: ${activeSpring.swiftBounce}), value: state)`;
+
+  // Automatic BiDi Isolation + Persian Numeral Formatter (/rtl-and-i18n)
+  const sanitizeBidiHtml = (src) => {
+    const tokenRegex =
+      /(https?:\/\/[^\s]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\+\d[\d\s-]{7,}\d|@[a-zA-Z0-9_]+)/g;
+    const parts = src.split(tokenRegex);
+    return parts
+      .map((part) => {
+        if (tokenRegex.test(part)) {
+          tokenRegex.lastIndex = 0;
+          return `<bdi dir="ltr">${part}</bdi>`;
+        }
+        return part.replace(/\b\d{4,}\b/g, (num) => Number(num).toLocaleString('fa-IR')).replace(/\d/g, (d) => toFaNum(d));
+      })
+      .join('');
+  };
+  const sanitizedBidiHtml = sanitizeBidiHtml(rawBidiText);
+
   const copySnippet = (txt, key) => {
     navigator.clipboard?.writeText(txt);
     setCopiedKey(key);
+    onNotify?.('قطعه کد استاندارد در کلیپ‌بورد کپی شد');
     setTimeout(() => setCopiedKey(''), 1500);
   };
 
@@ -672,7 +778,185 @@ export function QuickToolsView() {
         </div>
       </section>
 
-      {/* Tool 6: Interactive Pre-Ship Readiness Checklist */}
+      {/* Tools 6 & 7: Multi-Platform Spring Physics Studio + RTL BiDi & Persian Number Sanitizer */}
+      <div className="tools-two-col">
+        <section className="surface-card stack-md">
+          <div className="section-head-title">
+            <IconBadge tone="violet" size="md">
+              <IconSpring size={19} />
+            </IconBadge>
+            <div>
+              <h2>۶. آزمایشگاه فیزیک فنر چندپلتفرمی (Web · Expo · SwiftUI)</h2>
+              <p className="hint-text">
+                حس حرکت موردنظر را انتخاب کنید؛ کد دقیق فنر برای React Motion، اپ موبایل Expo و SwiftUI آماده است.
+              </p>
+            </div>
+          </div>
+
+          <div className="filter-chips">
+            {SPRING_PRESETS.map((sp) => (
+              <button
+                key={sp.id}
+                type="button"
+                className="chip-btn"
+                data-active={springId === sp.id}
+                onClick={() => {
+                  setSpringId(sp.id);
+                  setSpringFlip((f) => !f);
+                }}
+              >
+                {sp.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="spring-preview-track" onClick={() => setSpringFlip((f) => !f)}>
+            <div
+              className="spring-puck"
+              data-flipped={springFlip}
+              style={{
+                transition:
+                  springId === 'bouncy'
+                    ? 'transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+                    : springId === 'snappy'
+                    ? 'transform 220ms cubic-bezier(0.23, 1, 0.32, 1)'
+                    : 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              <span>لمس برای جهش فنر ✨</span>
+            </div>
+          </div>
+
+          <pre className="code-block" dir="ltr">
+            <code>{`${springWebCode}\n\n${springExpoCode}\n\n${springSwiftCode}`}</code>
+          </pre>
+
+          <div className="code-copy-grid">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => copySnippet(springWebCode, 'sp-web')}
+            >
+              {copiedKey === 'sp-web' ? 'کپی شد ✓' : 'کپی Motion وب'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => copySnippet(springExpoCode, 'sp-expo')}
+            >
+              {copiedKey === 'sp-expo' ? 'کپی شد ✓' : 'کپی Expo'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => copySnippet(springSwiftCode, 'sp-swift')}
+            >
+              {copiedKey === 'sp-swift' ? 'کپی شد ✓' : 'کپی SwiftUI'}
+            </button>
+          </div>
+        </section>
+
+        <section className="surface-card stack-md">
+          <div className="section-head-title">
+            <IconBadge tone="emerald" size="md">
+              <IconRtl size={19} />
+            </IconBadge>
+            <div>
+              <h2>۷. مبدل هوشمند متن دوزبانه و اعداد فارسی (&lt;bdi&gt; Sanitizer)</h2>
+              <p className="hint-text">
+                متن ترکیبی خود را وارد کنید؛ ایمیل‌ها، لینک‌ها و شماره‌تلفن‌ها خودکار داخل تگ استاندارد{' '}
+                <bdi dir="ltr">&lt;bdi dir="ltr"&gt;</bdi> ایزوله شده و مبالغ فارسی‌سازی می‌شوند.
+              </p>
+            </div>
+          </div>
+
+          <textarea
+            className="text-input"
+            rows={3}
+            value={rawBidiText}
+            onChange={(e) => setRawBidiText(e.target.value)}
+            placeholder="متن فارسی همراه با ایمیل، لینک یا مبلغ انگلیسی را اینجا بنویسید..."
+          />
+
+          <div className="bidi-live-preview" dangerouslySetInnerHTML={{ __html: sanitizedBidiHtml }} />
+
+          <pre className="code-block" dir="ltr">
+            <code>{sanitizedBidiHtml}</code>
+          </pre>
+
+          <button
+            type="button"
+            className="btn btn-primary btn-with-icon"
+            onClick={() => copySnippet(sanitizedBidiHtml, 'bidi-html')}
+          >
+            {copiedKey === 'bidi-html' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            <span>{copiedKey === 'bidi-html' ? 'کد HTML ایزوله‌شده کپی شد ✓' : 'کپی خروجی HTML استاندارد'}</span>
+          </button>
+        </section>
+      </div>
+
+      {/* Tool 8: Curated Frontend UI Library Advisor (/pick-ui-library) */}
+      <section className="surface-card stack-md">
+        <div className="section-head">
+          <div className="section-head-title">
+            <IconBadge tone="indigo" size="md">
+              <IconPackage size={19} />
+            </IconBadge>
+            <div>
+              <h2>۸. مشاور هوشمند انتخاب کتابخانهٔ رابط کاربری (/pick-ui-library)</h2>
+              <p className="hint-text">
+                نیاز فنی خود را انتخاب کنید تا بهترین کتابخانهٔ امتحان‌پس‌داده با دستور نصب و نکتهٔ فارسی‌سازی نمایش داده شود.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="filter-chips">
+          {CURATED_LIBRARIES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="chip-btn"
+              data-active={selectedLibId === item.id}
+              onClick={() => setSelectedLibId(item.id)}
+            >
+              {item.task}
+            </button>
+          ))}
+        </div>
+
+        <div className="library-recommendation-card">
+          <div className="library-rec-head">
+            <div>
+              <span className="cat-pill">پیشنهاد اول اسکیل‌پرو</span>
+              <h3 dir="ltr" style={{ margin: '6px 0 0' }}>
+                {activeLib.lib}
+              </h3>
+            </div>
+            <div className="cmd-copy-bar" style={{ margin: 0 }}>
+              <code dir="ltr">{activeLib.install}</code>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary btn-with-icon"
+                onClick={() => copySnippet(activeLib.install, 'lib-npm')}
+              >
+                {copiedKey === 'lib-npm' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                <span>{copiedKey === 'lib-npm' ? 'کپی شد ✓' : 'کپی نصب'}</span>
+              </button>
+            </div>
+          </div>
+          <p style={{ margin: '10px 0 6px' }}>
+            <strong>چرا این کتابخانه؟ </strong>
+            {activeLib.why}
+          </p>
+          <div className="section-guide-tip">
+            <strong>نکتهٔ طلایی فارسی‌سازی و موبایل: </strong>
+            <span>{activeLib.gotcha}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Tool 9: Interactive Pre-Ship Readiness Checklist */}
       <section className="surface-card stack-md">
         <div className="section-head">
           <div className="section-head-title">
@@ -680,7 +964,7 @@ export function QuickToolsView() {
               <IconChecklist size={19} />
             </IconBadge>
             <div>
-              <h2>۶. چک‌لیست تعاملی ۱۶گانهٔ آمادگی انتشار محصول</h2>
+              <h2>۹. چک‌لیست تعاملی ۱۶گانهٔ آمادگی انتشار محصول</h2>
               <p className="hint-text">
                 پیش از تحویل هر وب‌اپلیکیشن، موارد زیر را بررسی و تیک بزنید (پیشرفت شما در مرورگر ذخیره می‌شود).
               </p>
