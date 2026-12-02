@@ -2,21 +2,31 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { SKILLS_FA } from '../data/skillsFa.js';
 import { CATEGORY_FA, toFaNum } from '../utils/fa.js';
 import {
+  IconBadge,
   IconSearch,
   IconCopy,
   IconCheck,
   IconDownload,
   IconCode,
+  IconArrowForward,
   getSkillIconComponent,
 } from './Icons.jsx';
 
 const CATEGORIES = ['all', 'new', 'motion', 'craft', 'workflow', 'platform'];
 
+const CAT_TONE = {
+  motion: 'violet',
+  craft: 'indigo',
+  workflow: 'amber',
+  platform: 'cyan',
+};
+
 export function ExplorerView({ skills, initialSkillName }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [selectedName, setSelectedName] = useState(initialSkillName || skills[0]?.name);
-  const [viewMode, setViewMode] = useState('fa'); // 'fa' | 'raw'
+  const [mobileShowDetail, setMobileShowDetail] = useState(false);
+  const [viewMode, setViewMode] = useState('fa');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
 
@@ -84,14 +94,14 @@ export function ExplorerView({ skills, initialSkillName }) {
   };
 
   return (
-    <div className="explorer-layout">
+    <div className="explorer-layout" data-mobile-detail={mobileShowDetail}>
       <aside className="surface-card explorer-sidebar">
         <div className="search-input-wrap">
           <IconSearch size={16} className="muted-icon" />
           <input
             type="search"
             className="text-input search-with-icon"
-            placeholder="جستجو در ۲۸ مهارت (مثلاً فرم، تاریک، انیمیشن)..."
+            placeholder="جستجو در ۲۸ مهارت (مثلاً فرم، تاریک، موبایل)..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -112,24 +122,30 @@ export function ExplorerView({ skills, initialSkillName }) {
         </div>
 
         <div className="sidebar-count">
-          نمایش {toFaNum(filtered.length)} از {toFaNum(skills.length)} مهارت تخصصی
+          نمایش {toFaNum(filtered.length)} از {toFaNum(skills.length)} مهارت (برای باز شدن لمس کنید)
         </div>
 
         <div className="skill-list" role="listbox" aria-label="فهرست مهارت‌ها">
           {filtered.map((s) => {
             const fa = SKILLS_FA[s.name] || {};
             const IconComp = getSkillIconComponent(s.name);
+            const tone = CAT_TONE[s.category] || 'indigo';
             return (
               <button
                 key={s.name}
                 type="button"
                 className="skill-list-item"
                 data-active={selected?.name === s.name}
-                onClick={() => setSelectedName(s.name)}
+                onClick={() => {
+                  setSelectedName(s.name);
+                  setMobileShowDetail(true);
+                }}
               >
                 <div className="skill-item-top">
                   <span className="skill-item-title-row">
-                    <IconComp size={16} />
+                    <IconBadge tone={tone} size="xs">
+                      <IconComp size={15} />
+                    </IconBadge>
                     <strong>{fa.titleFa || s.title}</strong>
                   </span>
                   {s.isSkillProAddition && <span className="pro-pill">جدید</span>}
@@ -146,6 +162,15 @@ export function ExplorerView({ skills, initialSkillName }) {
 
       {selected && (
         <article className="surface-card explorer-detail">
+          <button
+            type="button"
+            className="btn btn-sm mobile-back-to-list"
+            onClick={() => setMobileShowDetail(false)}
+          >
+            <IconArrowForward size={15} />
+            <span>بازگشت به فهرست ۲۸ مهارت</span>
+          </button>
+
           <div className="detail-header">
             <div className="detail-title-group">
               <div className="detail-badges">
@@ -158,16 +183,20 @@ export function ExplorerView({ skills, initialSkillName }) {
                 )}
               </div>
               <h2 className="detail-h2">
-                {SelectedIcon && <SelectedIcon size={22} />}
+                {SelectedIcon && (
+                  <IconBadge tone={CAT_TONE[selected.category] || 'indigo'} size="md">
+                    <SelectedIcon size={20} />
+                  </IconBadge>
+                )}
                 <span>{selectedFa?.titleFa || selected.title}</span>
               </h2>
               <p className="detail-summary">{selectedFa?.summaryFa || selected.description}</p>
             </div>
 
             <div className="detail-actions">
-              <button type="button" className="btn btn-with-icon" onClick={copyPrompt}>
+              <button type="button" className="btn btn-primary btn-with-icon" onClick={copyPrompt}>
                 {copiedPrompt ? <IconCheck size={15} /> : <IconCopy size={15} />}
-                <span>{copiedPrompt ? 'پرامپت کپی شد' : 'کپی پرامپت SKILL.md'}</span>
+                <span>{copiedPrompt ? 'پرامپت کپی شد ✓' : 'کپی پرامپت SKILL.md'}</span>
               </button>
               <button type="button" className="btn btn-with-icon" onClick={downloadSkillMd}>
                 <IconDownload size={15} />
@@ -178,8 +207,8 @@ export function ExplorerView({ skills, initialSkillName }) {
 
           <div className="cmd-copy-bar">
             <code dir="ltr">{installCmd}</code>
-            <button type="button" className="btn" onClick={copyCmd}>
-              {copiedCmd ? 'کپی شد ✓' : 'کپی دستور نصب'}
+            <button type="button" className="btn btn-sm" onClick={copyCmd}>
+              {copiedCmd ? 'کپی شد ✓' : 'کپی دستور نصب تکی'}
             </button>
           </div>
 
@@ -224,30 +253,25 @@ export function ExplorerView({ skills, initialSkillName }) {
 
               {selectedFa.neverShipFa && selectedFa.neverShipFa.length > 0 && (
                 <div>
-                  <h3 className="sub-heading">جدول خط قرمزها (هرگز منتشر نکنید!)</h3>
-                  <div className="md-table-wrap">
-                    <table className="md-table">
-                      <thead>
-                        <tr>
-                          <th>ضدالگوی ممنوع</th>
-                          <th>استاندارد جایگزین در اسکیل‌پرو</th>
-                          <th>چرایی فنی و تجربهٔ کاربری</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {selectedFa.neverShipFa.map((row, idx) => (
-                          <tr key={idx}>
-                            <td>
-                              <code>{row[0]}</code>
-                            </td>
-                            <td>
-                              <code>{row[1]}</code>
-                            </td>
-                            <td>{row[2]}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  <h3 className="sub-heading">خط قرمزها (هرگز منتشر نکنید!)</h3>
+                  <div className="findings-cards-list">
+                    {selectedFa.neverShipFa.map((row, idx) => (
+                      <div key={idx} className="finding-card" data-sev="block">
+                        <div className="finding-pair">
+                          <div className="finding-box bad">
+                            <small>ضدالگوی ممنوع</small>
+                            <code>{row[0]}</code>
+                          </div>
+                          <div className="finding-box good">
+                            <small>جایگزین استاندارد</small>
+                            <code>{row[1]}</code>
+                          </div>
+                        </div>
+                        <div className="finding-foot">
+                          <p>{row[2]}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}

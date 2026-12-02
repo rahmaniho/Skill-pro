@@ -4,9 +4,12 @@ import {
   RADIUS_PRESETS,
   LIVE_TEMPLATES,
   buildStandaloneTemplateHtml,
+  buildReactComponentCode,
 } from '../data/liveTemplates.js';
 import { toFaNum } from '../utils/fa.js';
+import { SectionGuide } from './SectionGuide.jsx';
 import {
+  IconBadge,
   IconDesktop,
   IconTablet,
   IconSmartphone,
@@ -25,9 +28,15 @@ import {
   IconKanban,
   IconLayers,
   IconLock,
+  IconCalendar,
+  IconUserCard,
+  IconHeadphones,
+  IconKeyboard,
   IconSun,
   IconMoon,
   IconRefresh,
+  IconSliders,
+  IconHelp,
   IconX,
 } from './Icons.jsx';
 
@@ -37,6 +46,10 @@ function getTemplateIcon(id) {
       return IconGauge;
     case 'ecommerce-store':
       return IconCart;
+    case 'booking-system':
+      return IconCalendar;
+    case 'smart-bio':
+      return IconUserCard;
     case 'ai-workspace':
       return IconMessage;
     case 'kanban-board':
@@ -53,7 +66,7 @@ function getTemplateIcon(id) {
 /* ============================================================================
    1. Fintech & SaaS Analytics Live App
    ============================================================================ */
-function FintechLiveApp() {
+function FintechLiveApp({ brand }) {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [activeMonth, setActiveMonth] = useState(5);
@@ -107,8 +120,8 @@ function FintechLiveApp() {
     <div className="tpl-app">
       <div className="tpl-header-row">
         <div>
-          <span className="tpl-eyebrow">پنل مدیریت یکپارچه</span>
-          <h3>داشبورد مالی و رشد محصول</h3>
+          <span className="tpl-eyebrow">پنل مالی {brand}</span>
+          <h3>داشبورد درآمد و رشد محصول</h3>
         </div>
         <div className="tpl-pill-ok">به‌روزرسانی زنده ●</div>
       </div>
@@ -120,9 +133,9 @@ function FintechLiveApp() {
           <small className="up">+۱۸.۴٪ نسبت به ماه قبل</small>
         </div>
         <div className="tpl-kpi-card">
-          <span>تیم‌های فعال</span>
+          <span>مشتریان فعال</span>
           <strong>{toFaNum(1284)}</strong>
-          <small className="up">+۴۲ تیم جدید این هفته</small>
+          <small className="up">+۴۲ مشتری جدید این هفته</small>
         </div>
         <div className="tpl-kpi-card">
           <span>نرخ ماندگاری ماهانه</span>
@@ -135,7 +148,9 @@ function FintechLiveApp() {
         <div className="tpl-subcard">
           <div className="tpl-subhead">
             <strong>روند رشد ۶ ماه اخیر</strong>
-            <span>ماه انتخابی: {months[activeMonth].name} ({toFaNum(months[activeMonth].val)}٪ هدف)</span>
+            <span>
+              {months[activeMonth].name}: {toFaNum(months[activeMonth].val)}٪ هدف
+            </span>
           </div>
           <div className="tpl-bars">
             {months.map((m, idx) => (
@@ -231,16 +246,16 @@ function FintechLiveApp() {
 }
 
 /* ============================================================================
-   2. Modern E-Commerce & Slide-Over Cart Live App
+   2. Modern E-Commerce & Slide-Over Cart Live App (Duotone Vector Icons)
    ============================================================================ */
 const STORE_PRODUCTS = [
-  { id: 'p1', name: 'هدفون استودیویی نویزکنسلینگ', cat: 'audio', price: 6450000, tag: 'پرفروش' },
-  { id: 'p2', name: 'کیبورد مکانیکی بی‌سیم آلومینیومی', cat: 'desk', price: 5200000, tag: 'جدید' },
-  { id: 'p3', name: 'استند مغناطیسی لپ‌تاپ و تبلت', cat: 'desk', price: 1950000, tag: 'اقتصادی' },
-  { id: 'p4', name: 'میکروفون پادکست یواس‌بی-سی', cat: 'audio', price: 4100000, tag: 'حرفه‌ای' },
+  { id: 'p1', name: 'هدفون استودیویی نویزکنسلینگ', cat: 'audio', price: 6450000, tag: 'پرفروش', Icon: IconHeadphones },
+  { id: 'p2', name: 'کیبورد مکانیکی بی‌سیم آلومینیومی', cat: 'desk', price: 5200000, tag: 'جدید', Icon: IconKeyboard },
+  { id: 'p3', name: 'مانیتور التراواید طراحی رنگ‌دقیق', cat: 'desk', price: 18900000, tag: 'حرفه‌ای', Icon: IconDesktop },
+  { id: 'p4', name: 'استند شارژر مگ‌سیف رومیزی', cat: 'audio', price: 2450000, tag: 'محبوب', Icon: IconSmartphone },
 ];
 
-function EcommerceLiveApp() {
+function EcommerceLiveApp({ brand }) {
   const [cat, setCat] = useState('all');
   const [cart, setCart] = useState({ p1: 1 });
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -283,8 +298,8 @@ function EcommerceLiveApp() {
     <div className="tpl-app tpl-relative">
       <div className="tpl-header-row">
         <div>
-          <span className="tpl-eyebrow">فروشگاه دیجیتال اسکیل‌پرو</span>
-          <h3>تجهیزات حرفه‌ای میزکار و استودیو</h3>
+          <span className="tpl-eyebrow">فروشگاه آنلاین {brand}</span>
+          <h3>تجهیزات منتخب میزکار و استودیو</h3>
         </div>
         <button
           type="button"
@@ -298,8 +313,8 @@ function EcommerceLiveApp() {
 
       <div className="tpl-seg">
         {[
-          { id: 'all', label: 'همهٔ محصولات' },
-          { id: 'audio', label: 'تجهیزات صوتی' },
+          { id: 'all', label: 'همهٔ کالاها' },
+          { id: 'audio', label: 'صوتی و جانبی' },
           { id: 'desk', label: 'ابزار میزکار' },
         ].map((c) => (
           <button
@@ -315,25 +330,30 @@ function EcommerceLiveApp() {
       </div>
 
       <div className="tpl-product-grid">
-        {visibleProducts.map((p) => (
-          <div key={p.id} className="tpl-product-card">
-            <div className="tpl-product-visual">
-              <span className="tpl-tag">{p.tag}</span>
-              <div className="tpl-product-glyph">{p.cat === 'audio' ? '🎧' : '⌨️'}</div>
+        {visibleProducts.map((p) => {
+          const ProdIcon = p.Icon;
+          return (
+            <div key={p.id} className="tpl-product-card">
+              <div className="tpl-product-visual">
+                <span className="tpl-tag">{p.tag}</span>
+                <div className="tpl-product-vector">
+                  <ProdIcon size={34} />
+                </div>
+              </div>
+              <strong>{p.name}</strong>
+              <div className="tpl-product-foot">
+                <span>{p.price.toLocaleString('fa-IR')} ت</span>
+                <button
+                  type="button"
+                  className="tpl-btn tpl-btn-primary"
+                  onClick={() => addToCart(p.id)}
+                >
+                  + خرید
+                </button>
+              </div>
             </div>
-            <strong>{p.name}</strong>
-            <div className="tpl-product-foot">
-              <span>{p.price.toLocaleString('fa-IR')} ت</span>
-              <button
-                type="button"
-                className="tpl-btn tpl-btn-primary"
-                onClick={() => addToCart(p.id)}
-              >
-                + خرید
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {drawerOpen && (
@@ -353,8 +373,8 @@ function EcommerceLiveApp() {
 
             {orderDone ? (
               <div className="tpl-empty">
-                <strong>سفارش شما با موفقیت ثبت شد! ✓</strong>
-                <p>کد رهگیری مرسوله به شماره همراه شما پیامک شد.</p>
+                <strong>سفارش شما در {brand} ثبت شد! ✓</strong>
+                <p>کد رهگیری مرسوله به شماره همراه شما پیامک گردید.</p>
               </div>
             ) : cartEntries.length === 0 ? (
               <div className="tpl-empty">سبد خرید فعلاً خالی است.</div>
@@ -395,7 +415,7 @@ function EcommerceLiveApp() {
                       if (coupon.trim().toUpperCase() === 'PRO20') setDiscountApplied(true);
                     }}
                   >
-                    اعمال کد
+                    اعمال
                   </button>
                 </div>
                 {discountApplied && (
@@ -403,7 +423,7 @@ function EcommerceLiveApp() {
                 )}
 
                 <div className="tpl-cart-total">
-                  <span>مبلغ قابل پرداخت:</span>
+                  <span>قابل پرداخت:</span>
                   <strong>{finalTotal.toLocaleString('fa-IR')} تومان</strong>
                 </div>
 
@@ -416,7 +436,7 @@ function EcommerceLiveApp() {
                     setOrderDone(true);
                   }}
                 >
-                  تکمیل و پرداخت آنلاین
+                  تایید و پرداخت آنلاین
                 </button>
               </>
             )}
@@ -428,7 +448,249 @@ function EcommerceLiveApp() {
 }
 
 /* ============================================================================
-   3. AI Workspace & Chat Assistant Live App
+   3. NEW: Online Appointment & Booking System Live App
+   ============================================================================ */
+function BookingLiveApp({ brand }) {
+  const services = [
+    { id: 'consult', title: 'مشاورهٔ تخصصی محصول', time: '۳۰ دقیقه', fee: '۴۵۰,۰۰۰ تومان' },
+    { id: 'audit', title: 'ممیزی فنی رابط و سرعت', time: '۶۰ دقیقه', fee: '۹۸۰,۰۰۰ تومان' },
+    { id: 'vip', title: 'طراحی اختصاصی استراتژی', time: '۹۰ دقیقه', fee: '۱,۶۰۰,۰۰۰ تومان' },
+  ];
+  const days = ['شنبه ۱۴ آذر', 'یکشنبه ۱۵ آذر', 'دوشنبه ۱۶ آذر', 'سه‌شنبه ۱۷ آذر'];
+  const slots = ['۱۰:۰۰', '۱۱:۳۰', '۱۵:۰۰', '۱۶:۳۰', '۱۸:۰۰'];
+
+  const [srvId, setSrvId] = useState('consult');
+  const [day, setDay] = useState(days[0]);
+  const [slot, setSlot] = useState(slots[1]);
+  const [guestName, setGuestName] = useState('');
+  const [bookedCode, setBookedCode] = useState('');
+
+  const activeSrv = services.find((s) => s.id === srvId) || services[0];
+
+  const confirmBooking = (e) => {
+    e.preventDefault();
+    if (!guestName.trim()) return;
+    setBookedCode(`SP-${Math.floor(1000 + Math.random() * 9000)}`);
+  };
+
+  return (
+    <div className="tpl-app">
+      <div className="tpl-header-row">
+        <div>
+          <span className="tpl-eyebrow">رزرواسیون هوشمند {brand}</span>
+          <h3>انتخاب خدمت و زمان جلسه</h3>
+        </div>
+        <span className="tpl-pill-ok">ظرفیت آزاد موجود</span>
+      </div>
+
+      {bookedCode ? (
+        <div className="tpl-subcard tpl-stack" style={{ textAlign: 'center' }}>
+          <div className="tpl-success-circle">✓</div>
+          <h3>نوبت شما با موفقیت نهایی شد!</h3>
+          <p className="tpl-muted">
+            <strong>{guestName}</strong> عزیز، جلسهٔ «{activeSrv.title}» برای روز <strong>{day}</strong> ساعت{' '}
+            <strong>{slot}</strong> ثبت گردید.
+          </p>
+          <div className="tpl-tracking-pill">
+            کد پیگیری رزرو: <strong dir="ltr">{bookedCode}</strong>
+          </div>
+          <button
+            type="button"
+            className="tpl-btn"
+            onClick={() => {
+              setBookedCode('');
+              setGuestName('');
+            }}
+          >
+            ثبت نوبت جدید
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="tpl-kpi-grid">
+            {services.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className="tpl-select-box"
+                data-active={srvId === s.id}
+                onClick={() => setSrvId(s.id)}
+              >
+                <strong>{s.title}</strong>
+                <span>مدت: {s.time}</span>
+                <small>{s.fee}</small>
+              </button>
+            ))}
+          </div>
+
+          <div className="tpl-two-col">
+            <div className="tpl-subcard tpl-stack">
+              <strong>۱. انتخاب روز و ساعت آزاد</strong>
+              <div className="tpl-seg">
+                {days.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    className="tpl-seg-btn"
+                    data-active={day === d}
+                    onClick={() => setDay(d)}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+              <div className="tpl-slot-grid">
+                {slots.map((sl) => (
+                  <button
+                    key={sl}
+                    type="button"
+                    className="tpl-slot-chip"
+                    data-active={slot === sl}
+                    onClick={() => setSlot(sl)}
+                  >
+                    ساعت {sl}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <form className="tpl-subcard tpl-stack" onSubmit={confirmBooking}>
+              <strong>۲. مشخصات رزروکننده</strong>
+              <input
+                className="tpl-input"
+                placeholder="نام و نام خانوادگی خود را وارد کنید..."
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                required
+              />
+              <div className="tpl-summary-line">
+                <span>زمان انتخابی:</span>
+                <strong>
+                  {day} · ساعت {slot}
+                </strong>
+              </div>
+              <button type="submit" className="tpl-btn tpl-btn-primary">
+                <IconCalendar size={16} />
+                <span>تایید نهایی و دریافت کد رهگیری</span>
+              </button>
+            </form>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+   4. NEW: Mobile-First Smart Bio & Digital Business Card Live App
+   ============================================================================ */
+function SmartBioLiveApp({ brand }) {
+  const [tab, setTab] = useState('links'); // 'links' | 'works' | 'contact'
+  const [clicks, setClicks] = useState({ l1: 142, l2: 89, l3: 64 });
+  const [msg, setMsg] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const bump = (k) => setClicks((p) => ({ ...p, [k]: p[k] + 1 }));
+
+  return (
+    <div className="tpl-app tpl-bio-shell">
+      <div className="tpl-bio-card">
+        <div className="tpl-bio-avatar">{brand.slice(0, 1)}</div>
+        <div className="tpl-bio-verified">
+          <h3>{brand}</h3>
+          <span className="tpl-pill-ok">تاییدشده ✓</span>
+        </div>
+        <p className="tpl-muted">طراحی محصول، توسعهٔ وب‌اپلیکیشن‌های سریع و مشاورهٔ مهندسی رابط کاربری</p>
+
+        <div className="tpl-seg" style={{ width: '100%', justifyContent: 'center' }}>
+          {[
+            { id: 'links', label: 'لینک‌های مهم' },
+            { id: 'works', label: 'نمونه کارها' },
+            { id: 'contact', label: 'پیام مستقیم' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className="tpl-seg-btn"
+              data-active={tab === t.id}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'links' && (
+          <div className="tpl-stack" style={{ width: '100%' }}>
+            <button type="button" className="tpl-bio-link" onClick={() => bump('l1')}>
+              <strong>رزرو جلسهٔ مشاورهٔ آنلاین</strong>
+              <span>{toFaNum(clicks.l1)} بازدید</span>
+            </button>
+            <button type="button" className="tpl-bio-link" onClick={() => bump('l2')}>
+              <strong>دریافت تعرفه و کاتالوگ خدمات</strong>
+              <span>{toFaNum(clicks.l2)} بازدید</span>
+            </button>
+            <button type="button" className="tpl-bio-link" onClick={() => bump('l3')}>
+              <strong>کانال آموزش طراحی رابط کاربری</strong>
+              <span>{toFaNum(clicks.l3)} بازدید</span>
+            </button>
+          </div>
+        )}
+
+        {tab === 'works' && (
+          <div className="tpl-stack" style={{ width: '100%', textAlign: 'start' }}>
+            <div className="tpl-list-row">
+              <div className="tpl-row-main">
+                <strong>بازطراحی سوپراپ پرداخت نوین</strong>
+                <span>افزایش ۴۲٪ نرخ تبدیل موبایل</span>
+              </div>
+              <span className="tpl-tag">۱۴۰۵</span>
+            </div>
+            <div className="tpl-list-row">
+              <div className="tpl-row-main">
+                <strong>سیستم طراحی یکپارچهٔ سازمانی</strong>
+                <span>۲۸ کامپوننت دسترس‌پذیر دوزبانه</span>
+              </div>
+              <span className="tpl-tag">۱۴۰۴</span>
+            </div>
+          </div>
+        )}
+
+        {tab === 'contact' && (
+          <form
+            className="tpl-stack"
+            style={{ width: '100%' }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (msg.trim()) {
+                setSent(true);
+                setMsg('');
+              }
+            }}
+          >
+            <input
+              className="tpl-input"
+              placeholder="پیام یا شماره تماس خود را بنویسید..."
+              value={msg}
+              onChange={(e) => {
+                setMsg(e.target.value);
+                setSent(false);
+              }}
+            />
+            <button type="submit" className="tpl-btn tpl-btn-primary">
+              <IconSend size={15} />
+              <span>ارسال فوری به {brand}</span>
+            </button>
+            {sent && <small className="up">پیام شما دریافت شد؛ به‌زودی پاسخ می‌دهیم ✓</small>}
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   5. AI Workspace & Chat Assistant Live App
    ============================================================================ */
 const QUICK_PROMPTS = [
   'بهترین زمان و منحنی برای باز شدن مودال چیست؟',
@@ -436,13 +698,13 @@ const QUICK_PROMPTS = [
   'پالت استاندارد تم تاریک چند سطح دارد؟',
 ];
 
-function AiWorkspaceLiveApp() {
+function AiWorkspaceLiveApp({ brand }) {
   const [model, setModel] = useState('طراح ارشد رابط');
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'سلام! من دستیار طراحی و مهندسی اسکیل‌پرو هستم. یکی از سوالات آمادهٔ زیر را بزنید یا سوال خودتان را بپرسید.',
+      text: `سلام! به دستیار هوشمند ${brand} خوش آمدید. یکی از سوالات آمادهٔ زیر را لمس کنید یا سوال خودتان را بنویسید.`,
       code: '',
     },
   ]);
@@ -456,22 +718,22 @@ function AiWorkspaceLiveApp() {
 
     if (q.includes('مودال')) {
       reply =
-        'برای مودال‌ها و دیالوگ‌ها از شروع scale(0.95) همراه با opacity: 0 و زمان ۲۰۰ تا ۲۴۰ میلی‌ثانیه استفاده کنید تا حس پرش صفر مطلق ایجاد نشود.';
+        'برای مودال‌ها و دیالوگ‌ها از شروع scale(0.95) همراه با opacity: 0 و زمان ۲۰۰ تا ۲۴۰ میلی‌ثانیه استفاده کنید.';
       code = '.dialog[data-starting-style] {\n  opacity: 0;\n  transform: scale(0.95);\n}';
     } else if (q.includes('فارسی') || q.includes('ایمیل')) {
       reply =
-        'در متون فارسی، رشته‌های چپ‌به‌راست مثل ایمیل، شماره تلفن و مسیر فایل را حتماً داخل تگ <bdi dir="ltr"> ایزوله کنید تا پرانتزها و علامت + جابه‌جا نشوند.';
+        'در متون فارسی، رشته‌های چپ‌به‌راست مثل ایمیل و شماره تلفن را داخل تگ <bdi dir="ltr"> ایزوله کنید.';
       code = '<p>ارسال به <bdi dir="ltr">info@skill-pro.ir</bdi></p>';
     } else if (q.includes('تاریک')) {
       reply =
-        'در تم تاریک به‌جای مشکی مطلق #000 و سایهٔ سفید، از ۴ سطح روشنایی پس‌زمینه و حاشیهٔ نیمه‌شفاف rgba(255,255,255,0.08) بهره ببرید.';
+        'در تم تاریک به‌جای مشکی مطلق #000 و سایهٔ سفید، از ۴ سطح روشنایی پس‌زمینه و حاشیهٔ نیمه‌شفاف بهره ببرید.';
       code = '--bg-canvas: #0b0e14;\n--bg-surface-1: #111620;\n--border-subtle: rgba(255, 255, 255, 0.08);';
     }
 
     setMessages((prev) => [
       ...prev,
       { role: 'user', text: q },
-      { role: 'assistant', text: `[مدل: ${model}] — ${reply}`, code },
+      { role: 'assistant', text: `[${model}] — ${reply}`, code },
     ]);
     setInput('');
   };
@@ -480,7 +742,7 @@ function AiWorkspaceLiveApp() {
     <div className="tpl-app">
       <div className="tpl-header-row">
         <div>
-          <span className="tpl-eyebrow">میزکار هوشمند تیم محصول</span>
+          <span className="tpl-eyebrow">میزکار هوشمند {brand}</span>
           <h3>دستیار گفتگوی مهندسی طراحی</h3>
         </div>
         <div className="tpl-seg">
@@ -500,12 +762,7 @@ function AiWorkspaceLiveApp() {
 
       <div className="tpl-prompt-chips">
         {QUICK_PROMPTS.map((qp) => (
-          <button
-            key={qp}
-            type="button"
-            className="tpl-chip"
-            onClick={() => sendPrompt(qp)}
-          >
+          <button key={qp} type="button" className="tpl-chip" onClick={() => sendPrompt(qp)}>
             {qp}
           </button>
         ))}
@@ -533,7 +790,7 @@ function AiWorkspaceLiveApp() {
       >
         <input
           className="tpl-input"
-          placeholder="سوال خود را بنویسید و Enter بزنید..."
+          placeholder="سوال خود را بنویسید..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
@@ -547,15 +804,15 @@ function AiWorkspaceLiveApp() {
 }
 
 /* ============================================================================
-   4. Kanban Task & Project Board Live App
+   6. Kanban Task & Project Board Live App
    ============================================================================ */
-function KanbanLiveApp() {
+function KanbanLiveApp({ brand }) {
   const [taskText, setTaskText] = useState('');
   const [priority, setPriority] = useState('فوری');
   const [tasks, setTasks] = useState([
-    { id: 1, title: 'طراحی سیستم آیکون‌های راست‌به‌چپ', col: 'todo', prio: 'فوری' },
-    { id: 2, title: 'اتصال درگاه پرداخت و صفحهٔ تسویه', col: 'doing', prio: 'فوری' },
-    { id: 3, title: 'ممیزی سرعت لود فونت وزیرمتن', col: 'done', prio: 'عادی' },
+    { id: 1, title: 'طراحی سیستم آیکون‌های دوتون جذاب', col: 'todo', prio: 'فوری' },
+    { id: 2, title: 'بهینه‌سازی کامل تجربهٔ لمسی موبایل', col: 'doing', prio: 'فوری' },
+    { id: 3, title: 'باندل محلی فونت وزیرمتن', col: 'done', prio: 'عادی' },
   ]);
 
   const addTask = (e) => {
@@ -586,7 +843,7 @@ function KanbanLiveApp() {
     <div className="tpl-app">
       <div className="tpl-header-row">
         <div>
-          <span className="tpl-eyebrow">مدیریت چابک اسپرینت</span>
+          <span className="tpl-eyebrow">مدیریت اسپرینت {brand}</span>
           <h3>برد وظایف و پیگیری پروژه</h3>
         </div>
         <form className="tpl-inline-form" onSubmit={addTask}>
@@ -656,9 +913,9 @@ function KanbanLiveApp() {
 }
 
 /* ============================================================================
-   5. SaaS Startup Landing & Dynamic Pricing Live App
+   7. SaaS Startup Landing & Dynamic Pricing Live App
    ============================================================================ */
-function SaasLandingLiveApp() {
+function SaasLandingLiveApp({ brand }) {
   const [annual, setAnnual] = useState(true);
   const [openFaq, setOpenFaq] = useState(0);
   const [leadEmail, setLeadEmail] = useState('');
@@ -688,16 +945,16 @@ function SaasLandingLiveApp() {
     },
     {
       q: 'آیا می‌توانم هر زمان بین پلن ماهانه و سالانه جابه‌جا شوم؟',
-      a: 'کاملاً! مابه‌التفاوت اعتبار باقی‌مانده به صورت خودکار و شفاف در حساب شما منظور می‌گردد.',
+      a: 'کاملاً! مابه‌التفاوت اعتبار باقی‌مانده به صورت خودکار در حساب شما منظور می‌گردد.',
     },
   ];
 
   return (
     <div className="tpl-app">
       <div className="tpl-landing-hero">
-        <span className="tpl-eyebrow">نسخهٔ جدید ۱۴۰۵ منتشر شد</span>
-        <h3>ابزار یکپارچهٔ رشد و مدیریت تیم‌های محصول</h3>
-        <p>سرعت استقرار خود را ۳ برابر کنید؛ بدون پیچیدگی فنی و با تجربهٔ کاربری کاملاً بومی.</p>
+        <span className="tpl-eyebrow">پلتفرم ابری {brand}</span>
+        <h3>ابزار یکپارچهٔ رشد و مدیریت تیم‌های مدرن</h3>
+        <p>سرعت استقرار محصول خود را ۳ برابر کنید؛ کاملاً واکنش‌گرا، سریع و بدون پیچیدگی فنی.</p>
 
         <form
           className="tpl-lead-form"
@@ -760,10 +1017,7 @@ function SaasLandingLiveApp() {
                   <li key={f}>✓ {f}</li>
                 ))}
               </ul>
-              <button
-                type="button"
-                className={`tpl-btn ${pl.featured ? 'tpl-btn-primary' : ''}`}
-              >
+              <button type="button" className={`tpl-btn ${pl.featured ? 'tpl-btn-primary' : ''}`}>
                 انتخاب این پلن
               </button>
             </div>
@@ -792,10 +1046,10 @@ function SaasLandingLiveApp() {
 }
 
 /* ============================================================================
-   6. Auth & Two-Step OTP Flow Live App
+   8. Auth & Two-Step OTP Flow Live App
    ============================================================================ */
-function AuthOtpLiveApp() {
-  const [step, setStep] = useState('phone'); // 'phone' | 'otp' | 'done'
+function AuthOtpLiveApp({ brand }) {
+  const [step, setStep] = useState('phone');
   const [phone, setPhone] = useState('09123456789');
   const [code, setCode] = useState('4819');
   const [err, setErr] = useState('');
@@ -825,7 +1079,7 @@ function AuthOtpLiveApp() {
       <div className="tpl-auth-card">
         {step === 'phone' && (
           <form className="tpl-stack" onSubmit={submitPhone}>
-            <span className="tpl-eyebrow">ورود امن به حساب کاربری</span>
+            <span className="tpl-eyebrow">ورود امن به {brand}</span>
             <h3>شماره همراه خود را وارد کنید</h3>
             <p className="tpl-muted">کد تایید یک‌بارمصرف پیامکی بلافاصله ارسال می‌شود.</p>
             <input
@@ -850,7 +1104,9 @@ function AuthOtpLiveApp() {
         {step === 'otp' && (
           <form className="tpl-stack" onSubmit={submitOtp}>
             <span className="tpl-eyebrow">مرحلهٔ دوم — تایید هویت</span>
-            <h3>کد ارسال‌شده به <bdi dir="ltr">{phone}</bdi></h3>
+            <h3>
+              کد ارسال‌شده به <bdi dir="ltr">{phone}</bdi>
+            </h3>
             <input
               className="tpl-input tpl-otp-box"
               dir="ltr"
@@ -865,7 +1121,7 @@ function AuthOtpLiveApp() {
             />
             {err && <small className="err-text">{err}</small>}
             <button type="submit" className="tpl-btn tpl-btn-primary">
-              تایید و ورود به میزکار
+              تایید و ورود به {brand}
             </button>
             <button type="button" className="tpl-btn" onClick={() => setStep('phone')}>
               ویرایش شماره موبایل
@@ -877,7 +1133,7 @@ function AuthOtpLiveApp() {
           <div className="tpl-stack" style={{ textAlign: 'center' }}>
             <div className="tpl-success-circle">✓</div>
             <h3>خوش آمدید! احراز هویت انجام شد</h3>
-            <p className="tpl-muted">نشست امن شما با موفقیت روی این دستگاه فعال گردید.</p>
+            <p className="tpl-muted">نشست امن شما در {brand} با موفقیت فعال گردید.</p>
             <button type="button" className="tpl-btn" onClick={() => setStep('phone')}>
               تست مجدد جریان ورود
             </button>
@@ -889,42 +1145,52 @@ function AuthOtpLiveApp() {
 }
 
 /* ============================================================================
-   Main Studio View: Multi-Template Runner + Visual Customizer + Live Code Sandbox
+   Main Studio View: 8 Live Templates + Brand Customizer + Mobile-First Controls
    ============================================================================ */
 export function TemplateStudioView({ onOpenSkill }) {
   const [activeTemplateId, setActiveTemplateId] = useState(LIVE_TEMPLATES[0].id);
+  const [brandName, setBrandName] = useState('اسکیل‌پرو');
   const [paletteId, setPaletteId] = useState('indigo');
   const [radiusId, setRadiusId] = useState('balanced');
   const [previewDark, setPreviewDark] = useState(true);
-  const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'tablet' | 'mobile'
+  const [viewport, setViewport] = useState('desktop');
   const [fullscreen, setFullscreen] = useState(false);
-  const [studioMode, setStudioMode] = useState('live'); // 'live' | 'sandbox' | 'prompt'
+  const [studioMode, setStudioMode] = useState('live'); // 'live' | 'sandbox' | 'react' | 'prompt'
+  const [mobileCustomizerOpen, setMobileCustomizerOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedType, setCopiedType] = useState('');
 
   const activeTemplate =
     LIVE_TEMPLATES.find((t) => t.id === activeTemplateId) || LIVE_TEMPLATES[0];
   const palette = BRAND_PALETTES.find((p) => p.id === paletteId) || BRAND_PALETTES[0];
   const radius = RADIUS_PRESETS.find((r) => r.id === radiusId) || RADIUS_PRESETS[1];
+  const displayBrand = brandName.trim() || 'اسکیل‌پرو';
 
   const [sandboxHtml, setSandboxHtml] = useState(() =>
     buildStandaloneTemplateHtml(LIVE_TEMPLATES[0].id, {
+      brandName: 'اسکیل‌پرو',
       accent: BRAND_PALETTES[0].hex,
       outerRadius: RADIUS_PRESETS[1].outer,
       dark: true,
     })
   );
 
+  const reactCode = buildReactComponentCode(activeTemplateId, {
+    brandName: displayBrand,
+    accent: palette.hex,
+    outerRadius: radius.outer,
+  });
+
   useEffect(() => {
     setSandboxHtml(
       buildStandaloneTemplateHtml(activeTemplateId, {
+        brandName: displayBrand,
         accent: palette.hex,
         outerRadius: radius.outer,
         dark: previewDark,
       })
     );
-  }, [activeTemplateId, palette.hex, radius.outer, previewDark]);
+  }, [activeTemplateId, displayBrand, palette.hex, radius.outer, previewDark]);
 
   const handleDownloadHtml = () => {
     const blob = new Blob([sandboxHtml], { type: 'text/html;charset=utf-8' });
@@ -936,34 +1202,39 @@ export function TemplateStudioView({ onOpenSkill }) {
     URL.revokeObjectURL(url);
   };
 
-  const handleCopyCode = () => {
-    navigator.clipboard?.writeText(sandboxHtml);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 1600);
-  };
-
-  const handleCopyPrompt = () => {
-    navigator.clipboard?.writeText(activeTemplate.aiPrompt);
-    setCopiedPrompt(true);
-    setTimeout(() => setCopiedPrompt(false), 1600);
+  const copyToClipboard = (text, key) => {
+    navigator.clipboard?.writeText(text);
+    setCopiedType(key);
+    setTimeout(() => setCopiedType(''), 1600);
   };
 
   return (
     <div className="stack-lg">
-      {/* 1. Easy Visual Template Selector Grid */}
+      <SectionGuide sectionKey="studio" />
+
+      {/* 1. Mobile-Friendly Snap Carousel / Grid of 8 Live Templates */}
       <section className="surface-card studio-picker-section">
         <div className="studio-top-intro">
-          <div>
-            <h2>استودیوی قالب‌های زنده و آمادهٔ اجرا</h2>
-            <p>
-              یک قالب را انتخاب کنید، رنگ و فرم گوشه‌ها را به سلیقهٔ خود تغییر دهید، زنده با آن کار کنید یا فایل
-              کامل و مستقل آن را با یک کلیک دانلود نمایید.
-            </p>
+          <div className="brand-inline-editor">
+            <label htmlFor="studio-brand-input">نام برند شما در قالب:</label>
+            <input
+              id="studio-brand-input"
+              type="text"
+              className="text-input brand-mini-input"
+              value={brandName}
+              onChange={(e) => setBrandName(e.target.value)}
+              placeholder="مثلاً دیجی‌نوا یا کلینیک سپید..."
+            />
           </div>
+
           <div className="studio-quick-export">
-            <button type="button" className="btn btn-with-icon" onClick={handleCopyCode}>
-              {copiedCode ? <IconCheck size={15} /> : <IconCopy size={15} />}
-              <span>{copiedCode ? 'کد کپی شد ✓' : 'کپی کد HTML کامل'}</span>
+            <button
+              type="button"
+              className="btn btn-with-icon"
+              onClick={() => copyToClipboard(reactCode, 'react')}
+            >
+              {copiedType === 'react' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+              <span>{copiedType === 'react' ? 'کد React کپی شد ✓' : 'کپی کد React'}</span>
             </button>
             <button
               type="button"
@@ -971,12 +1242,16 @@ export function TemplateStudioView({ onOpenSkill }) {
               onClick={handleDownloadHtml}
             >
               <IconDownload size={15} />
-              <span>دانلود قالب آماده (.html)</span>
+              <span>دانلود فایل آماده (.html)</span>
             </button>
           </div>
         </div>
 
-        <div className="template-cards-strip">
+        <div className="mobile-swipe-hint">
+          <span>۸ قالب آماده — روی موبایل به چپ و راست بکشید:</span>
+        </div>
+
+        <div className="template-cards-strip" role="listbox" aria-label="انتخاب قالب زنده">
           {LIVE_TEMPLATES.map((tpl) => {
             const IconComp = getTemplateIcon(tpl.id);
             const active = tpl.id === activeTemplateId;
@@ -984,14 +1259,16 @@ export function TemplateStudioView({ onOpenSkill }) {
               <button
                 key={tpl.id}
                 type="button"
+                role="option"
+                aria-selected={active}
                 className="template-select-card"
                 data-active={active}
                 onClick={() => setActiveTemplateId(tpl.id)}
               >
                 <div className="template-select-head">
-                  <span className="template-select-icon">
+                  <IconBadge tone={tpl.tone} size="sm">
                     <IconComp size={18} />
-                  </span>
+                  </IconBadge>
                   <span className="template-select-badge">{tpl.badge}</span>
                 </div>
                 <strong>{tpl.title}</strong>
@@ -1005,8 +1282,7 @@ export function TemplateStudioView({ onOpenSkill }) {
       {/* 2. Studio Control Bar + Live Running Viewport */}
       <section className={`surface-card studio-workbench ${fullscreen ? 'is-fullscreen' : ''}`}>
         <div className="studio-toolbar">
-          {/* Mode Switcher */}
-          <div className="segmented">
+          <div className="segmented studio-mode-seg">
             <button
               type="button"
               className="seg-btn"
@@ -1014,7 +1290,7 @@ export function TemplateStudioView({ onOpenSkill }) {
               onClick={() => setStudioMode('live')}
             >
               <IconSparkles size={14} />
-              <span>اپلیکیشن تعاملی زنده</span>
+              <span>اجرای زنده</span>
             </button>
             <button
               type="button"
@@ -1023,7 +1299,15 @@ export function TemplateStudioView({ onOpenSkill }) {
               onClick={() => setStudioMode('sandbox')}
             >
               <IconCode size={14} />
-              <span>ویرایشگر زندهٔ کد در مرورگر</span>
+              <span>ویرایشگر HTML</span>
+            </button>
+            <button
+              type="button"
+              className="seg-btn"
+              data-active={studioMode === 'react'}
+              onClick={() => setStudioMode('react')}
+            >
+              <span>کد React</span>
             </button>
             <button
               type="button"
@@ -1031,12 +1315,21 @@ export function TemplateStudioView({ onOpenSkill }) {
               data-active={studioMode === 'prompt'}
               onClick={() => setStudioMode('prompt')}
             >
-              <span>پرامپت هوش مصنوعی</span>
+              <span>پرامپت AI</span>
             </button>
           </div>
 
-          {/* Zero-Code Visual Theme Customizer */}
-          <div className="studio-customizers">
+          <button
+            type="button"
+            className="btn btn-sm mobile-customizer-toggle"
+            data-active={mobileCustomizerOpen}
+            onClick={() => setMobileCustomizerOpen((o) => !o)}
+          >
+            <IconSliders size={15} />
+            <span>{mobileCustomizerOpen ? 'بستن تنظیمات ظاهر' : 'شخصی‌سازی رنگ و قاب'}</span>
+          </button>
+
+          <div className={`studio-customizers ${mobileCustomizerOpen ? 'is-open' : ''}`}>
             <div className="swatch-group" role="group" aria-label="رنگ برند قالب">
               {BRAND_PALETTES.map((p) => (
                 <button
@@ -1126,6 +1419,15 @@ export function TemplateStudioView({ onOpenSkill }) {
           </div>
         </div>
 
+        {/* Contextual Usage Micro-Guide for Active Template */}
+        <div className="template-usage-bar">
+          <IconHelp size={16} />
+          <span>
+            <strong>راهنمای کار با این قالب: </strong>
+            {activeTemplate.usageHint}
+          </span>
+        </div>
+
         {/* Mode 1: Interactive React Live App */}
         {studioMode === 'live' && (
           <div className="studio-stage-bg">
@@ -1149,16 +1451,18 @@ export function TemplateStudioView({ onOpenSkill }) {
                 <div className="browser-url" dir="ltr">
                   https://app.skill-pro.ir/{activeTemplateId}
                 </div>
-                <span className="browser-live-tag">اجرای زنده</span>
+                <span className="browser-live-tag">اجرای زنده ●</span>
               </div>
 
               <div className="studio-canvas-body">
-                {activeTemplateId === 'fintech-dashboard' && <FintechLiveApp />}
-                {activeTemplateId === 'ecommerce-store' && <EcommerceLiveApp />}
-                {activeTemplateId === 'ai-workspace' && <AiWorkspaceLiveApp />}
-                {activeTemplateId === 'kanban-board' && <KanbanLiveApp />}
-                {activeTemplateId === 'saas-landing' && <SaasLandingLiveApp />}
-                {activeTemplateId === 'auth-otp' && <AuthOtpLiveApp />}
+                {activeTemplateId === 'fintech-dashboard' && <FintechLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'ecommerce-store' && <EcommerceLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'booking-system' && <BookingLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'smart-bio' && <SmartBioLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'ai-workspace' && <AiWorkspaceLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'kanban-board' && <KanbanLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'saas-landing' && <SaasLandingLiveApp brand={displayBrand} />}
+                {activeTemplateId === 'auth-otp' && <AuthOtpLiveApp brand={displayBrand} />}
               </div>
             </div>
           </div>
@@ -1170,7 +1474,13 @@ export function TemplateStudioView({ onOpenSkill }) {
             <div className="sandbox-editor-col">
               <div className="sandbox-pane-head">
                 <strong>ویرایشگر زندهٔ کد (HTML + CSS + JS)</strong>
-                <span>هر تغییری بدهید بلافاصله در پیش‌نمایش روبه‌رو اجرا می‌شود</span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => copyToClipboard(sandboxHtml, 'html')}
+                >
+                  {copiedType === 'html' ? 'کپی شد ✓' : 'کپی کل کد HTML'}
+                </button>
               </div>
               <textarea
                 className="code-textarea sandbox-textarea"
@@ -1183,9 +1493,9 @@ export function TemplateStudioView({ onOpenSkill }) {
 
             <div className="sandbox-preview-col">
               <div className="sandbox-pane-head">
-                <strong>خروجی زنده داخل مرورگر (Iframe Sandbox)</strong>
-                <button type="button" className="btn btn-sm" onClick={handleDownloadHtml}>
-                  دانلود همین فایل (.html)
+                <strong>پیش‌نمایش آنی داخل مرورگر</strong>
+                <button type="button" className="btn btn-sm btn-primary" onClick={handleDownloadHtml}>
+                  دانلود فایل (.html)
                 </button>
               </div>
               <iframe
@@ -1198,7 +1508,27 @@ export function TemplateStudioView({ onOpenSkill }) {
           </div>
         )}
 
-        {/* Mode 3: Ready-to-Paste AI Prompt + Applied Skills */}
+        {/* Mode 3: Production React + Tailwind Component Code */}
+        {studioMode === 'react' && (
+          <div className="stack-md">
+            <div className="sandbox-pane-head">
+              <strong>کامپوننت آمادهٔ React + Tailwind با نام برند «{displayBrand}»</strong>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm btn-with-icon"
+                onClick={() => copyToClipboard(reactCode, 'reactPane')}
+              >
+                {copiedType === 'reactPane' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                <span>{copiedType === 'reactPane' ? 'کپی شد ✓' : 'کپی کامپوننت JSX'}</span>
+              </button>
+            </div>
+            <pre className="code-block" dir="ltr">
+              <code>{reactCode}</code>
+            </pre>
+          </div>
+        )}
+
+        {/* Mode 4: Ready-to-Paste AI Prompt + Applied Skills */}
         {studioMode === 'prompt' && (
           <div className="prompt-ready-box stack-md">
             <div className="info-callout">
@@ -1215,15 +1545,15 @@ export function TemplateStudioView({ onOpenSkill }) {
               <button
                 type="button"
                 className="btn btn-primary btn-with-icon"
-                onClick={handleCopyPrompt}
+                onClick={() => copyToClipboard(activeTemplate.aiPrompt, 'prompt')}
               >
-                {copiedPrompt ? <IconCheck size={15} /> : <IconCopy size={15} />}
-                <span>{copiedPrompt ? 'پرامپت کپی شد ✓' : 'کپی پرامپت آماده'}</span>
+                {copiedType === 'prompt' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+                <span>{copiedType === 'prompt' ? 'پرامپت کپی شد ✓' : 'کپی پرامپت آماده'}</span>
               </button>
             </div>
 
             <div className="applied-skills-row">
-              <span>مهارت‌های اسکیل‌پرو به‌کاررفته در این قالب:</span>
+              <span>مهارت‌های اسکیل‌پرو به‌کاررفته در این قالب (کلیک برای مطالعهٔ راهنما):</span>
               {activeTemplate.skillsUsed.map((sk) => (
                 <button
                   key={sk}

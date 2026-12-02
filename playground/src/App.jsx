@@ -3,8 +3,10 @@ import catalog from '../../integrations/catalog.json';
 import { getJalaliToday, toFaNum } from './utils/fa.js';
 import {
   BrandLogoMark,
+  IconBadge,
   IconTemplate,
   IconSliders,
+  IconShieldCheck,
   IconFlask,
   IconBook,
   IconDownload,
@@ -16,8 +18,10 @@ import {
   IconCopy,
   IconCheck,
 } from './components/Icons.jsx';
+import { SectionGuide } from './components/SectionGuide.jsx';
 import { TemplateStudioView } from './components/TemplateStudioView.jsx';
 import { QuickToolsView } from './components/QuickToolsView.jsx';
+import { AuditorView } from './components/AuditorView.jsx';
 import { RouterWizardView } from './components/RouterWizardView.jsx';
 import { LabsView } from './components/LabsView.jsx';
 import { ExplorerView } from './components/ExplorerView.jsx';
@@ -30,32 +34,50 @@ const INSTALL_CLI = 'npx skills add https://github.com/rahmaniho/Skill-pro';
 const NAV_ITEMS = [
   {
     id: 'studio',
+    tone: 'indigo',
     label: 'قالب‌های زنده',
-    sub: `${toFaNum(6)} اپ اجرایی آماده`,
+    mobileLabel: 'قالب‌ها',
+    sub: `${toFaNum(8)} اپ آماده در مرورگر`,
     Icon: IconTemplate,
   },
   {
     id: 'tools',
-    label: 'ابزارهای کاربردی',
-    sub: 'محاسبه‌گر و ممیز کد',
+    tone: 'cyan',
+    label: 'جعبه ابزار',
+    mobileLabel: 'ابزارها',
+    sub: `${toFaNum(6)} تولیدکنندهٔ کد و چک‌لیست`,
     Icon: IconSliders,
   },
   {
+    id: 'auditor',
+    tone: 'emerald',
+    label: 'ممیز هوشمند کد',
+    mobileLabel: 'ممیز کد',
+    sub: 'بررسی و اصلاح خودکار ✨',
+    Icon: IconShieldCheck,
+  },
+  {
     id: 'labs',
-    label: 'کارگاه و مسیریاب',
-    sub: `${toFaNum(8)} شبیه‌ساز قبل و بعد`,
+    tone: 'violet',
+    label: 'کارگاه قبل و بعد',
+    mobileLabel: 'کارگاه‌ها',
+    sub: `${toFaNum(8)} شبیه‌ساز + مسیریاب`,
     Icon: IconFlask,
   },
   {
     id: 'knowledge',
-    label: 'مهارت‌ها و واژه‌نامه',
-    sub: `${toFaNum(catalog.skillCount)} مهارت فارسی`,
+    tone: 'amber',
+    label: 'دانشنامهٔ فارسی',
+    mobileLabel: 'دانشنامه',
+    sub: `${toFaNum(catalog.skillCount)} مهارت و واژه‌نامه`,
     Icon: IconBook,
   },
   {
     id: 'install',
-    label: 'نصب و خروجی ایجنت',
-    sub: 'ساخت فایل قوانین',
+    tone: 'rose',
+    label: 'نصب در ایجنت',
+    mobileLabel: 'نصب',
+    sub: 'ساخت فایل قوانین پروژه',
     Icon: IconDownload,
   },
 ];
@@ -64,8 +86,8 @@ export default function App() {
   const [theme, setTheme] = useState('dark');
   const [dir, setDir] = useState('rtl');
   const [activeNav, setActiveNav] = useState('studio');
-  const [labsSubTab, setLabsSubTab] = useState('labs'); // 'labs' | 'wizard'
-  const [knowledgeSubTab, setKnowledgeSubTab] = useState('skills'); // 'skills' | 'vocab'
+  const [labsSubTab, setLabsSubTab] = useState('labs');
+  const [knowledgeSubTab, setKnowledgeSubTab] = useState('skills');
   const [focusedSkill, setFocusedSkill] = useState('emil-design-eng');
   const [focusedVocab, setFocusedVocab] = useState('');
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -89,6 +111,11 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const switchSection = (id) => {
+    setActiveNav(id);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const handleOpenSkill = (skillName) => {
     setFocusedSkill(skillName);
     setActiveNav('knowledge');
@@ -105,17 +132,17 @@ export default function App() {
 
   const handleNavigateLegacyTab = (tabId) => {
     if (tabId === 'labs') {
-      setActiveNav('labs');
+      switchSection('labs');
       setLabsSubTab('labs');
     } else if (tabId === 'auditor') {
-      setActiveNav('tools');
+      switchSection('auditor');
     } else if (tabId === 'explorer') {
-      setActiveNav('knowledge');
+      switchSection('knowledge');
       setKnowledgeSubTab('skills');
     } else if (tabId === 'install') {
-      setActiveNav('install');
+      switchSection('install');
     } else {
-      setActiveNav('studio');
+      switchSection('studio');
     }
   };
 
@@ -136,29 +163,27 @@ export default function App() {
         پرش مستقیم به محتوای اصلی
       </a>
 
-      {/* Top Software Header */}
+      {/* Crisp Mobile-Friendly Top Bar */}
       <header className="software-topbar">
-        <div className="software-topbar-start">
-          <button
-            type="button"
-            className="brand-lockup"
-            onClick={() => setActiveNav('studio')}
-            aria-label="صفحهٔ اصلی استودیو اسکیل‌پرو"
-          >
-            <BrandLogoMark size={36} />
-            <div className="brand-text">
-              <div className="brand-title-row">
-                <span className="brand-fa">استودیو اسکیل‌پرو</span>
-                <span className="brand-en" dir="ltr">
-                  Skill-pro Studio
-                </span>
-              </div>
-              <span className="brand-sub">اجرای زندهٔ قالب‌ها و ابزار مهندسی طراحی</span>
+        <button
+          type="button"
+          className="brand-lockup"
+          onClick={() => switchSection('studio')}
+          aria-label="صفحهٔ اصلی استودیو اسکیل‌پرو"
+        >
+          <BrandLogoMark size={36} />
+          <div className="brand-text">
+            <div className="brand-title-row">
+              <span className="brand-fa">استودیو اسکیل‌پرو</span>
+              <span className="brand-en" dir="ltr">
+                Pro v4
+              </span>
             </div>
-          </button>
-        </div>
+            <span className="brand-sub">پلتفرم جامع قالب‌های زنده و مهندسی رابط کاربری</span>
+          </div>
+        </button>
 
-        {/* One-Click Quick CLI Install Pill */}
+        {/* Desktop One-Click CLI Install Pill */}
         <div className="quick-cli-pill" title="نصب کامل بستهٔ اسکیل‌پرو با یک کلیک">
           <IconTerminal size={15} />
           <code dir="ltr">{INSTALL_CLI}</code>
@@ -169,7 +194,7 @@ export default function App() {
         </div>
 
         <div className="header-actions">
-          <span className="jalali-badge">{getJalaliToday()}</span>
+          <span className="jalali-badge hide-on-mobile">{getJalaliToday()}</span>
 
           <button
             ref={searchBtnRef}
@@ -178,19 +203,21 @@ export default function App() {
             onClick={() => setCmdOpen(true)}
             aria-label="جستجوی سریع"
           >
-            <IconSearch size={15} />
-            <span>جستجو...</span>
-            <kbd dir="ltr">⌘K</kbd>
+            <IconSearch size={16} />
+            <span className="hide-on-xs">جستجو...</span>
+            <kbd className="hide-on-mobile" dir="ltr">
+              ⌘K
+            </kbd>
           </button>
 
           <button
             type="button"
             className="btn btn-sm"
             onClick={() => setDir((d) => (d === 'rtl' ? 'ltr' : 'rtl'))}
-            title="تغییر جهت چیدمان"
+            title="تغییر جهت چیدمان (RTL / LTR)"
           >
-            <IconGlobe size={15} />
-            <span>{dir === 'rtl' ? 'RTL' : 'LTR'}</span>
+            <IconGlobe size={16} />
+            <span className="hide-on-xs">{dir === 'rtl' ? 'RTL' : 'LTR'}</span>
           </button>
 
           <button
@@ -199,53 +226,59 @@ export default function App() {
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             aria-label="تغییر تم روشن و تاریک"
           >
-            {theme === 'dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
-            <span>{theme === 'dark' ? 'روشن' : 'تاریک'}</span>
+            {theme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}
+            <span className="hide-on-xs">{theme === 'dark' ? 'روشن' : 'تاریک'}</span>
           </button>
         </div>
       </header>
 
-      {/* Main Desktop-Grade Software Body: Sidebar + Active Workspace */}
+      {/* Main Software Body: Jewel-Icon Sidebar + Active Workspace */}
       <div className="software-body">
         <aside className="software-sidebar" aria-label="منوی اصلی نرم‌افزار">
           <nav className="sidebar-nav">
-            {NAV_ITEMS.map(({ id, label, sub, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                className="sidebar-item"
-                data-active={activeNav === id}
-                onClick={() => setActiveNav(id)}
-              >
-                <span className="sidebar-item-icon">
-                  <Icon size={18} />
-                </span>
-                <span className="sidebar-item-text">
-                  <strong>{label}</strong>
-                  <small>{sub}</small>
-                </span>
-              </button>
-            ))}
+            {NAV_ITEMS.map(({ id, tone, label, sub, Icon }) => {
+              const active = activeNav === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className="sidebar-item"
+                  data-active={active}
+                  onClick={() => switchSection(id)}
+                >
+                  <IconBadge tone={tone} size="sm">
+                    <Icon size={18} />
+                  </IconBadge>
+                  <span className="sidebar-item-text">
+                    <strong>{label}</strong>
+                    <small>{sub}</small>
+                  </span>
+                </button>
+              );
+            })}
           </nav>
 
           <div className="sidebar-mini-card">
-            <img
-              src="/app-icon-192.png"
-              alt="نشان اسکیل‌پرو"
-              width="44"
-              height="44"
-              className="sidebar-emblem"
-            />
-            <div>
-              <strong>بستهٔ کامل ۲۸ مهارت</strong>
-              <p>سازگار با Claude Code، Cursor، Copilot و Windsurf</p>
+            <div className="sidebar-mini-top">
+              <img
+                src="/app-icon-192.png"
+                alt="نشان اسکیل‌پرو"
+                width="42"
+                height="42"
+                className="sidebar-emblem"
+              />
+              <div>
+                <strong>نصب سریع در ترمینال</strong>
+                <span>هر ۲۸ مهارت با یک دستور</span>
+              </div>
             </div>
             <button
               type="button"
-              className="btn btn-sm btn-primary"
-              onClick={() => setActiveNav('install')}
+              className="btn btn-sm btn-primary btn-with-icon"
+              onClick={copyInstallCli}
             >
-              دریافت برای پروژهٔ من
+              {copiedCli ? <IconCheck size={14} /> : <IconCopy size={14} />}
+              <span>{copiedCli ? 'دستور نصب کپی شد ✓' : 'کپی دستور npx skills'}</span>
             </button>
           </div>
         </aside>
@@ -253,10 +286,13 @@ export default function App() {
         <main id="main-content" className="software-workspace">
           {activeNav === 'studio' && <TemplateStudioView onOpenSkill={handleOpenSkill} />}
 
-          {activeNav === 'tools' && <QuickToolsView onOpenSkill={handleOpenSkill} />}
+          {activeNav === 'tools' && <QuickToolsView />}
+
+          {activeNav === 'auditor' && <AuditorView onOpenSkill={handleOpenSkill} />}
 
           {activeNav === 'labs' && (
             <div className="stack-lg">
+              <SectionGuide sectionKey="labs" />
               <div className="surface-card sheet-switcher-bar">
                 <div className="segmented">
                   <button
@@ -291,6 +327,7 @@ export default function App() {
 
           {activeNav === 'knowledge' && (
             <div className="stack-lg">
+              <SectionGuide sectionKey="knowledge" />
               <div className="surface-card sheet-switcher-bar">
                 <div className="segmented">
                   <button
@@ -323,22 +360,29 @@ export default function App() {
             </div>
           )}
 
-          {activeNav === 'install' && <InstallView catalog={catalog} />}
+          {activeNav === 'install' && (
+            <div className="stack-lg">
+              <SectionGuide sectionKey="install" />
+              <InstallView catalog={catalog} />
+            </div>
+          )}
         </main>
       </div>
 
-      {/* Mobile Bottom Tab Bar for Native App Feel on Phones */}
+      {/* Native-Feeling Mobile Bottom Navigation Bar */}
       <nav className="mobile-bottom-nav" aria-label="ناوبری موبایل">
-        {NAV_ITEMS.map(({ id, label, Icon }) => (
+        {NAV_ITEMS.map(({ id, mobileLabel, Icon }) => (
           <button
             key={id}
             type="button"
             className="mobile-tab-btn"
             data-active={activeNav === id}
-            onClick={() => setActiveNav(id)}
+            onClick={() => switchSection(id)}
           >
-            <Icon size={18} />
-            <span>{label}</span>
+            <span className="mobile-tab-icon-pill">
+              <Icon size={19} />
+            </span>
+            <span>{mobileLabel}</span>
           </button>
         ))}
       </nav>

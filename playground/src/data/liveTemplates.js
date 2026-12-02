@@ -1,16 +1,16 @@
-// Complete Live Template Catalog & Standalone HTML/CSS/JS Sandbox Generator for Skill-pro Studio
+// Complete Live Template Catalog + Standalone HTML & React JSX Generators (v4.0)
 
 export const BRAND_PALETTES = [
   { id: 'indigo', label: 'نیلی مدرن', hex: '#5c7cfa', soft: 'rgba(92, 124, 250, 0.15)' },
   { id: 'cyan', label: 'فیروزه‌ای', hex: '#06b6d4', soft: 'rgba(6, 182, 212, 0.15)' },
   { id: 'emerald', label: 'زمردی فین‌تک', hex: '#10b981', soft: 'rgba(16, 185, 129, 0.15)' },
-  { id: 'violet', label: 'بنفش هوش مصنوعی', hex: '#8b5cf6', soft: 'rgba(139, 92, 246, 0.15)' },
+  { id: 'violet', label: 'بنفش خلاق', hex: '#8b5cf6', soft: 'rgba(139, 92, 246, 0.15)' },
   { id: 'amber', label: 'کهربایی گرم', hex: '#f59e0b', soft: 'rgba(245, 158, 11, 0.15)' },
   { id: 'rose', label: 'یاقوتی فروشگاهی', hex: '#f43f5e', soft: 'rgba(244, 63, 94, 0.15)' },
 ];
 
 export const RADIUS_PRESETS = [
-  { id: 'sharp', label: 'تیز (۸px)', outer: 10, inner: 6 },
+  { id: 'sharp', label: 'تیز (۱۰px)', outer: 10, inner: 6 },
   { id: 'balanced', label: 'استاندارد (۱۶px)', outer: 16, inner: 10 },
   { id: 'soft', label: 'نرم (۲۴px)', outer: 24, inner: 16 },
 ];
@@ -18,61 +18,107 @@ export const RADIUS_PRESETS = [
 export const LIVE_TEMPLATES = [
   {
     id: 'fintech-dashboard',
-    title: 'داشبورد مالی و فروش (SaaS)',
-    shortDesc: 'کارت‌های KPI با اعداد هم‌عرض، نمودار درآمد، فیلتر تراکنش‌ها و ثبت رکورد جدید',
-    badge: 'پرکاربردترین',
+    tone: 'indigo',
+    title: 'داشبورد مالی و فروش',
+    shortDesc: 'کارت‌های شاخص کلیدی، نمودار ۶ ماهه، فیلتر و ثبت آنی تراکنش',
+    badge: 'پرکاربرد',
+    usageHint:
+      'روی ستون‌های نمودار کلیک کنید، در جدول جستجو یا فیلتر انجام دهید و از فرم سمت چپ یک تراکنش جدید اضافه کنید تا جمع کل درجا به‌روز شود.',
     skillsUsed: ['data-viz-and-dashboards', 'dark-mode-and-theming', 'rtl-and-i18n', 'forms-and-inputs'],
     aiPrompt:
-      'با استفاده از مهارت‌های نصب‌شدهٔ اسکیل‌پرو (/data-viz-and-dashboards، /dark-mode-and-theming و /rtl-and-i18n)، یک داشبورد مدیریت مالی فارسی بساز که شامل ۴ کارت KPI با tabular-nums، نمودار میله‌ای تعاملی، فیلتر وضعیت تراکنش‌ها، ثبت تراکنش جدید بدون پرش چیدمان و حالت خالی استاندارد باشد.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/data-viz-and-dashboards، /dark-mode-and-theming و /rtl-and-i18n)، یک داشبورد مدیریت مالی فارسی کاملاً موبایل‌فرندلی با کارت‌های KPI دارای tabular-nums، نمودار میله‌ای تعاملی، فیلتر تراکنش‌ها و فرم ثبت رکورد جدید بساز.',
   },
   {
     id: 'ecommerce-store',
-    title: 'فروشگاه مدرن و سبد خرید کشویی',
-    shortDesc: 'ویترین محصول، فیلتر دسته، دراور کشویی سبد خرید، کد تخفیف و محاسبهٔ آنی',
+    tone: 'rose',
+    title: 'فروشگاه و سبد خرید کشویی',
+    shortDesc: 'ویترین محصولات با آیکون برداری، دراور سبد خرید و کد تخفیف',
     badge: 'فروشگاهی',
+    usageHint:
+      'روی «+ خرید» بزنید تا سبد کشویی باز شود؛ تعداد را کم‌وزیاد کنید و کد تخفیف آزمایشی PRO20 را وارد نمایید تا ۲۰٪ تخفیف در لحظه محاسبه شود.',
     skillsUsed: ['animate', 'buttons', 'polish', 'mobile-native'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/animate، /buttons و /polish)، یک فروشگاه آنلاین فارسی با کارت‌های محصول دارای شعاع هم‌مرکز، بازخورد فشاری scale(0.97)، سبد خرید کشویی با منحنی cubic-bezier(0.23, 1, 0.32, 1) و اعمال کد تخفیف بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/animate، /buttons و /mobile-native)، یک فروشگاه آنلاین فارسی موبایل‌فرندلی با کارت‌های محصول هم‌مرکز، دکمه‌های دارای بازخورد scale(0.97)، سبد خرید کشویی نرم و سیستم کد تخفیف بساز.',
+  },
+  {
+    id: 'booking-system',
+    tone: 'emerald',
+    title: 'نوبت‌دهی و رزرو آنلاین',
+    shortDesc: 'انتخاب سرویس، روز هفته، ساعت آزاد و صدور فوری کد پیگیری رزرو',
+    badge: 'جدید · خدماتی',
+    usageHint:
+      'نوع خدمت (مشاوره، ویزیت یا جلسهٔ فنی)، روز دلخواه و یکی از ساعت‌های آزاد را لمس کنید، نام خود را بنویسید و رسید آنی نوبت را دریافت نمایید.',
+    skillsUsed: ['forms-and-inputs', 'mobile-native', 'buttons', 'rtl-and-i18n'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-inputs و /mobile-native)، یک سامانهٔ نوبت‌دهی آنلاین فارسی و موبایل‌فرندلی با انتخاب سرویس، تقویم روزهای هفته، چیپ‌های ساعت آزاد با حداقل ابعاد لمسی ۴۴ پیکسل و صدور کد رهگیری بساز.',
+  },
+  {
+    id: 'smart-bio',
+    tone: 'cyan',
+    title: 'لینک‌بیو و کارت ویزیت دیجیتال',
+    shortDesc: 'صفحهٔ موبایل‌محور معرفی شخصی/شرکتی، شبکه‌ها و فرم تماس سریع',
+    badge: 'جدید · موبایل',
+    usageHint:
+      'قاب نمایشگر را روی حالت «موبایل» بگذارید تا ببینید این قالب چطور مثل یک کارت ویزیت دیجیتال مدرن با تب‌بندی خدمات، نمونه کار و ثبت پیام فوری کار می‌کند.',
+    skillsUsed: ['mobile-native', 'polish', 'dark-mode-and-theming', 'layout'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/mobile-native و /polish)، یک صفحهٔ لینک‌بیو و کارت ویزیت دیجیتال فارسی موبایل‌فرندلی با پروفایل تاییدشده، دکمه‌های اقدام سریع، تب نمونه کارها و فرم ارسال پیام مستقیم بساز.',
   },
   {
     id: 'ai-workspace',
+    tone: 'violet',
     title: 'میزکار چت هوش مصنوعی',
-    shortDesc: 'رابط گفتگوی مدرن با تاریخچه، پیشنهادهای شروع سریع، سوییچ مدل و پاسخ زنده',
+    shortDesc: 'گفتگوی تعاملی با چیپ‌های سوال آماده، انتخاب مدل و نمایش کد',
     badge: 'هوش مصنوعی',
+    usageHint:
+      'یکی از چیپ‌های سوال آماده را لمس کنید یا پیام دلخواهتان را بفرستید تا دستیار هوشمند پاسخ فنی همراه با قطعه کد استاندارد تولید کند.',
     skillsUsed: ['command-menus', 'layout', 'rtl-and-i18n', 'accessibility-craft'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /command-menus و /rtl-and-i18n)، یک رابط چت هوش مصنوعی فارسی با سایدبار گفتگوها، چیپ‌های پرامپت آماده، ایزوله‌سازی کدهای انگلیسی با dir="ltr" و اسکرول نرم بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /command-menus و /rtl-and-i18n)، یک رابط چت هوش مصنوعی فارسی واکنش‌گرا با چیپ‌های پیشنهاد سریع، انتخابگر مدل و بلوک کد چپ‌به‌راست ایزوله بساز.',
   },
   {
     id: 'kanban-board',
-    title: 'مدیریت پروژه و برد کانبان',
-    shortDesc: 'ستون‌های وضعیت، افزودن فوری تسک، جابه‌جایی سریع کارت‌ها و حذف ایمن نگه‌داشتنی',
+    tone: 'amber',
+    title: 'برد مدیریت پروژه کانبان',
+    shortDesc: 'ستون‌های سه‌گانهٔ وظایف، تعیین اولویت و جابه‌جایی تک‌کلیکی',
     badge: 'بهره‌وری',
+    usageHint:
+      'یک وظیفهٔ جدید با اولویت فوری یا عادی ثبت کنید و با دکمهٔ پایین هر کارت، آن را بین ستون‌های «در صف»، «در حال اجرا» و «تکمیل‌شده» حرکت دهید.',
     skillsUsed: ['layout', 'buttons', 'break-ui', 'animate'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /buttons و /break-ui)، یک برد کانبان فارسی سه ستونه با قابلیت افزودن تسک، انتقال سریع بین ستون‌ها، مقاومت در برابر متن‌های طولانی (min-width: 0) و حذف ایمن بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /buttons و /break-ui)، یک برد کانبان فارسی سه ستونه با قابلیت ثبت تسک، اولویت‌بندی و چیدمان مقاوم در برابر متون طولانی بساز.',
   },
   {
     id: 'saas-landing',
-    title: 'لندینگ‌پیج استارتاپ و تعرفه‌ها',
-    shortDesc: 'بخش Hero متوازن، سوییچ تعرفهٔ ماهانه/سالانه، سوالات متداول و عضویت هوشمند',
+    tone: 'indigo',
+    title: 'لندینگ‌پیج و جدول تعرفه',
+    shortDesc: 'بخش معرفی محصول، سوییچ تعرفهٔ ماهانه/سالانه و سوالات متداول',
     badge: 'مارکتینگ',
+    usageHint:
+      'سوییچ «پرداخت ماهانه / سالانه» را تغییر دهید تا قیمت پلن‌ها با ۲۰٪ تخفیف به‌روز شود، سوالات متداول را باز کنید و فرم شروع رایگان را تست نمایید.',
     skillsUsed: ['emil-design-eng', 'polish', 'forms-and-inputs', 'modern-web-motion'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/emil-design-eng، /polish و /forms-and-inputs)، یک لندینگ‌پیج فارسی استارتاپی با تیتر متوازن، سوییچ قیمت ماهانه/سالانه با تخفیف ۲۰٪، آکاردئون نرم سوالات متداول و فرم ایمیل با الگوی پاداش زودهنگام بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/emil-design-eng، /polish و /forms-and-inputs)، یک لندینگ‌پیج فارسی استارتاپی موبایل‌فرندلی با سوییچ تعرفهٔ ماهانه/سالانه، آکاردئون سوالات متداول و فرم ثبت ایمیل بساز.',
   },
   {
     id: 'auth-otp',
-    title: 'ورود دو مرحله‌ای و تایید کد OTP',
-    shortDesc: 'فرم موبایل/ایمیل، ورود خودکار کد ۴ رقمی چپ‌به‌راست، شمارشگر و دکمهٔ قفل‌شده',
+    tone: 'emerald',
+    title: 'ورود و تایید دو مرحله‌ای (OTP)',
+    shortDesc: 'شماره موبایل استاندارد، کد ۴ رقمی چپ‌به‌راست و تایید آنی',
     badge: 'احراز هویت',
+    usageHint:
+      'شماره موبایل را تایید کنید تا وارد مرحلهٔ کد ۴ رقمی شوید؛ فیلد OTP با dir="ltr" و کیبورد عددی موبایل تنظیم شده تا در فارسی برعکس تایپ نشود.',
     skillsUsed: ['forms-and-inputs', 'rtl-and-i18n', 'mobile-native', 'accessibility-craft'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-inputs، /rtl-and-i18n و /mobile-native)، یک جریان ورود دو مرحله‌ای فارسی با فیلد موبایل (font-size: 16px، dir="ltr")، فیلد کد تایید OTP با autoComplete="one-time-code" و دکمهٔ بدون پرش عرض بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-inputs، /rtl-and-i18n و /mobile-native)، یک فرم ورود دو مرحله‌ای فارسی با فیلد موبایل ۱۶ پیکسلی (ضد زوم خودکار iOS) و کد تایید OTP چپ‌به‌راست بساز.',
   },
 ];
 
-export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', outerRadius = 16, dark = true } = {}) {
+export function buildStandaloneTemplateHtml(
+  templateId,
+  { brandName = 'اسکیل‌پرو', accent = '#5c7cfa', outerRadius = 16, dark = true } = {}
+) {
+  const safeBrand = brandName.trim() || 'اسکیل‌پرو';
   const innerRadius = Math.max(6, outerRadius - 6);
   const bg0 = dark ? '#0b0e14' : '#f4f6fa';
   const bg1 = dark ? '#121722' : '#ffffff';
@@ -86,7 +132,7 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قالب زنده اسکیل‌پرو — ${templateId}</title>
+  <title>${safeBrand} — قالب آماده</title>
   <style>
     :root {
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -108,35 +154,84 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
       background: var(--bg-0);
       color: var(--text-1);
       line-height: 1.65;
-      padding: 24px;
+      padding: 16px;
     }
-    .wrap { max-width: 980px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
+    .wrap { max-width: 960px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
     .card { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r-out); padding: 18px; }
     .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .kpi { background: var(--bg-2); border-radius: var(--r-in); padding: 14px; font-variant-numeric: tabular-nums; }
-    .kpi strong { display: block; font-size: 1.4rem; color: var(--accent); }
+    .kpi strong { display: block; font-size: 1.35rem; color: var(--accent); }
     .btn {
-      min-height: 40px; padding: 8px 16px; border-radius: var(--r-in);
+      min-height: 44px; padding: 8px 16px; border-radius: var(--r-in);
       border: 1px solid var(--border); background: var(--bg-2); color: var(--text-1);
-      font-family: inherit; font-weight: 700; cursor: pointer;
+      font-family: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation;
       transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-    input {
-      min-height: 42px; padding: 8px 12px; border-radius: var(--r-in);
+    input, select {
+      min-height: 44px; padding: 8px 12px; border-radius: var(--r-in);
       border: 1px solid var(--border); background: var(--bg-2); color: var(--text-1);
       font-family: inherit; font-size: 16px;
     }
     .muted { color: var(--text-2); font-size: 0.88rem; }
     .list-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 14px; background: var(--bg-2); border-radius: var(--r-in); margin-top: 8px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 12px 14px; background: var(--bg-2); border-radius: var(--r-in); margin-top: 8px;
       font-variant-numeric: tabular-nums;
     }
   </style>
 </head>`;
+
+  if (templateId === 'booking-system') {
+    return `${sharedHead}
+<body>
+  <div class="wrap" style="max-width:620px">
+    <header class="card">
+      <h2 style="margin:0 0 4px">نوبت‌دهی آنلاین ${safeBrand}</h2>
+      <span class="muted">ساعت دلخواه را انتخاب و نوبت خود را نهایی کنید</span>
+    </header>
+    <form class="card" id="bookForm">
+      <div class="grid" style="margin-bottom:12px">
+        <select id="srv"><option>مشاورهٔ تخصصی (۳۰ دقیقه)</option><option>جلسهٔ بررسی فنی (۶۰ دقیقه)</option></select>
+        <select id="slot"><option>شنبه — ساعت ۱۰:۳۰</option><option>شنبه — ساعت ۱۶:۰۰</option><option>یکشنبه — ساعت ۱۱:۰۰</option></select>
+      </div>
+      <input id="fullName" style="width:100%;margin-bottom:12px" placeholder="نام و نام خانوادگی شما..." required />
+      <button class="btn btn-primary" style="width:100%" type="submit">تایید و دریافت کد رهگیری</button>
+      <p id="res" class="muted" style="margin-bottom:0"></p>
+    </form>
+  </div>
+  <script>
+    document.getElementById('bookForm').onsubmit = (e) => {
+      e.preventDefault();
+      const n = document.getElementById('fullName').value;
+      const s = document.getElementById('slot').value;
+      document.getElementById('res').textContent = '✓ نوبت ' + n + ' برای (' + s + ') ثبت شد. کد پیگیری: SP-4920';
+    };
+  </script>
+</body>
+</html>`;
+  }
+
+  if (templateId === 'smart-bio') {
+    return `${sharedHead}
+<body>
+  <div class="wrap" style="max-width:430px;text-align:center">
+    <section class="card">
+      <div style="width:68px;height:68px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:1.5rem;font-weight:800">${safeBrand.slice(0, 1)}</div>
+      <h2 style="margin:0 0 4px">${safeBrand}</h2>
+      <p class="muted" style="margin:0 0 14px">استودیوی طراحی محصول و توسعهٔ نرم‌افزارهای مدرن</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary" onclick="alert('درخواست همکاری ثبت شد')">رزرو جلسهٔ مشاورهٔ رایگان</button>
+        <button class="btn">مشاهدهٔ نمونه کارهای منتخب</button>
+        <button class="btn">دریافت کاتالوگ تعرفه‌ها (PDF)</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>`;
+  }
 
   if (templateId === 'ecommerce-store') {
     return `${sharedHead}
@@ -144,21 +239,19 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
   <div class="wrap">
     <header class="card row">
       <div>
-        <h2 style="margin:0">فروشگاه مدرن اسکیل‌پرو</h2>
-        <span class="muted">دارای شعاع هم‌مرکز و بازخورد لمسی scale(0.97)</span>
+        <h2 style="margin:0">فروشگاه آنلاین ${safeBrand}</h2>
+        <span class="muted">دارای شعاع هم‌مرکز و دکمه‌های موبایل‌فرندلی ۴۴ پیکسلی</span>
       </div>
-      <button class="btn btn-primary" id="cartBtn">سبد خرید (<span id="count">0</span>)</button>
+      <button class="btn btn-primary">سبد خرید (<span id="count">۰</span>)</button>
     </header>
     <div class="grid" id="products"></div>
-    <div class="card" id="cartBox">
-      <strong>جمع کل سبد خرید: <span id="total">۰</span> تومان</strong>
-    </div>
+    <div class="card"><strong>جمع کل سبد خرید: <span id="total">۰</span> تومان</strong></div>
   </div>
   <script>
     const items = [
-      { name: 'هدفون استودیویی بی‌سیم', price: 4850000 },
-      { name: 'کیبورد مکانیکی آلومینیومی', price: 6200000 },
-      { name: 'ماوس ارگونومیک طراحی', price: 3150000 }
+      { name: 'هدفون استودیویی بی‌سیم', price: 6450000 },
+      { name: 'کیبورد مکانیکی آلومینیومی', price: 5200000 },
+      { name: 'استند رومیزی لپ‌تاپ', price: 1950000 }
     ];
     let count = 0, sum = 0;
     const fmt = (n) => n.toLocaleString('fa-IR');
@@ -166,7 +259,7 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
     items.forEach((p) => {
       const el = document.createElement('div');
       el.className = 'card';
-      el.innerHTML = '<h3>' + p.name + '</h3><p class="muted">' + fmt(p.price) + ' تومان</p><button class="btn btn-primary" style="width:100%">افزودن به سبد</button>';
+      el.innerHTML = '<h3>' + p.name + '</h3><p class="muted">' + fmt(p.price) + ' تومان</p><button class="btn btn-primary" style="width:100%">+ افزودن به سبد</button>';
       el.querySelector('button').onclick = () => {
         count++; sum += p.price;
         document.getElementById('count').textContent = fmt(count);
@@ -184,11 +277,11 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
 <body>
   <div class="wrap">
     <div class="card row">
-      <h2 style="margin:0">دستیار هوشمند اسکیل‌پرو</h2>
+      <h2 style="margin:0">دستیار هوشمند ${safeBrand}</h2>
       <span class="muted">پاسخگویی آنی در مرورگر</span>
     </div>
-    <div class="card" id="chatLog" style="min-height:240px">
-      <div class="list-item"><span>سلام! چطور می‌توانم در طراحی رابط کاربری به شما کمک کنم؟</span></div>
+    <div class="card" id="chatLog" style="min-height:220px">
+      <div class="list-item"><span>سلام! چطور می‌توانم در پروژهٔ ${safeBrand} به شما کمک کنم؟</span></div>
     </div>
     <form class="card row" id="chatForm">
       <input id="msg" style="flex:1" placeholder="پیام خود را بنویسید..." required />
@@ -205,8 +298,8 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
       log.innerHTML += '<div class="list-item" style="border:1px solid var(--accent)"><strong>شما: ' + q + '</strong></div>';
       input.value = '';
       setTimeout(() => {
-        log.innerHTML += '<div class="list-item"><span>پیشنهاد اسکیل‌پرو: از منحنی cubic-bezier(0.23, 1, 0.32, 1) با زمان ۱۸۰ میلی‌ثانیه استفاده کنید.</span></div>';
-      }, 280);
+        log.innerHTML += '<div class="list-item"><span>پاسخ هوشمند ${safeBrand}: درخواست شما با موفقیت پردازش شد.</span></div>';
+      }, 240);
     };
   </script>
 </body>
@@ -218,15 +311,15 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
 <body>
   <div class="wrap">
     <div class="card row">
-      <h2 style="margin:0">برد مدیریت وظایف کانبان</h2>
+      <h2 style="margin:0">برد مدیریت پروژه ${safeBrand}</h2>
       <form id="addForm" class="row">
-        <input id="taskTitle" placeholder="عنوان تسک جدید..." required />
-        <button class="btn btn-primary" type="submit">+ افزودن تسک</button>
+        <input id="taskTitle" placeholder="عنوان وظیفهٔ جدید..." required />
+        <button class="btn btn-primary" type="submit">+ افزودن</button>
       </form>
     </div>
     <div class="card" id="list">
-      <div class="list-item"><span>بازطراحی هدر راست‌به‌چپ</span><button class="btn" onclick="this.parentElement.remove()">تکمیل ✓</button></div>
-      <div class="list-item"><span>تست کنتراست تم تاریک</span><button class="btn" onclick="this.parentElement.remove()">تکمیل ✓</button></div>
+      <div class="list-item"><span>بازطراحی نسخهٔ موبایل</span><button class="btn" onclick="this.parentElement.remove()">تکمیل ✓</button></div>
+      <div class="list-item"><span>انتشار نسخهٔ جدید</span><button class="btn" onclick="this.parentElement.remove()">تکمیل ✓</button></div>
     </div>
   </div>
   <script>
@@ -249,14 +342,14 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
     return `${sharedHead}
 <body>
   <div class="wrap">
-    <section class="card" style="text-align:center;padding:36px 20px">
-      <h1 style="margin:0 0 8px">زیرساخت یکپارچهٔ تیم‌های محصول</h1>
-      <p class="muted">طراحی‌شده با استانداردهای حرکتی و تایپوگرافی اسکیل‌پرو</p>
+    <section class="card" style="text-align:center;padding:32px 18px">
+      <h1 style="margin:0 0 8px">پلتفرم یکپارچهٔ ${safeBrand}</h1>
+      <p class="muted">مدیریت سریع‌تر، هوشمندتر و کاملاً سازگار با موبایل</p>
       <button class="btn btn-primary" id="toggleBill">تغییر به پرداخت سالانه (۲۰٪ تخفیف)</button>
     </section>
     <div class="grid">
-      <div class="card kpi"><span>پلن حرفه‌ای</span><strong id="proPrice">۴۹۰,۰۰۰ تومان</strong><span class="muted">در ماه</span></div>
-      <div class="card kpi"><span>پلن سازمانی</span><strong id="entPrice">۱,۲۹۰,۰۰۰ تومان</strong><span class="muted">در ماه</span></div>
+      <div class="card kpi"><span>پلن حرفه‌ای</span><strong id="proPrice">۴۹۰,۰۰۰ تومان</strong><span class="muted">ماهانه</span></div>
+      <div class="card kpi"><span>پلن سازمانی</span><strong id="entPrice">۱,۲۹۰,۰۰۰ تومان</strong><span class="muted">ماهانه</span></div>
     </div>
   </div>
   <script>
@@ -275,12 +368,12 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
   if (templateId === 'auth-otp') {
     return `${sharedHead}
 <body>
-  <div class="wrap" style="max-width:440px">
+  <div class="wrap" style="max-width:420px">
     <form class="card" id="otpForm">
-      <h2 style="margin-top:0">ورود سریع دو مرحله‌ای</h2>
+      <h2 style="margin-top:0">ورود امن به ${safeBrand}</h2>
       <p class="muted">کد ۴ رقمی ارسال‌شده به موبایل را وارد کنید:</p>
       <input dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="4" value="4819" style="width:100%;text-align:center;letter-spacing:0.3em;font-weight:700;margin-bottom:12px" />
-      <button class="btn btn-primary" style="width:100%" type="submit">تأیید و ورود به حساب</button>
+      <button class="btn btn-primary" style="width:100%" type="submit">تایید و ورود به حساب</button>
       <p id="status" class="muted" style="margin-bottom:0"></p>
     </form>
   </div>
@@ -300,8 +393,8 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
   <div class="wrap">
     <header class="card row">
       <div>
-        <h2 style="margin:0">داشبورد مدیریت مالی اسکیل‌پرو</h2>
-        <span class="muted">اعداد هم‌عرض (tabular-nums) و سلسله‌مراتب نوری ۴ سطحی</span>
+        <h2 style="margin:0">داشبورد مالی ${safeBrand}</h2>
+        <span class="muted">اعداد هم‌عرض (tabular-nums) و طراحی موبایل‌فرندلی</span>
       </div>
       <button class="btn btn-primary" id="addTx">+ ثبت تراکنش جدید</button>
     </header>
@@ -329,4 +422,91 @@ export function buildStandaloneTemplateHtml(templateId, { accent = '#5c7cfa', ou
   </script>
 </body>
 </html>`;
+}
+
+export function buildReactComponentCode(
+  templateId,
+  { brandName = 'اسکیل‌پرو', accent = '#5c7cfa', outerRadius = 16 } = {}
+) {
+  const safeBrand = brandName.trim() || 'اسکیل‌پرو';
+  const innerRadius = Math.max(6, outerRadius - 6);
+  const tpl = LIVE_TEMPLATES.find((t) => t.id === templateId) || LIVE_TEMPLATES[0];
+
+  return `import React, { useState } from 'react';
+
+/**
+ * ${tpl.title} — تولیدشده توسط استودیو اسکیل‌پرو
+ * استانداردها: حرکت زیر ۳۰۰ms، گوشه‌های هم‌مرکز (${outerRadius}px / ${innerRadius}px)، اعداد tabular-nums و موبایل‌فرندلی
+ */
+export default function SkillProTemplate() {
+  const [items, setItems] = useState([
+    { id: 1, title: 'رکورد نمونه اول — ${safeBrand}', value: '۱۲,۵۰۰,۰۰۰ تومان' },
+    { id: 2, title: 'رکورد نمونه دوم — ${safeBrand}', value: '۶,۸۰۰,۰۰۰ تومان' },
+  ]);
+  const [input, setInput] = useState('');
+
+  const addItem = (e) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+    setItems((prev) => [{ id: Date.now(), title: input.trim(), value: 'ثبت جدید' }, ...prev]);
+    setInput('');
+  };
+
+  return (
+    <div
+      dir="rtl"
+      className="min-h-dvh bg-[#0b0e14] text-slate-100 p-4 md:p-8 font-sans"
+      style={{ '--accent': '${accent}' }}
+    >
+      <div className="max-w-4xl mx-auto space-y-4">
+        <header
+          className="bg-[#111620] border border-white/10 p-5 flex flex-wrap items-center justify-between gap-3"
+          style={{ borderRadius: '${outerRadius}px' }}
+        >
+          <div>
+            <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>
+              سامانهٔ هوشمند ${safeBrand}
+            </span>
+            <h1 className="text-xl font-extrabold mt-0.5">${tpl.title}</h1>
+          </div>
+          <form onSubmit={addItem} className="flex flex-wrap gap-2 w-full sm:w-auto">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="افزودن مورد جدید..."
+              className="min-h-11 px-3 bg-[#171e2b] border border-white/15 text-base flex-1"
+              style={{ borderRadius: '${innerRadius}px' }}
+            />
+            <button
+              type="submit"
+              className="min-h-11 px-4 font-bold text-white transition-transform duration-150 active:scale-[0.97] touch-manipulation"
+              style={{ background: 'var(--accent)', borderRadius: '${innerRadius}px' }}
+            >
+              + ثبت سریع
+            </button>
+          </form>
+        </header>
+
+        <section
+          className="bg-[#111620] border border-white/10 p-5 space-y-2 tabular-nums"
+          style={{ borderRadius: '${outerRadius}px' }}
+        >
+          {items.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between gap-3 p-3.5 bg-[#171e2b]"
+              style={{ borderRadius: '${innerRadius}px' }}
+            >
+              <strong className="text-sm">{item.title}</strong>
+              <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
+                {item.value}
+              </span>
+            </div>
+          ))}
+        </section>
+      </div>
+    </div>
+  );
+}
+`;
 }

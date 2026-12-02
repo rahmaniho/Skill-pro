@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BRAND_PALETTES } from '../data/liveTemplates.js';
 import { toFaNum } from '../utils/fa.js';
-import { AuditorView } from './AuditorView.jsx';
+import { SectionGuide } from './SectionGuide.jsx';
 import {
+  IconBadge,
   IconSliders,
   IconPalette,
   IconMotion,
+  IconType,
+  IconLayers,
+  IconChecklist,
   IconCopy,
   IconCheck,
   IconPlay,
+  IconRefresh,
 } from './Icons.jsx';
 
 const MOTION_RECIPES = [
@@ -17,86 +22,188 @@ const MOTION_RECIPES = [
     label: 'منو، دراپ‌داون و تولتیپ',
     duration: '180ms',
     curve: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    guide: 'پاپ‌اور باید سریع (۱۸۰ms) و از مبدأ دکمه باز شود تا کاربر منتظر نماند.',
     css: `.popover {\n  transform-origin: var(--transform-origin);\n  transition:\n    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),\n    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);\n}\n.popover[data-closed] {\n  opacity: 0;\n  transform: scale(0.95);\n}`,
-    tailwind: 'transition-[transform,opacity] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] data-[closed]:opacity-0 data-[closed]:scale-95',
+    tailwind:
+      'transition-[transform,opacity] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] data-[closed]:opacity-0 data-[closed]:scale-95',
+    framer: `{ initial: { opacity: 0, scale: 0.95 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] } }`,
   },
   {
     id: 'modal',
-    label: 'مودال و پنجرهٔ دیالوگ',
+    label: 'مودال و دیالوگ وسط صفحه',
     duration: '220ms',
     curve: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    guide: 'هرگز از scale(0) شروع نکنید؛ شروع از ۰.۹۵ حس فیزیکی و نرم ایجاد می‌کند.',
     css: `.dialog {\n  transition:\n    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),\n    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);\n}\n.dialog[data-starting-style] {\n  opacity: 0;\n  transform: scale(0.95) translateY(6px);\n}`,
-    tailwind: 'transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-95',
+    tailwind:
+      'transition-[transform,opacity] duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-95',
+    framer: `{ initial: { opacity: 0, scale: 0.95, y: 6 }, animate: { opacity: 1, scale: 1, y: 0 }, transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] } }`,
   },
   {
     id: 'drawer',
-    label: 'دراور و شیت کشویی موبایل',
+    label: 'شیت کشویی پایین موبایل',
     duration: '280ms',
     curve: 'cubic-bezier(0.32, 0.72, 0, 1)',
-    css: `.sheet {\n  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);\n}\n.sheet[data-closed] {\n  transform: translateY(100%);\n}`,
-    tailwind: 'transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[closed]:translate-y-full',
+    guide: 'منحنی اختصاصی شیت iOS حرکت اولیهٔ سریع و توقف بسیار نرم در بالا دارد.',
+    css: `.bottom-sheet {\n  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);\n}\n.bottom-sheet[data-closed] {\n  transform: translateY(100%);\n}`,
+    tailwind:
+      'transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[closed]:translate-y-full',
+    framer: `{ initial: { y: '100%' }, animate: { y: 0 }, transition: { duration: 0.28, ease: [0.32, 0.72, 0, 1] } }`,
   },
   {
     id: 'button',
-    label: 'بازخورد فشاری دکمه‌ها',
+    label: 'بازخورد لمسی دکمه (Active)',
     duration: '140ms',
     curve: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    guide: 'فشرده شدن ظریف ۰.۹۷ به همراه touch-action: manipulation حس اپ بومی موبایل می‌دهد.',
     css: `.btn {\n  touch-action: manipulation;\n  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);\n}\n.btn:active {\n  transform: scale(0.97);\n}`,
     tailwind: 'touch-manipulation transition-transform duration-[140ms] active:scale-[0.97]',
+    framer: `whileTap={{ scale: 0.97 }} transition={{ duration: 0.14 }}`,
   },
 ];
 
-export function QuickToolsView({ onOpenSkill }) {
-  // Tool 1: Concentric Radius Calculator
+const SHADOW_PRESETS = [
+  {
+    id: 'soft',
+    label: 'سایهٔ ملایم کارت روزمره',
+    css: `box-shadow:\n  0 1px 2px rgba(15, 23, 42, 0.05),\n  0 4px 12px rgba(15, 23, 42, 0.06),\n  0 0 0 1px rgba(15, 23, 42, 0.06);`,
+  },
+  {
+    id: 'elevated',
+    label: 'سایهٔ مرتفع منو و پاپ‌اور',
+    css: `box-shadow:\n  0 4px 8px -2px rgba(15, 23, 42, 0.08),\n  0 16px 32px -4px rgba(15, 23, 42, 0.14),\n  0 0 0 1px rgba(15, 23, 42, 0.08);`,
+  },
+  {
+    id: 'scrim',
+    label: 'گرادیان ۷ ایستگاهی محافظ متن روی تصویر',
+    css: `background: linear-gradient(\n  to top,\n  rgba(11, 14, 20, 0.94) 0%,\n  rgba(11, 14, 20, 0.74) 26%,\n  rgba(11, 14, 20, 0.42) 54%,\n  rgba(11, 14, 20, 0.12) 80%,\n  rgba(11, 14, 20, 0) 100%\n);`,
+  },
+];
+
+const SHIP_CHECKLIST = [
+  { id: 'c1', cat: 'موبایل', text: 'سایز فونت تمام اینپوت‌ها حداقل ۱۶ پیکسل است (جلوگیری از زوم ناخواستهٔ آیفون).' },
+  { id: 'c2', cat: 'موبایل', text: 'ابعاد لمسی تمام دکمه‌ها و لینک‌ها حداقل ۴۴×۴۴ پیکسل تنظیم شده است.' },
+  { id: 'c3', cat: 'موبایل', text: 'به‌جای 100vh از واحد دینامیک 100dvh برای پوستهٔ اصلی استفاده شده است.' },
+  { id: 'c4', cat: 'موبایل', text: 'افکت‌های :hover داخل @media (hover: hover) قرار گرفته‌اند تا روی تاچ گیر نکنند.' },
+  { id: 'c5', cat: 'فارسی‌سازی', text: 'در تیترها و متون فارسی مقدار letter-spacing دقیقاً برابر ۰ است.' },
+  { id: 'c6', cat: 'فارسی‌سازی', text: 'ایمیل‌ها، شماره‌تلفن‌ها و URLها داخل تگ <bdi dir="ltr"> ایزوله شده‌اند.' },
+  { id: 'c7', cat: 'فارسی‌سازی', text: 'فیلد کد تایید OTP دارای dir="ltr" و inputMode="numeric" است.' },
+  { id: 'c8', cat: 'فارسی‌سازی', text: 'تیک تایید و آیکون پخش (Play) در حالت راست‌به‌چپ برعکس نشده‌اند.' },
+  { id: 'c9', cat: 'حرکت', text: 'انیمیشن‌های رابط کاربری زیر ۳۰۰ میلی‌ثانیه و فقط روی transform و opacity هستند.' },
+  { id: 'c10', cat: 'حرکت', text: 'در انیمیشن‌های ورود از fill-mode: backwards استفاده شده (رفع تلهٔ position: fixed).' },
+  { id: 'c11', cat: 'حرکت', text: 'پشتیبانی از prefers-reduced-motion برای کاربران حساس به حرکت پیاده‌سازی شده است.' },
+  { id: 'c12', cat: 'چیدمان و فرم', text: 'گوشه‌های کارت‌های تودرتو از فرمول هم‌مرکز (R_outer = R_inner + padding) پیروی می‌کنند.' },
+  { id: 'c13', cat: 'چیدمان و فرم', text: 'اعداد قیمت، شمارنده و جدول دارای font-variant-numeric: tabular-nums هستند.' },
+  { id: 'c14', cat: 'چیدمان و فرم', text: 'فرزندان فلکس و گرید دارای min-width: 0 هستند تا متون طولانی چیدمان را نشکنند.' },
+  { id: 'c15', cat: 'چیدمان و فرم', text: 'دکمهٔ ارسال فرم هنگام نمایش اسپینر تغییر عرض نمی‌دهد (قفل با grid-area: 1/1).' },
+  { id: 'c16', cat: 'دسترس‌پذیری', text: 'حلقه‌های فوکوس کیبورد (:focus-visible) واضح و پرکنتراست هستند.' },
+];
+
+// WCAG relative luminance & contrast helper
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  const num = parseInt(full, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+function luminance([r, g, b]) {
+  const a = [r, g, b].map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+}
+function contrastRatio(hex1, hex2) {
+  const l1 = luminance(hexToRgb(hex1));
+  const l2 = luminance(hexToRgb(hex2));
+  const bright = Math.max(l1, l2);
+  const dark = Math.min(l1, l2);
+  return (bright + 0.05) / (dark + 0.05);
+}
+
+export function QuickToolsView() {
+  // Tool 1: Concentric Radius
   const [outerR, setOuterR] = useState(20);
   const [pad, setPad] = useState(8);
   const innerR = Math.max(0, outerR - pad);
-  const [copiedRadius, setCopiedRadius] = useState(false);
 
   // Tool 2: Motion Generator
   const [recipeId, setRecipeId] = useState('popover');
   const [playPulse, setPlayPulse] = useState(false);
-  const [copiedMotion, setCopiedMotion] = useState('');
 
-  // Tool 3: 4-Step Theme Token Generator
+  // Tool 3: Palette + WCAG Contrast Checker
   const [brandHex, setBrandHex] = useState(BRAND_PALETTES[0].hex);
-  const [copiedTokens, setCopiedTokens] = useState(false);
+
+  // Tool 4: Fluid Persian Typography clamp() Generator
+  const [minPx, setMinPx] = useState(20);
+  const [maxPx, setMaxPx] = useState(34);
+
+  // Tool 5: Shadow & Scrim Generator
+  const [shadowId, setShadowId] = useState('elevated');
+
+  // Tool 6: Persistent Pre-Ship Checklist
+  const [checkedMap, setCheckedMap] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sp_ship_checklist_v4');
+      return saved ? JSON.parse(saved) : { c1: true, c5: true, c9: true };
+    } catch {
+      return { c1: true, c5: true, c9: true };
+    }
+  });
+
+  const [copiedKey, setCopiedKey] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sp_ship_checklist_v4', JSON.stringify(checkedMap));
+    } catch {
+      // ignore storage errors
+    }
+  }, [checkedMap]);
 
   const activeRecipe = MOTION_RECIPES.find((r) => r.id === recipeId) || MOTION_RECIPES[0];
+  const activeShadow = SHADOW_PRESETS.find((s) => s.id === shadowId) || SHADOW_PRESETS[1];
 
   const radiusCss = `.card-outer {\n  border-radius: ${outerR}px;\n  padding: ${pad}px;\n}\n.card-inner {\n  border-radius: ${innerR}px; /* ${outerR}px - ${pad}px */\n}`;
 
-  const themeTokensCss = `:root {
-  --brand-accent: ${brandHex};
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* سیستم ۴ سطحی تم تاریک اسکیل‌پرو */
-  --bg-canvas: #0b0e14;
-  --bg-surface-1: #111620;
-  --bg-surface-2: #171e2b;
-  --bg-surface-3: #1f2839;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --text-primary: #f1f5f9;
-  --text-secondary: #a3b1c6;
-}`;
+  // Fluid clamp between 360px and 1200px viewport
+  const slope = ((maxPx - minPx) / (1200 - 360)) * 100;
+  const intercept = minPx - (slope * 360) / 100;
+  const clampFormula = `clamp(${(minPx / 16).toFixed(2)}rem, ${(intercept / 16).toFixed(2)}rem + ${slope.toFixed(2)}vw, ${(maxPx / 16).toFixed(2)}rem)`;
+  const fluidCss = `.heading-fa {\n  font-size: ${clampFormula};\n  line-height: ${maxPx >= 28 ? '1.42' : '1.65'};\n  letter-spacing: 0;\n  text-wrap: balance;\n}`;
 
-  const copyText = (txt, setter, val = true) => {
+  const whiteOnBrand = contrastRatio('#ffffff', brandHex);
+  const darkOnBrand = contrastRatio('#0b0e14', brandHex);
+  const bestTextOnBrand = whiteOnBrand >= darkOnBrand ? '#ffffff' : '#0b0e14';
+  const bestRatio = Math.max(whiteOnBrand, darkOnBrand);
+
+  const themeTokensCss = `:root {\n  --brand-accent: ${brandHex};\n  --brand-contrast-text: ${bestTextOnBrand};\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --bg-canvas: #0b0e14;\n  --bg-surface-1: #111620;\n  --bg-surface-2: #171e2b;\n  --bg-surface-3: #1f2839;\n  --border-subtle: rgba(255, 255, 255, 0.08);\n}`;
+
+  const checkedCount = SHIP_CHECKLIST.filter((i) => checkedMap[i.id]).length;
+  const progressPct = Math.round((checkedCount / SHIP_CHECKLIST.length) * 100);
+
+  const copySnippet = (txt, key) => {
     navigator.clipboard?.writeText(txt);
-    setter(val);
-    setTimeout(() => setter(typeof val === 'string' ? '' : false), 1500);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(''), 1500);
   };
 
   return (
     <div className="stack-lg">
+      <SectionGuide sectionKey="tools" />
+
       <div className="tools-two-col">
-        {/* Tool 1: Visual Concentric Radius Generator */}
+        {/* Tool 1: Concentric Radius */}
         <section className="surface-card stack-md">
           <div className="section-head-title">
-            <span className="icon-badge">
-              <IconSliders size={18} />
-            </span>
+            <IconBadge tone="indigo" size="md">
+              <IconSliders size={19} />
+            </IconBadge>
             <div>
-              <h2>۱. محاسبه‌گر فوری گوشه‌های هم‌مرکز</h2>
-              <p className="hint-text">اسلایدر را حرکت دهید و کد آمادهٔ CSS را با یک کلیک کپی کنید.</p>
+              <h2>۱. محاسبه‌گر گوشه‌های هم‌مرکز تودرتو</h2>
+              <p className="hint-text">
+                قانون طلایی: شعاع دکمه یا تصویر داخلی باید دقیقاً برابر شعاع کارت بیرونی منهای فاصلهٔ داخلی باشد.
+              </p>
             </div>
           </div>
 
@@ -123,12 +230,9 @@ export function QuickToolsView({ onOpenSkill }) {
             </label>
           </div>
 
-          <div
-            className="outer-shell"
-            style={{ borderRadius: `${outerR}px`, padding: `${pad}px` }}
-          >
+          <div className="outer-shell" style={{ borderRadius: `${outerR}px`, padding: `${pad}px` }}>
             <div className="inner-shell" style={{ borderRadius: `${innerR}px` }}>
-              شعاع داخلی دقیق: <strong>{toFaNum(innerR)}px</strong>
+              شعاع داخلی هم‌مرکز: <strong>{toFaNum(innerR)}px</strong>
             </div>
           </div>
 
@@ -139,22 +243,22 @@ export function QuickToolsView({ onOpenSkill }) {
           <button
             type="button"
             className="btn btn-primary btn-with-icon"
-            onClick={() => copyText(radiusCss, setCopiedRadius)}
+            onClick={() => copySnippet(radiusCss, 'radius')}
           >
-            {copiedRadius ? <IconCheck size={15} /> : <IconCopy size={15} />}
-            <span>{copiedRadius ? 'کد CSS کپی شد ✓' : 'کپی کد گوشهٔ هم‌مرکز'}</span>
+            {copiedKey === 'radius' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            <span>{copiedKey === 'radius' ? 'کد CSS کپی شد ✓' : 'کپی کد گوشهٔ هم‌مرکز'}</span>
           </button>
         </section>
 
-        {/* Tool 2: 1-Click Motion Curve & Transition Generator */}
+        {/* Tool 2: Motion Generator */}
         <section className="surface-card stack-md">
           <div className="section-head-title">
-            <span className="icon-badge">
-              <IconMotion size={18} />
-            </span>
+            <IconBadge tone="violet" size="md">
+              <IconMotion size={19} />
+            </IconBadge>
             <div>
-              <h2>۲. سازندهٔ انیمیشن استاندارد اسکیل‌پرو</h2>
-              <p className="hint-text">نوع کامپوننت را انتخاب کنید و کد CSS یا Tailwind آن را بردارید.</p>
+              <h2>۲. سازندهٔ انیمیشن استاندارد (CSS / Tailwind / Framer)</h2>
+              <p className="hint-text">{activeRecipe.guide}</p>
             </div>
           </div>
 
@@ -184,10 +288,8 @@ export function QuickToolsView({ onOpenSkill }) {
                 '--m-curve': activeRecipe.curve,
               }}
             >
-              <strong>پیش‌نمایش زنده: {activeRecipe.label}</strong>
-              <span dir="ltr">
-                {activeRecipe.duration} · {activeRecipe.curve}
-              </span>
+              <strong>{activeRecipe.label}</strong>
+              <span dir="ltr">{activeRecipe.duration}</span>
             </div>
             <button
               type="button"
@@ -195,7 +297,7 @@ export function QuickToolsView({ onOpenSkill }) {
               onClick={() => setPlayPulse((p) => !p)}
             >
               <IconPlay size={14} />
-              <span>پخش مجدد</span>
+              <span>تست حرکت</span>
             </button>
           </div>
 
@@ -206,55 +308,177 @@ export function QuickToolsView({ onOpenSkill }) {
           <div className="detail-actions">
             <button
               type="button"
-              className="btn btn-primary btn-with-icon"
-              onClick={() => copyText(activeRecipe.css, setCopiedMotion, 'css')}
+              className="btn btn-primary btn-sm btn-with-icon"
+              onClick={() => copySnippet(activeRecipe.css, 'm-css')}
             >
-              {copiedMotion === 'css' ? <IconCheck size={15} /> : <IconCopy size={15} />}
-              <span>{copiedMotion === 'css' ? 'کپی شد ✓' : 'کپی کد CSS'}</span>
+              {copiedKey === 'm-css' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+              <span>{copiedKey === 'm-css' ? 'کپی شد ✓' : 'کپی CSS'}</span>
             </button>
             <button
               type="button"
-              className="btn btn-with-icon"
-              onClick={() => copyText(activeRecipe.tailwind, setCopiedMotion, 'tw')}
+              className="btn btn-sm"
+              onClick={() => copySnippet(activeRecipe.tailwind, 'm-tw')}
             >
-              {copiedMotion === 'tw' ? <IconCheck size={15} /> : <IconCopy size={15} />}
-              <span>{copiedMotion === 'tw' ? 'کپی شد ✓' : 'کپی کلاس Tailwind'}</span>
+              {copiedKey === 'm-tw' ? 'کپی شد ✓' : 'کلاس Tailwind'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => copySnippet(activeRecipe.framer, 'm-fm')}
+            >
+              {copiedKey === 'm-fm' ? 'کپی شد ✓' : 'Framer Motion'}
             </button>
           </div>
         </section>
-      </div>
 
-      {/* Tool 3: 4-Step Dark Surface Token Generator */}
-      <section className="surface-card stack-md">
-        <div className="section-head">
+        {/* Tool 3: Fluid Persian Typography Generator */}
+        <section className="surface-card stack-md">
           <div className="section-head-title">
-            <span className="icon-badge">
-              <IconPalette size={18} />
-            </span>
+            <IconBadge tone="amber" size="md">
+              <IconType size={19} />
+            </IconBadge>
             <div>
-              <h2>۳. سازندهٔ متغیرهای تم تاریک ۴ سطحی و رنگ برند</h2>
+              <h2>۳. سازندهٔ تایپوگرافی واکنش‌گرای موبایل به دسکتاپ</h2>
               <p className="hint-text">
-                رنگ برند دلخواه خود را انتخاب کنید تا توکن‌های آمادهٔ پس‌زمینه، سطوح و حاشیه‌های استاندارد تولید شود.
+                تولید خودکار فرمول <bdi>clamp()</bdi> برای فونت فارسی تا تیترها روی موبایل نه بشکنند و نه ریز شوند.
               </p>
             </div>
           </div>
 
-          <div className="swatch-group">
-            {BRAND_PALETTES.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className="color-swatch"
-                style={{ '--swatch': p.hex }}
-                data-active={brandHex === p.hex}
-                onClick={() => setBrandHex(p.hex)}
-                title={p.label}
+          <div className="tool-sliders">
+            <label className="slider-control">
+              <span>اندازه روی موبایل: {toFaNum(minPx)}px</span>
+              <input
+                type="range"
+                min="15"
+                max="26"
+                value={minPx}
+                onChange={(e) => setMinPx(Math.min(Number(e.target.value), maxPx))}
               />
+            </label>
+            <label className="slider-control">
+              <span>اندازه روی دسکتاپ: {toFaNum(maxPx)}px</span>
+              <input
+                type="range"
+                min="20"
+                max="52"
+                value={maxPx}
+                onChange={(e) => setMaxPx(Math.max(Number(e.target.value), minPx))}
+              />
+            </label>
+          </div>
+
+          <div
+            className="fluid-type-preview"
+            style={{ fontSize: clampFormula, lineHeight: maxPx >= 28 ? 1.42 : 1.65 }}
+          >
+            طراحی دقیق و خوانا در هر اندازهٔ صفحه
+          </div>
+
+          <pre className="code-block" dir="ltr">
+            <code>{fluidCss}</code>
+          </pre>
+
+          <button
+            type="button"
+            className="btn btn-primary btn-with-icon"
+            onClick={() => copySnippet(fluidCss, 'fluid')}
+          >
+            {copiedKey === 'fluid' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            <span>{copiedKey === 'fluid' ? 'فرمول کپی شد ✓' : 'کپی کد تایپوگرافی واکنش‌گرا'}</span>
+          </button>
+        </section>
+
+        {/* Tool 4: Multi-Layer Shadow & Scrim Generator */}
+        <section className="surface-card stack-md">
+          <div className="section-head-title">
+            <IconBadge tone="cyan" size="md">
+              <IconLayers size={19} />
+            </IconBadge>
+            <div>
+              <h2>۴. سازندهٔ سایهٔ چندلایه و گرادیان محافظ متن</h2>
+              <p className="hint-text">
+                سایه‌های تک‌لایه مصنوعی به نظر می‌رسند؛ ترکیب ۳ لایه سایهٔ ظریف به همراه حلقهٔ 1px عمق طبیعی می‌سازد.
+              </p>
+            </div>
+          </div>
+
+          <div className="filter-chips">
+            {SHADOW_PRESETS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className="chip-btn"
+                data-active={shadowId === s.id}
+                onClick={() => setShadowId(s.id)}
+              >
+                {s.label}
+              </button>
             ))}
+          </div>
+
+          <div className="shadow-preview-stage" data-mode={shadowId}>
+            <div className="shadow-sample-card">
+              <strong>پیش‌نمایش زنده: {activeShadow.label}</strong>
+              <span>تفکیک تمیز لبه بدون کدورت مصنوعی</span>
+            </div>
+          </div>
+
+          <pre className="code-block" dir="ltr">
+            <code>{activeShadow.css}</code>
+          </pre>
+
+          <button
+            type="button"
+            className="btn btn-primary btn-with-icon"
+            onClick={() => copySnippet(activeShadow.css, 'shadow')}
+          >
+            {copiedKey === 'shadow' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            <span>{copiedKey === 'shadow' ? 'کد کپی شد ✓' : 'کپی استایل آماده'}</span>
+          </button>
+        </section>
+      </div>
+
+      {/* Tool 5: 4-Step Dark Surface + Live WCAG Contrast Checker */}
+      <section className="surface-card stack-md">
+        <div className="section-head">
+          <div className="section-head-title">
+            <IconBadge tone="emerald" size="md">
+              <IconPalette size={19} />
+            </IconBadge>
+            <div>
+              <h2>۵. سازندهٔ پالت ۴ سطحی و سنجشگر زندهٔ کنتراست خوانایی (WCAG)</h2>
+              <p className="hint-text">
+                رنگ برند را انتخاب کنید یا کد HEX دلخواه بدهید؛ بهترین رنگ متن روی دکمه به صورت خودکار محاسبه می‌شود.
+              </p>
+            </div>
+          </div>
+
+          <div className="palette-picker-bar">
+            <div className="swatch-group">
+              {BRAND_PALETTES.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className="color-swatch"
+                  style={{ '--swatch': p.hex }}
+                  data-active={brandHex.toLowerCase() === p.hex.toLowerCase()}
+                  onClick={() => setBrandHex(p.hex)}
+                  title={p.label}
+                />
+              ))}
+            </div>
+            <input
+              type="color"
+              value={brandHex}
+              onChange={(e) => setBrandHex(e.target.value)}
+              className="native-color-input"
+              title="انتخاب رنگ سفارشی"
+            />
           </div>
         </div>
 
-        <div className="surface-steps-preview" style={{ '--preview-brand': brandHex }}>
+        <div className="surface-steps-preview">
           <div className="step-swatch" style={{ background: '#0b0e14' }}>
             <strong>سطح ۰ (بوم اصلی)</strong>
             <span dir="ltr">#0b0e14</span>
@@ -264,30 +488,91 @@ export function QuickToolsView({ onOpenSkill }) {
             <span dir="ltr">#111620</span>
           </div>
           <div className="step-swatch" style={{ background: '#171e2b' }}>
-            <strong>سطح ۲ (کارت داخلی)</strong>
+            <strong>سطح ۲ (المان داخلی)</strong>
             <span dir="ltr">#171e2b</span>
           </div>
-          <div className="step-swatch" style={{ background: brandHex, color: '#fff' }}>
-            <strong>رنگ برند انتخابی</strong>
-            <span dir="ltr">{brandHex}</span>
+          <div
+            className="step-swatch"
+            style={{ background: brandHex, color: bestTextOnBrand }}
+          >
+            <strong>دکمهٔ برند (کنتراست {toFaNum(bestRatio.toFixed(1))}:۱)</strong>
+            <span>
+              {bestRatio >= 7
+                ? 'استاندارد عالی AAA ✓'
+                : bestRatio >= 4.5
+                ? 'استاندارد خوانا AA ✓'
+                : 'بهتر است متن پررنگ استفاده شود'}
+            </span>
           </div>
         </div>
 
         <div className="cmd-copy-bar">
-          <code dir="ltr">متغیرهای کامل :root آمادهٔ قرارگیری در فایل CSS پروژهٔ شما</code>
+          <code dir="ltr">{themeTokensCss.replace(/\n/g, ' ')}</code>
           <button
             type="button"
             className="btn btn-primary btn-with-icon"
-            onClick={() => copyText(themeTokensCss, setCopiedTokens)}
+            onClick={() => copySnippet(themeTokensCss, 'tokens')}
           >
-            {copiedTokens ? <IconCheck size={15} /> : <IconCopy size={15} />}
-            <span>{copiedTokens ? 'توکن‌ها کپی شد ✓' : 'کپی متغیرهای CSS'}</span>
+            {copiedKey === 'tokens' ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            <span>{copiedKey === 'tokens' ? 'کپی شد ✓' : 'کپی متغیرهای :root'}</span>
           </button>
         </div>
       </section>
 
-      {/* Tool 4: Integrated Live Code Auditor */}
-      <AuditorView onOpenSkill={onOpenSkill} />
+      {/* Tool 6: Interactive Pre-Ship Readiness Checklist */}
+      <section className="surface-card stack-md">
+        <div className="section-head">
+          <div className="section-head-title">
+            <IconBadge tone="rose" size="md">
+              <IconChecklist size={19} />
+            </IconBadge>
+            <div>
+              <h2>۶. چک‌لیست تعاملی ۱۶گانهٔ آمادگی انتشار محصول</h2>
+              <p className="hint-text">
+                پیش از تحویل هر وب‌اپلیکیشن، موارد زیر را بررسی و تیک بزنید (پیشرفت شما در مرورگر ذخیره می‌شود).
+              </p>
+            </div>
+          </div>
+
+          <div className="checklist-progress-pill">
+            <strong>{toFaNum(progressPct)}٪ آمادهٔ انتشار</strong>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setCheckedMap({})}
+              title="پاک کردن تیک‌ها برای پروژهٔ جدید"
+            >
+              <IconRefresh size={14} />
+              <span>شروع مجدد</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+        </div>
+
+        <div className="checklist-grid">
+          {SHIP_CHECKLIST.map((item) => {
+            const checked = Boolean(checkedMap[item.id]);
+            return (
+              <label key={item.id} className="checklist-card" data-checked={checked}>
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() =>
+                    setCheckedMap((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                  }
+                />
+                <div className="checklist-body">
+                  <span className="checklist-cat">{item.cat}</span>
+                  <p>{item.text}</p>
+                </div>
+              </label>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
