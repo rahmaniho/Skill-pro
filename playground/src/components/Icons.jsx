@@ -20,56 +20,73 @@ export function BrandLogoMark({ size = 38, className = '' }) {
       <defs>
         <linearGradient id="spBrandGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="52%" stopColor="#4361EE" />
+          <stop offset="50%" stopColor="#3B82F6" />
           <stop offset="100%" stopColor="#06B6D4" />
         </linearGradient>
+        <linearGradient id="spGlassPlate" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
+          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#67E8F9" stopOpacity="0.24" />
+        </linearGradient>
         <linearGradient id="spInnerGlow" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-          <stop offset="100%" stopColor="#BAE6FD" stopOpacity="0.88" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+          <stop offset="100%" stopColor="#A5F3FC" stopOpacity="0.92" />
         </linearGradient>
       </defs>
-      <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#spBrandGrad)" />
+      {/* Ambient glowing base */}
+      <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spBrandGrad)" />
+      <circle cx="48" cy="16" r="11" fill="#67E8F9" fillOpacity="0.48" />
+      <circle cx="17" cy="48" r="12" fill="#A855F7" fillOpacity="0.42" />
+      {/* Outer specular glass rim */}
       <rect
         x="4.75"
         y="4.75"
         width="54.5"
         height="54.5"
-        rx="15.25"
+        rx="16.25"
         stroke="#FFFFFF"
-        strokeOpacity="0.28"
+        strokeOpacity="0.45"
         strokeWidth="1.5"
       />
+      {/* Concentric Frosted Glass Tile */}
       <rect
-        x="14"
-        y="14"
-        width="36"
-        height="36"
-        rx="10"
-        fill="#0F172A"
-        fillOpacity="0.24"
+        x="12.5"
+        y="12.5"
+        width="39"
+        height="39"
+        rx="11.5"
+        fill="url(#spGlassPlate)"
         stroke="#FFFFFF"
-        strokeOpacity="0.5"
-        strokeWidth="1.6"
+        strokeOpacity="0.62"
+        strokeWidth="1.5"
       />
+      {/* Top glass sheen */}
+      <path d="M16 14.5H48C50 14.5 50.5 16 50.5 18V24C40 27 24 27 13.5 24V18C13.5 16 14 14.5 16 14.5Z" fill="#FFFFFF" fillOpacity="0.16" />
+      {/* Precision Bezier Curve */}
       <path
         d="M21 41C24.5 41 26.5 23 43 23"
         stroke="url(#spInnerGlow)"
         strokeWidth="4.2"
         strokeLinecap="round"
       />
-      <circle cx="21" cy="41" r="3.2" fill="#FFFFFF" />
-      <circle cx="43" cy="23" r="3.8" fill="#67E8F9" stroke="#FFFFFF" strokeWidth="1.5" />
+      <circle cx="21" cy="41" r="3.3" fill="#FFFFFF" />
+      <circle cx="43" cy="23" r="3.9" fill="#67E8F9" stroke="#FFFFFF" strokeWidth="1.6" />
     </svg>
   );
 }
 
 /**
- * Jewel-toned Concentric Squircle Badge for ultra-attractive section & card icons
+ * 3D Frosted Glassmorphic Icon Tile:
+ * Layer 1: Backlit glowing color orb (.glass-badge-orb)
+ * Layer 2: Frosted translucent glass plate with diagonal specular rim
+ * Layer 3: Top glass reflection sheen (.glass-badge-sheen) + crisp duotone SVG glyph
  */
 export function IconBadge({ children, tone = 'indigo', size = 'md', className = '' }) {
   return (
-    <span className={`jewel-icon-badge tone-${tone} sz-${size} ${className}`} aria-hidden="true">
-      {children}
+    <span className={`jewel-icon-badge glass-icon-tile tone-${tone} sz-${size} ${className}`} aria-hidden="true">
+      <span className="glass-badge-orb" />
+      <span className="glass-badge-sheen" />
+      <span className="glass-badge-glyph">{children}</span>
     </span>
   );
 }
@@ -601,6 +618,70 @@ export function IconKeyboard({ size, className }) {
     <svg {...baseProps(size, className)}>
       <rect x="2.5" y="6" width="19" height="12" rx="2.6" fill="currentColor" fillOpacity="0.16" />
       <path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M8 14h8" />
+    </svg>
+  );
+}
+
+export function IconPrism({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="12 3 21 19 3 19" fill="currentColor" fillOpacity="0.2" />
+      <path d="M12 3v16" />
+      <path d="m12 11 6.5 3.5" />
+    </svg>
+  );
+}
+
+export function IconZap({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" fill="currentColor" fillOpacity="0.22" />
+    </svg>
+  );
+}
+
+export function IconAlertTriangle({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M10.3 3.9 2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 9v4.5" />
+      <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconEye({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z" fill="currentColor" fillOpacity="0.16" />
+      <circle cx="12" cy="12" r="2.8" fill="currentColor" fillOpacity="0.28" />
+    </svg>
+  );
+}
+
+export function IconGrid({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fillOpacity="0.22" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fillOpacity="0.22" />
+    </svg>
+  );
+}
+
+export function IconFilter({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="3 4.5 21 4.5 14 12.8 14 19.5 10 17.5 10 12.8 3 4.5" fill="currentColor" fillOpacity="0.18" />
+    </svg>
+  );
+}
+
+export function IconStar({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="12 2.8 14.9 8.6 21.3 9.5 16.6 14 17.7 20.4 12 17.4 6.3 20.4 7.4 14 2.7 9.5 9.1 8.6 12 2.8" fill="currentColor" fillOpacity="0.22" />
     </svg>
   );
 }

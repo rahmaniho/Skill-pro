@@ -3974,6 +3974,590 @@ html[data-theme='light'] .jewel-icon-badge.tone-rose { color: #be123c; }
   }
 }
 
+/* ==========================================================================
+   v5.0 Masterpiece Glassmorphism Design System & 3D Frosted Glass Icons
+   ========================================================================== */
+
+:root {
+  --aura-1: rgba(99, 102, 241, 0.34);
+  --aura-2: rgba(6, 182, 212, 0.28);
+  --aura-3: rgba(168, 85, 247, 0.24);
+  --glass-surface: rgba(16, 22, 36, 0.62);
+  --glass-surface-elevated: rgba(24, 33, 52, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-specular: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 20px 44px -14px rgba(2, 6, 23, 0.45);
+}
+
+html[data-aura='arctic'] {
+  --aura-1: rgba(6, 182, 212, 0.36);
+  --aura-2: rgba(59, 130, 246, 0.3);
+  --aura-3: rgba(20, 184, 166, 0.24);
+}
+html[data-aura='amethyst'] {
+  --aura-1: rgba(168, 85, 247, 0.36);
+  --aura-2: rgba(236, 72, 153, 0.26);
+  --aura-3: rgba(99, 102, 241, 0.28);
+}
+html[data-aura='emerald'] {
+  --aura-1: rgba(16, 185, 129, 0.34);
+  --aura-2: rgba(6, 182, 212, 0.28);
+  --aura-3: rgba(59, 130, 246, 0.22);
+}
+
+html[data-theme='light'] {
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-surface-elevated: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-specular: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.1);
+}
+
+/* Fixed Ambient Luminous Orbs Behind the Entire Glass App */
+.glass-aurora-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.aurora-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(78px);
+  opacity: 0.9;
+}
+.aurora-orb.orb-primary {
+  width: 480px;
+  height: 480px;
+  top: -110px;
+  inset-inline-start: -80px;
+  background: radial-gradient(circle, var(--aura-1), transparent 70%);
+}
+.aurora-orb.orb-secondary {
+  width: 520px;
+  height: 520px;
+  top: 28%;
+  inset-inline-end: -130px;
+  background: radial-gradient(circle, var(--aura-2), transparent 70%);
+}
+.aurora-orb.orb-tertiary {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  inset-inline-start: 24%;
+  background: radial-gradient(circle, var(--aura-3), transparent 70%);
+}
+
+.software-shell {
+  position: relative;
+  background: transparent;
+}
+.software-topbar,
+.software-body,
+.mobile-bottom-nav {
+  position: relative;
+  z-index: 2;
+}
+
+/* Frosted Glass Bars, Sidebar, Cards & Modals */
+.software-topbar {
+  background: var(--glass-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-block-end: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.software-sidebar {
+  background: color-mix(in srgb, var(--glass-surface) 75%, transparent);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border-inline-end: 1px solid var(--glass-border);
+}
+
+.sidebar-item {
+  border: 1px solid transparent;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.sidebar-item[data-active='true'] {
+  background: var(--glass-surface-elevated);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 10px 24px -10px rgba(67, 97, 238, 0.35);
+}
+
+.surface-card,
+.section-guide-card {
+  background: var(--glass-surface);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    var(--glass-shadow);
+}
+
+.sidebar-mini-card,
+.template-select-card,
+.vocab-card,
+.builder-check-card,
+.scenario-card,
+.pipeline-step-card,
+.finding-card,
+.checklist-card {
+  background: var(--glass-surface-elevated);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-specular) 72%, transparent);
+}
+
+.cmd-backdrop {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.cmd-dialog {
+  background: var(--glass-surface-elevated);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 28px 64px -12px rgba(2, 6, 23, 0.6);
+}
+
+/* 3D Multi-Layered Frosted Glass Icon Tile (.glass-icon-tile) */
+.glass-icon-tile {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  box-shadow:
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 6px 16px -4px rgba(0, 0, 0, 0.25);
+}
+.glass-badge-orb {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.24;
+  filter: blur(7px);
+  pointer-events: none;
+}
+.glass-badge-sheen {
+  position: absolute;
+  inset: 0 0 48% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+.glass-badge-glyph {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
+}
+
+/* Glass Atmosphere Controls */
+.aura-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.aura-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 8px currentColor;
+  flex-shrink: 0;
+}
+.sidebar-aura-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.aura-chip-btn {
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.aura-chip-btn[data-active='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Option-by-Option Glassmorphic Cards Across All Pages */
+.glass-options-grid {
+  display: grid;
+  gap: 12px;
+}
+.glass-options-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.glass-options-grid.three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.glass-options-grid.four-col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 980px) {
+  .glass-options-grid.four-col,
+  .glass-options-grid.three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .glass-options-grid.two-col,
+  .glass-options-grid.three-col,
+  .glass-options-grid.four-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glass-option-card {
+  text-align: start;
+  padding: 13px 15px;
+  border-radius: 15px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface-elevated);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-specular) 75%, transparent);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+.glass-option-card:active {
+  transform: scale(0.985);
+}
+.glass-option-card[data-active='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--glass-surface-elevated));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 26px -10px rgba(67, 97, 238, 0.35);
+}
+.glass-option-card.compact {
+  padding: 10px 12px;
+}
+.glass-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.glass-option-body strong {
+  font-size: 0.88rem;
+}
+.glass-option-body span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.labs-jump-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (max-width: 960px) {
+  .labs-jump-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .labs-jump-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.option-micro-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Live Glassmorphism Generator Stage in QuickTools */
+.glass-lab-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .glass-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.glass-generator-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 24px;
+  min-height: 290px;
+  background: #070b14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+}
+.glass-generator-stage[data-light='true'] {
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe 55%, #cffafe);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+.glass-demo-orb {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.glass-demo-orb.orb-indigo {
+  width: 150px;
+  height: 150px;
+  top: 16px;
+  right: 22px;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+}
+.glass-demo-orb.orb-cyan {
+  width: 135px;
+  height: 135px;
+  bottom: 18px;
+  left: 24px;
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+}
+.glass-demo-orb.orb-rose {
+  width: 95px;
+  height: 95px;
+  bottom: 35%;
+  right: 36%;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+}
+.glass-demo-live-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 350px;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.glass-demo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.glass-demo-chip {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.glass-demo-live-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+.glass-demo-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.glass-demo-metrics span {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Flagship Glass OS Live Template Styles */
+.tpl-glass-os-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 6px;
+}
+.tpl-gos-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  filter: blur(42px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.tpl-gos-orb.orb-1 {
+  top: -30px;
+  inset-inline-end: 10px;
+  background: var(--gos-orb-a);
+}
+.tpl-gos-orb.orb-2 {
+  bottom: -40px;
+  inset-inline-start: 10px;
+  background: var(--gos-orb-b);
+}
+.tpl-gos-panel {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--t-bg-1) 62%, transparent);
+  backdrop-filter: blur(var(--gos-blur, 20px)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--gos-blur, 20px)) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  border-radius: var(--tpl-r-outer);
+  padding: 15px;
+}
+.tpl-gos-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tpl-gos-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .tpl-gos-toggles {
+    grid-template-columns: 1fr;
+  }
+}
+.tpl-gos-switch-card {
+  text-align: start;
+  padding: 11px 12px;
+  border-radius: var(--tpl-r-inner);
+  border: 1px solid var(--t-border);
+  background: color-mix(in srgb, var(--t-bg-2) 72%, transparent);
+  color: var(--t-text-1);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+.tpl-gos-switch-card[data-on='true'] {
+  border-color: var(--tpl-accent);
+  background: var(--tpl-accent-soft);
+}
+.tpl-gos-switch-card strong {
+  display: block;
+  font-size: 0.83rem;
+}
+.tpl-gos-switch-card span {
+  font-size: 0.73rem;
+  color: var(--t-text-2);
+}
+.tpl-gos-pill {
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  color: var(--tpl-accent) !important;
+  white-space: nowrap;
+}
+
+/* Cheatsheet Responsive Glass Rule Cards (Replaces Wide Mobile-Breaking Tables) */
+.cheatsheet-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .cheatsheet-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.cheatsheet-rule-card {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--glass-surface-elevated);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-specular) 65%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cheatsheet-rule-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cheatsheet-rule-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* RouterWizard & CommandPalette Polish */
+.metric-head-row,
+.scenario-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 6px;
+}
+.cmd-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+/* Frosted Floating Mobile Bottom Dock */
+@media (max-width: 960px) {
+  .mobile-bottom-nav {
+    background: var(--glass-surface-elevated);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    border-block-start: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-specular),
+      0 -10px 30px rgba(2, 6, 23, 0.35);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

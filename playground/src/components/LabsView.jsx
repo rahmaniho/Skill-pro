@@ -1,13 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { toFaNum } from '../utils/fa.js';
 import {
+  IconBadge,
   IconPlay,
   IconCheck,
   IconX,
   IconTrash,
   IconArrowForward,
   IconRefresh,
+  IconMotion,
+  IconLayers,
+  IconBug,
+  IconForm,
+  IconRtl,
+  IconPalette,
+  IconZap,
+  IconGrid,
 } from './Icons.jsx';
+
+const LAB_JUMP_ITEMS = [
+  { id: 'lab-1', num: '۱', label: 'منحنی حرکت پاپ‌اور', tone: 'indigo', Icon: IconMotion },
+  { id: 'lab-2', num: '۲', label: 'گوشهٔ هم‌مرکز و تراز نوری', tone: 'cyan', Icon: IconLayers },
+  { id: 'lab-3', num: '۳', label: 'تست استرس چیدمان', tone: 'amber', Icon: IconBug },
+  { id: 'lab-4', num: '۴', label: 'فرم هوشمند و حذف ایمن', tone: 'emerald', Icon: IconForm },
+  { id: 'lab-5', num: '۵', label: 'ایزوله‌سازی فارسی BiDi', tone: 'violet', Icon: IconRtl },
+  { id: 'lab-6', num: '۶', label: 'سلسله‌مراتب تم تاریک', tone: 'rose', Icon: IconPalette },
+  { id: 'lab-7', num: '۷', label: 'تلهٔ المان شناور (#46)', tone: 'amber', Icon: IconZap },
+  { id: 'lab-8', num: '۸', label: 'سوییچر نسخه‌های طراحی', tone: 'indigo', Icon: IconGrid },
+];
 
 export function LabsView({ onOpenSkill }) {
   // Lab 1: Easing curve + Popover Origin + Slow-Mo
@@ -135,15 +155,41 @@ export function LabsView({ onOpenSkill }) {
 
   return (
     <div className="stack-lg">
-      {/* Lab 1: Motion Easing Curve + Trigger-Aware Origin */}
+      {/* Quick-Jump Glassmorphic Navigator Across All 8 Interactive Labs */}
       <section className="surface-card">
+        <div className="mobile-swipe-hint" style={{ display: 'block', marginBottom: 10 }}>
+          <span>فهرست سریع ۸ کارگاه تعاملی — برای پرش مستقیم به هر کارگاه کلیک یا لمس کنید:</span>
+        </div>
+        <div className="labs-jump-grid">
+          {LAB_JUMP_ITEMS.map(({ id, num, label, tone, Icon }) => (
+            <a key={id} href={`#${id}`} className="glass-option-card compact">
+              <IconBadge tone={tone} size="xs">
+                <Icon size={15} />
+              </IconBadge>
+              <div className="glass-option-body">
+                <strong>
+                  {num}. {label}
+                </strong>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Lab 1: Motion Easing Curve + Trigger-Aware Origin */}
+      <section id="lab-1" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۱. منحنی حرکت و مبدأ باز شدن پاپ‌اور (Easing & Trigger Origin)</h2>
-            <p>
-              مقایسهٔ مستقیم پاپ‌اور استاندارد اسکیل‌پرو (<bdi>180ms --ease-out</bdi> از گوشهٔ دکمه، شروع از{' '}
-              <bdi>scale(0.95)</bdi>) با ضدالگوی رایج (<bdi>420ms ease-in</bdi> از مرکز و <bdi>scale(0)</bdi>).
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="indigo" size="md">
+              <IconMotion size={19} />
+            </IconBadge>
+            <div>
+              <h2>۱. منحنی حرکت و مبدأ باز شدن پاپ‌اور (Easing & Trigger Origin)</h2>
+              <p>
+                مقایسهٔ مستقیم پاپ‌اور استاندارد اسکیل‌پرو (<bdi>180ms --ease-out</bdi> از گوشهٔ دکمه، شروع از{' '}
+                <bdi>scale(0.95)</bdi>) با ضدالگوی رایج (<bdi>420ms ease-in</bdi> از مرکز و <bdi>scale(0)</bdi>).
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -232,14 +278,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 2: Concentric Border Radius & Optical Alignment */}
-      <section className="surface-card">
+      <section id="lab-2" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۲. شعاع هم‌مرکز گوشه‌ها و تراز بصری آیکون (Optical Precision)</h2>
-            <p>
-              فرمول طلایی گوشه‌های تودرتو: <bdi>R_outer = R_inner + padding</bdi>. در کنار آن، جبران گرانیگاه
-              بصری آیکون مثلثی پخش نسبت به مرکز ریاضی دایره.
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="cyan" size="md">
+              <IconLayers size={19} />
+            </IconBadge>
+            <div>
+              <h2>۲. شعاع هم‌مرکز گوشه‌ها و تراز بصری آیکون (Optical Precision)</h2>
+              <p>
+                فرمول طلایی گوشه‌های تودرتو: <bdi>R_outer = R_inner + padding</bdi>. در کنار آن، جبران گرانیگاه
+                بصری آیکون مثلثی پخش نسبت به مرکز ریاضی دایره.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -332,14 +383,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 3: Adversarial Break-UI Stress Simulator */}
-      <section className="surface-card">
+      <section id="lab-3" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۳. شبیه‌ساز تهاجمی لبه‌های شکنندهٔ چیدمان (Break-UI Stress Test)</h2>
-            <p>
-              تزریق نام‌های طولانی فارسی، URLهای بدون فاصله، مبالغ میلیاردی، حالت تک‌آیتم و وضعیت خالی؛ همراه با
-              اعمال قانون طلایی <bdi>min-width: 0</bdi> و <bdi>tabular-nums</bdi>.
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="amber" size="md">
+              <IconBug size={19} />
+            </IconBadge>
+            <div>
+              <h2>۳. شبیه‌ساز تهاجمی لبه‌های شکنندهٔ چیدمان (Break-UI Stress Test)</h2>
+              <p>
+                تزریق نام‌های طولانی فارسی، URLهای بدون فاصله، مبالغ میلیاردی، حالت تک‌آیتم و وضعیت خالی؛ همراه با
+                اعمال قانون طلایی <bdi>min-width: 0</bdi> و <bdi>tabular-nums</bdi>.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -412,14 +468,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 4: Forms, OTP, Grid-Locked Submit & Hold-to-Confirm */}
-      <section className="surface-card">
+      <section id="lab-4" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۴. فرم هوشمند، کد تایید چپ‌به‌راست، دکمهٔ قفل‌شده و حذف ایمن</h2>
-            <p>
-              الگوی <em>پاداش زودهنگام، خطای دیرهنگام</em> (نمایش خطا فقط در خروج از فیلد، پاک شدن آنی به محض
-              اصلاح)، قفل ابعاد دکمه با <bdi>grid-area: 1/1</bdi> و الگوی نگه‌داشتن برای حذف.
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="emerald" size="md">
+              <IconForm size={19} />
+            </IconBadge>
+            <div>
+              <h2>۴. فرم هوشمند، کد تایید چپ‌به‌راست، دکمهٔ قفل‌شده و حذف ایمن</h2>
+              <p>
+                الگوی <em>پاداش زودهنگام، خطای دیرهنگام</em> (نمایش خطا فقط در خروج از فیلد، پاک شدن آنی به محض
+                اصلاح)، قفل ابعاد دکمه با <bdi>grid-area: 1/1</bdi> و الگوی نگه‌داشتن برای حذف.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -528,14 +589,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 5: RTL BiDi Isolation & Selective Icon Mirroring */}
-      <section className="surface-card">
+      <section id="lab-5" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۵. مهندسی راست‌به‌چپ: ایزوله‌سازی متن دوزبانه و آینه‌سازی هوشمند آیکون‌ها</h2>
-            <p>
-              جلوگیری از به‌هم‌ریختگی علائم نگارشی در ترکیب متن فارسی با ایمیل، شماره تلفن و مسیر فایل با تگ{' '}
-              <bdi>&lt;bdi&gt;</bdi> و تفکیک آیکون‌های جهتی از نمادهای جهانی.
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="violet" size="md">
+              <IconRtl size={19} />
+            </IconBadge>
+            <div>
+              <h2>۵. مهندسی راست‌به‌چپ: ایزوله‌سازی متن دوزبانه و آینه‌سازی هوشمند آیکون‌ها</h2>
+              <p>
+                جلوگیری از به‌هم‌ریختگی علائم نگارشی در ترکیب متن فارسی با ایمیل، شماره تلفن و مسیر فایل با تگ{' '}
+                <bdi>&lt;bdi&gt;</bdi> و تفکیک آیکون‌های جهتی از نمادهای جهانی.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -617,14 +683,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 6: Dark Mode Surface Elevation & Eased Gradients */}
-      <section className="surface-card">
+      <section id="lab-6" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۶. سلسله‌مراتب ۴ سطحی تم تاریک و گرادیان منحنی‌دار (Dark Mode & Color Craft)</h2>
-            <p>
-              در تم تاریک، سایه‌های روشن شبیه مه‌گرفتگی مصنوعی دیده می‌شوند؛ عمق واقعی با پله‌های ظریف روشنایی
-              پس‌زمینه و حاشیهٔ نیمه‌شفاف <bdi>1px</bdi> ساخته می‌شود.
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="rose" size="md">
+              <IconPalette size={19} />
+            </IconBadge>
+            <div>
+              <h2>۶. سلسله‌مراتب ۴ سطحی تم تاریک و گرادیان منحنی‌دار (Dark Mode & Color Craft)</h2>
+              <p>
+                در تم تاریک، سایه‌های روشن شبیه مه‌گرفتگی مصنوعی دیده می‌شوند؛ عمق واقعی با پله‌های ظریف روشنایی
+                پس‌زمینه و حاشیهٔ نیمه‌شفاف <bdi>1px</bdi> ساخته می‌شود.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -672,15 +743,20 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 7: Upstream Bug #46 Fix — position: fixed Trap */}
-      <section className="surface-card">
+      <section id="lab-7" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۷. رفع باگ تلهٔ المان‌های شناور در انیمیشن ورود (Upstream Fix #46)</h2>
-            <p>
-              استفاده از <bdi>animation-fill-mode: forwards</bdi> همراه با <bdi>transform</bdi> پس از اتمام
-              انیمیشن، ماتریس همانی را نگه می‌دارد و دکمه‌های <bdi>position: fixed</bdi> داخل آن را هنگام اسکرول
-              گیر می‌اندازد! هر دو کادر زیر را اسکرول کنید:
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="amber" size="md">
+              <IconZap size={19} />
+            </IconBadge>
+            <div>
+              <h2>۷. رفع باگ تلهٔ المان‌های شناور در انیمیشن ورود (Upstream Fix #46)</h2>
+              <p>
+                استفاده از <bdi>animation-fill-mode: forwards</bdi> همراه با <bdi>transform</bdi> پس از اتمام
+                انیمیشن، ماتریس همانی را نگه می‌دارد و دکمه‌های <bdi>position: fixed</bdi> داخل آن را هنگام اسکرول
+                گیر می‌اندازد! هر دو کادر زیر را اسکرول کنید:
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -744,14 +820,19 @@ export function LabsView({ onOpenSkill }) {
       </section>
 
       {/* Lab 8: Prototype Variant Switcher (PICKER.md) */}
-      <section className="surface-card">
+      <section id="lab-8" className="surface-card">
         <div className="section-head">
-          <div>
-            <h2>۸. نوار سوییچر شناور اکتشاف طراحی (Prototype Variant Switcher)</h2>
-            <p>
-              پیاده‌سازی زندهٔ الگوی <bdi>/prototype</bdi>: مقایسهٔ ۳ جهت‌گیری کاملاً متمایز طراحی بدون رفرش صفحه
-              (با کلیدهای میانبر کیبورد <kbd>1</kbd>، <kbd>2</kbd>، <kbd>3</kbd> و <kbd>R</kbd>).
-            </p>
+          <div className="section-head-title">
+            <IconBadge tone="indigo" size="md">
+              <IconGrid size={19} />
+            </IconBadge>
+            <div>
+              <h2>۸. نوار سوییچر شناور اکتشاف طراحی (Prototype Variant Switcher)</h2>
+              <p>
+                پیاده‌سازی زندهٔ الگوی <bdi>/prototype</bdi>: مقایسهٔ ۳ جهت‌گیری کاملاً متمایز طراحی بدون رفرش صفحه
+                (با کلیدهای میانبر کیبورد <kbd>1</kbd>، <kbd>2</kbd>، <kbd>3</kbd> و <kbd>R</kbd>).
+              </p>
+            </div>
           </div>
           <button
             type="button"

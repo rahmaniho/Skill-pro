@@ -17,6 +17,9 @@ import {
   IconTerminal,
   IconCopy,
   IconCheck,
+  IconPrism,
+  IconCompass,
+  IconVocabulary,
 } from './components/Icons.jsx';
 import { SectionGuide } from './components/SectionGuide.jsx';
 import { TemplateStudioView } from './components/TemplateStudioView.jsx';
@@ -31,22 +34,29 @@ import { CommandPalette } from './components/CommandPalette.jsx';
 
 const INSTALL_CLI = 'npx skills add https://github.com/rahmaniho/Skill-pro';
 
+const GLASS_AURAS = [
+  { id: 'aurora', label: 'شفق کهکشانی', swatch: '#6366f1' },
+  { id: 'arctic', label: 'کریستال اقیانوس', swatch: '#06b6d4' },
+  { id: 'amethyst', label: 'یاقوت بنفش', swatch: '#a855f7' },
+  { id: 'emerald', label: 'زمرد نوری', swatch: '#10b981' },
+];
+
 const NAV_ITEMS = [
   {
     id: 'studio',
     tone: 'indigo',
     label: 'قالب‌های زنده',
     mobileLabel: 'قالب‌ها',
-    sub: `${toFaNum(8)} اپ آماده در مرورگر`,
+    sub: `${toFaNum(9)} اپ شیشه‌ای در مرورگر`,
     Icon: IconTemplate,
   },
   {
     id: 'tools',
     tone: 'cyan',
-    label: 'جعبه ابزار',
+    label: 'جعبه ابزار و شیشه',
     mobileLabel: 'ابزارها',
-    sub: `${toFaNum(6)} تولیدکنندهٔ کد و چک‌لیست`,
-    Icon: IconSliders,
+    sub: `${toFaNum(7)} کدساز + گلس‌مورفیسم`,
+    Icon: IconPrism,
   },
   {
     id: 'auditor',
@@ -84,6 +94,7 @@ const NAV_ITEMS = [
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
+  const [aura, setAura] = useState('aurora');
   const [dir, setDir] = useState('rtl');
   const [activeNav, setActiveNav] = useState('studio');
   const [labsSubTab, setLabsSubTab] = useState('labs');
@@ -96,9 +107,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.aura = aura;
     document.documentElement.dir = dir;
     document.documentElement.lang = dir === 'rtl' ? 'fa' : 'en';
-  }, [theme, dir]);
+  }, [theme, aura, dir]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -152,18 +164,32 @@ export default function App() {
     setTimeout(() => setCopiedCli(false), 1800);
   };
 
+  const cycleAura = () => {
+    const idx = GLASS_AURAS.findIndex((a) => a.id === aura);
+    setAura(GLASS_AURAS[(idx + 1) % GLASS_AURAS.length].id);
+  };
+
+  const activeAuraObj = GLASS_AURAS.find((a) => a.id === aura) || GLASS_AURAS[0];
+
   const closeCmd = () => {
     setCmdOpen(false);
     requestAnimationFrame(() => searchBtnRef.current?.focus());
   };
 
   return (
-    <div className="software-shell">
+    <div className="software-shell" data-aura={aura}>
+      {/* Ambient Glassmorphism Luminous Aurora Mesh Backdrop */}
+      <div className="glass-aurora-canvas" aria-hidden="true">
+        <span className="aurora-orb orb-primary" />
+        <span className="aurora-orb orb-secondary" />
+        <span className="aurora-orb orb-tertiary" />
+      </div>
+
       <a href="#main-content" className="skip-link">
         پرش مستقیم به محتوای اصلی
       </a>
 
-      {/* Crisp Mobile-Friendly Top Bar */}
+      {/* Frosted Crystal Top Bar */}
       <header className="software-topbar">
         <button
           type="button"
@@ -171,15 +197,15 @@ export default function App() {
           onClick={() => switchSection('studio')}
           aria-label="صفحهٔ اصلی استودیو اسکیل‌پرو"
         >
-          <BrandLogoMark size={36} />
+          <BrandLogoMark size={38} />
           <div className="brand-text">
             <div className="brand-title-row">
               <span className="brand-fa">استودیو اسکیل‌پرو</span>
               <span className="brand-en" dir="ltr">
-                Pro v4
+                Glass v5
               </span>
             </div>
-            <span className="brand-sub">پلتفرم جامع قالب‌های زنده و مهندسی رابط کاربری</span>
+            <span className="brand-sub">پلتفرم شیشه‌ای قالب‌های زنده، ابزارها و مهندسی رابط کاربری</span>
           </div>
         </button>
 
@@ -195,6 +221,16 @@ export default function App() {
 
         <div className="header-actions">
           <span className="jalali-badge hide-on-mobile">{getJalaliToday()}</span>
+
+          <button
+            type="button"
+            className="btn btn-sm aura-cycle-btn"
+            onClick={cycleAura}
+            title={`تغییر هالهٔ نوری شیشه: ${activeAuraObj.label}`}
+          >
+            <span className="aura-dot" style={{ background: activeAuraObj.swatch }} />
+            <span className="hide-on-xs">{activeAuraObj.label}</span>
+          </button>
 
           <button
             ref={searchBtnRef}
@@ -224,15 +260,15 @@ export default function App() {
             type="button"
             className="btn btn-sm"
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label="تغییر تم روشن و تاریک"
+            aria-label="تغییر تم شیشه‌ای روشن و تاریک"
           >
             {theme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}
-            <span className="hide-on-xs">{theme === 'dark' ? 'روشن' : 'تاریک'}</span>
+            <span className="hide-on-xs">{theme === 'dark' ? 'یخی روشن' : 'کریستال تیره'}</span>
           </button>
         </div>
       </header>
 
-      {/* Main Software Body: Jewel-Icon Sidebar + Active Workspace */}
+      {/* Main Software Body: Frosted Glass Sidebar + Active Workspace */}
       <div className="software-body">
         <aside className="software-sidebar" aria-label="منوی اصلی نرم‌افزار">
           <nav className="sidebar-nav">
@@ -249,22 +285,49 @@ export default function App() {
                   <IconBadge tone={tone} size="sm">
                     <Icon size={18} />
                   </IconBadge>
-                  <span className="sidebar-item-text">
+                  <div className="sidebar-item-text">
                     <strong>{label}</strong>
-                    <small>{sub}</small>
-                  </span>
+                    <span>{sub}</span>
+                  </div>
                 </button>
               );
             })}
           </nav>
+
+          {/* Sidebar Live Glass Atmosphere Picker */}
+          <div className="sidebar-mini-card">
+            <div className="sidebar-mini-top">
+              <IconBadge tone="cyan" size="xs">
+                <IconPrism size={14} />
+              </IconBadge>
+              <div>
+                <strong>فضای نوری گلس‌مورفیسم</strong>
+                <span>انتخاب رنگ شکست نور پس‌زمینه</span>
+              </div>
+            </div>
+            <div className="sidebar-aura-grid">
+              {GLASS_AURAS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="aura-chip-btn"
+                  data-active={aura === item.id}
+                  onClick={() => setAura(item.id)}
+                >
+                  <span className="aura-dot" style={{ background: item.swatch }} />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="sidebar-mini-card">
             <div className="sidebar-mini-top">
               <img
                 src="/app-icon-192.png"
                 alt="نشان اسکیل‌پرو"
-                width="42"
-                height="42"
+                width="38"
+                height="38"
                 className="sidebar-emblem"
               />
               <div>
@@ -293,26 +356,42 @@ export default function App() {
           {activeNav === 'labs' && (
             <div className="stack-lg">
               <SectionGuide sectionKey="labs" />
-              <div className="surface-card sheet-switcher-bar">
-                <div className="segmented">
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    data-active={labsSubTab === 'labs'}
-                    onClick={() => setLabsSubTab('labs')}
-                  >
-                    ۸ کارگاه عملی قبل و بعد
-                  </button>
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    data-active={labsSubTab === 'wizard'}
-                    onClick={() => setLabsSubTab('wizard')}
-                  >
-                    مسیریاب هوشمند جریان کار (/ask-emil)
-                  </button>
-                </div>
+              <div className="glass-options-grid two-col" role="tablist" aria-label="زیربخش‌های کارگاه">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={labsSubTab === 'labs'}
+                  className="glass-option-card"
+                  data-active={labsSubTab === 'labs'}
+                  onClick={() => setLabsSubTab('labs')}
+                >
+                  <IconBadge tone="violet" size="sm">
+                    <IconFlask size={18} />
+                  </IconBadge>
+                  <div className="glass-option-body">
+                    <strong>۸ کارگاه عملی مقایسهٔ قبل و بعد</strong>
+                    <span>آزمایش زندهٔ منحنی حرکت، چیدمان شکننده، فرم‌ها و باگ‌های واقعی</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={labsSubTab === 'wizard'}
+                  className="glass-option-card"
+                  data-active={labsSubTab === 'wizard'}
+                  onClick={() => setLabsSubTab('wizard')}
+                >
+                  <IconBadge tone="indigo" size="sm">
+                    <IconCompass size={18} />
+                  </IconBadge>
+                  <div className="glass-option-body">
+                    <strong>مسیریاب هوشمند جریان کار (/ask-emil)</strong>
+                    <span>پیشنهاد گام‌به‌گام مهارت‌ها بر اساس نوع پروژهٔ فعلی شما</span>
+                  </div>
+                </button>
               </div>
+
               {labsSubTab === 'labs' ? (
                 <LabsView onOpenSkill={handleOpenSkill} />
               ) : (
@@ -328,26 +407,42 @@ export default function App() {
           {activeNav === 'knowledge' && (
             <div className="stack-lg">
               <SectionGuide sectionKey="knowledge" />
-              <div className="surface-card sheet-switcher-bar">
-                <div className="segmented">
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    data-active={knowledgeSubTab === 'skills'}
-                    onClick={() => setKnowledgeSubTab('skills')}
-                  >
-                    دانشنامهٔ ۲۸ مهارت تخصصی
-                  </button>
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    data-active={knowledgeSubTab === 'vocab'}
-                    onClick={() => setKnowledgeSubTab('vocab')}
-                  >
-                    واژه‌نامهٔ حرکت ({toFaNum(catalog.vocabularyCount)} اصطلاح) و تقلب‌نامه‌ها
-                  </button>
-                </div>
+              <div className="glass-options-grid two-col" role="tablist" aria-label="زیربخش‌های دانشنامه">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={knowledgeSubTab === 'skills'}
+                  className="glass-option-card"
+                  data-active={knowledgeSubTab === 'skills'}
+                  onClick={() => setKnowledgeSubTab('skills')}
+                >
+                  <IconBadge tone="amber" size="sm">
+                    <IconBook size={18} />
+                  </IconBadge>
+                  <div className="glass-option-body">
+                    <strong>دانشنامهٔ کامل ۲۸ مهارت تخصصی</strong>
+                    <span>قوانین طلایی، خط قرمزهای انتشار و کپی پرامپت هر مهارت</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={knowledgeSubTab === 'vocab'}
+                  className="glass-option-card"
+                  data-active={knowledgeSubTab === 'vocab'}
+                  onClick={() => setKnowledgeSubTab('vocab')}
+                >
+                  <IconBadge tone="cyan" size="sm">
+                    <IconVocabulary size={18} />
+                  </IconBadge>
+                  <div className="glass-option-body">
+                    <strong>واژه‌نامهٔ حرکت ({toFaNum(catalog.vocabularyCount)} اصطلاح) و تقلب‌نامه‌ها</strong>
+                    <span>فرهنگ معکوس پرامپت‌نویسی انیمیشن + ۲ تقلب‌نامهٔ سریع UI و کارایی</span>
+                  </div>
+                </button>
               </div>
+
               {knowledgeSubTab === 'skills' ? (
                 <ExplorerView skills={catalog.skills} initialSkillName={focusedSkill} />
               ) : (
@@ -369,9 +464,9 @@ export default function App() {
         </main>
       </div>
 
-      {/* Native-Feeling Mobile Bottom Navigation Bar */}
+      {/* Floating Frosted Glass Mobile Bottom Dock */}
       <nav className="mobile-bottom-nav" aria-label="ناوبری موبایل">
-        {NAV_ITEMS.map(({ id, mobileLabel, Icon }) => (
+        {NAV_ITEMS.map(({ id, tone, mobileLabel, Icon }) => (
           <button
             key={id}
             type="button"
@@ -379,8 +474,8 @@ export default function App() {
             data-active={activeNav === id}
             onClick={() => switchSection(id)}
           >
-            <span className="mobile-tab-icon-pill">
-              <Icon size={19} />
+            <span className={`mobile-tab-icon-pill tone-${tone}`}>
+              <Icon size={18} />
             </span>
             <span>{mobileLabel}</span>
           </button>

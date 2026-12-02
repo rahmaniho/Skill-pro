@@ -1,11 +1,24 @@
 import React, { useState } from 'react';
 import { SKILLS_FA } from '../data/skillsFa.js';
 import { toFaNum } from '../utils/fa.js';
-import { IconDownload, IconCopy, IconCheck, IconTerminal } from './Icons.jsx';
+import {
+  IconBadge,
+  IconDownload,
+  IconCopy,
+  IconCheck,
+  IconTerminal,
+  IconLayers,
+  IconSparkles,
+  IconCode,
+  IconSmartphone,
+  getSkillIconComponent,
+} from './Icons.jsx';
 
 const AGENT_TARGETS = [
   {
     id: 'claude',
+    tone: 'indigo',
+    Icon: IconSparkles,
     title: 'Claude Code و Skills CLI',
     badge: 'پلاگین بومی ۲۸ مهارت',
     desc: 'نصب مستقیم تمام ۲۸ مهارت به‌صورت اسلش‌کامند (مانند /animate، /polish و /rtl-and-i18n).',
@@ -17,6 +30,8 @@ npx skills add https://github.com/rahmaniho/Skill-pro --skill rtl-and-i18n`,
   },
   {
     id: 'cursor',
+    tone: 'cyan',
+    Icon: IconLayers,
     title: 'Cursor IDE (.cursor/rules/*.mdc)',
     badge: '۲۹ فایل قانون هوشمند با تشخیص پسوند فایل',
     desc: 'فایل‌های آمادهٔ .mdc که به صورت خودکار بر اساس نوع فایل‌های پروژه (*.tsx، *.css، *.swift) فعال می‌شوند.',
@@ -26,6 +41,8 @@ cp integrations/cursor/rules/*.mdc .cursor/rules/`,
   },
   {
     id: 'agents-md',
+    tone: 'emerald',
+    Icon: IconCode,
     title: 'استاندارد جهانی AGENTS.md (Codex / OpenCode / Zed)',
     badge: 'تک‌فایل جامع در ریشهٔ مخزن',
     desc: 'فایل استاندارد AGENTS.md که توسط اکثر ایجنت‌های مدرن کدنویسی به محض باز شدن پروژه خوانده می‌شود.',
@@ -33,6 +50,8 @@ cp integrations/cursor/rules/*.mdc .cursor/rules/`,
   },
   {
     id: 'copilot-windsurf',
+    tone: 'violet',
+    Icon: IconTerminal,
     title: 'GitHub Copilot و Windsurf',
     badge: 'فایل‌های دستورالعمل آماده',
     desc: 'پشتیبانی بومی از دستورالعمل‌های مخزن در VS Code، JetBrains و Windsurf.',
@@ -42,6 +61,37 @@ cp integrations/github-copilot/copilot-instructions.md .github/copilot-instructi
 
 # برای Windsurf
 cp integrations/windsurf/.windsurfrules .windsurfrules`,
+  },
+];
+
+const FORMAT_OPTIONS = [
+  {
+    id: 'agents-md',
+    tone: 'emerald',
+    Icon: IconCode,
+    label: 'فایل استاندارد AGENTS.md',
+    sub: 'سازگار با Codex، Claude و ایجنت‌های مدرن',
+  },
+  {
+    id: 'copilot',
+    tone: 'indigo',
+    Icon: IconLayers,
+    label: 'GitHub Copilot',
+    sub: 'خروجی copilot-instructions.md برای VS Code',
+  },
+  {
+    id: 'windsurf',
+    tone: 'cyan',
+    Icon: IconSparkles,
+    label: 'قوانین Windsurf',
+    sub: 'فایل آمادهٔ .windsurfrules در ریشهٔ پروژه',
+  },
+  {
+    id: 'cli',
+    tone: 'rose',
+    Icon: IconTerminal,
+    label: 'اسکریپت نصب CLI',
+    sub: 'دستورات خط فرمان npx skills برای ترمینال',
   },
 ];
 
@@ -75,6 +125,26 @@ export function InstallView({ catalog }) {
   const selectAll = () => setSelectedSkills(catalog.skills.map((s) => s.name));
   const selectNewOnly = () =>
     setSelectedSkills(catalog.skills.filter((s) => s.isSkillProAddition).map((s) => s.name));
+  const selectPersianWebPreset = () =>
+    setSelectedSkills([
+      'emil-design-eng',
+      'animate',
+      'polish',
+      'rtl-and-i18n',
+      'dark-mode-and-theming',
+      'forms-and-inputs',
+      'accessibility-craft',
+      'mobile-native',
+    ]);
+  const selectMobileAppsPreset = () =>
+    setSelectedSkills([
+      'mobile-native',
+      'animate-expo',
+      'animate-swiftui',
+      'write-swift',
+      'buttons',
+      'accessibility-craft',
+    ]);
 
   const buildCustomBundle = () => {
     const chosen = catalog.skills.filter((s) => selectedSkills.includes(s.name));
@@ -87,11 +157,12 @@ export function InstallView({ catalog }) {
     const lines = [
       `# Skill-pro Custom Design-Engineering Rules (${chosen.length} Skills)`,
       '',
-      '> Generated via Skill-pro Interactive Workbench (`rahmaniho/Skill-pro`).',
+      '> Generated via Skill-pro Studio Glassmorphism Workbench (`rahmaniho/Skill-pro`).',
       '',
-      '## Core Tokens',
+      '## Core Tokens & Glassmorphism Standards',
       '- `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` (150–250ms, max 300ms for UI)',
       '- `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`',
+      '- Frosted glass surfaces: `backdrop-filter: blur(20px) saturate(170%)`, 1px specular border, WCAG AA contrast.',
       '- Compositor-only motion (`transform`, `opacity`), `scale(0.95)` floor, `animation-fill-mode: backwards`, logical RTL properties, and `prefers-reduced-motion` support.',
       '',
       '## Selected Skills & Rules',
@@ -142,54 +213,73 @@ export function InstallView({ catalog }) {
   return (
     <div className="stack-lg">
       {/* Interactive Custom Rule-Pack Builder */}
-      <section className="surface-card">
+      <section className="surface-card stack-md">
         <div className="section-head">
           <div className="section-head-title">
-            <span className="icon-badge">
-              <IconDownload size={18} />
-            </span>
+            <IconBadge tone="rose" size="md">
+              <IconDownload size={19} />
+            </IconBadge>
             <div>
               <h2>سازندهٔ هوشمند بستهٔ سفارشی قوانین (Custom Rule-Pack Builder)</h2>
               <p>
-                مهارت‌های موردنیاز پروژهٔ خود را تیک بزنید و خروجی آمادهٔ ایجنت محبوب خود را بلافاصله کپی یا
-                دانلود کنید ({toFaNum(selectedSkills.length)} مهارت انتخاب شده).
+                فرمت خروجی و مهارت‌های موردنیاز پروژهٔ خود را انتخاب کنید تا فایل استاندارد بلافاصله تولید و آمادهٔ
+                دانلود شود ({toFaNum(selectedSkills.length)} مهارت انتخاب شده).
               </p>
             </div>
           </div>
         </div>
 
-        <div className="controls-bar">
-          <div className="segmented">
-            {[
-              { id: 'agents-md', label: 'فایل AGENTS.md' },
-              { id: 'copilot', label: 'GitHub Copilot' },
-              { id: 'windsurf', label: 'Windsurf Rules' },
-              { id: 'cli', label: 'اسکریپت نصب CLI' },
-            ].map((f) => (
+        {/* Step 1: Option-by-Option Export Format Cards */}
+        <div>
+          <span className="field-label" style={{ display: 'block', marginBottom: 8 }}>
+            گام ۱ — انتخاب فرمت خروجی متناسب با ابزار کدنویسی شما:
+          </span>
+          <div className="glass-options-grid four-col">
+            {FORMAT_OPTIONS.map(({ id, tone, Icon, label, sub }) => (
               <button
-                key={f.id}
+                key={id}
                 type="button"
-                className="seg-btn"
-                data-active={exportFormat === f.id}
-                onClick={() => setExportFormat(f.id)}
+                className="glass-option-card"
+                data-active={exportFormat === id}
+                onClick={() => setExportFormat(id)}
               >
-                {f.label}
+                <IconBadge tone={tone} size="sm">
+                  <Icon size={17} />
+                </IconBadge>
+                <div className="glass-option-body">
+                  <strong>{label}</strong>
+                  <span>{sub}</span>
+                </div>
               </button>
             ))}
           </div>
+        </div>
 
-          <button type="button" className="btn" onClick={selectAll}>
-            انتخاب هر ۲۸ مهارت
+        {/* Step 2: Quick Preset Bundles */}
+        <div className="controls-bar">
+          <span className="option-micro-lbl">بسته‌های آمادهٔ انتخاب سریع:</span>
+          <button type="button" className="btn btn-sm btn-with-icon" onClick={selectPersianWebPreset}>
+            <IconSparkles size={14} />
+            <span>بستهٔ وب فارسی و شیشه‌ای (۸ مهارت)</span>
           </button>
-          <button type="button" className="btn" onClick={selectNewOnly}>
-            فقط ۸ مهارت جدید اسکیل‌پرو
+          <button type="button" className="btn btn-sm btn-with-icon" onClick={selectMobileAppsPreset}>
+            <IconSmartphone size={14} />
+            <span>بستهٔ اپ موبایل (۶ مهارت)</span>
+          </button>
+          <button type="button" className="btn btn-sm" onClick={selectAll}>
+            هر ۲۸ مهارت کامل
+          </button>
+          <button type="button" className="btn btn-sm" onClick={selectNewOnly}>
+            ۸ مهارت اختصاصی اسکیل‌پرو
           </button>
         </div>
 
+        {/* Step 3: Skill Checkboxes with Glass Icons */}
         <div className="builder-skills-grid">
           {catalog.skills.map((s) => {
             const checked = selectedSkills.includes(s.name);
             const fa = SKILLS_FA[s.name] || {};
+            const SkillIcon = getSkillIconComponent(s.name);
             return (
               <label key={s.name} className="builder-check-card" data-checked={checked}>
                 <input
@@ -197,6 +287,9 @@ export function InstallView({ catalog }) {
                   checked={checked}
                   onChange={() => toggleSkill(s.name)}
                 />
+                <IconBadge tone={s.isSkillProAddition ? 'emerald' : 'indigo'} size="xs">
+                  <SkillIcon size={14} />
+                </IconBadge>
                 <div className="builder-check-text">
                   <strong>{fa.titleFa || s.title}</strong>
                   <span dir="ltr">/{s.name}</span>
@@ -207,7 +300,7 @@ export function InstallView({ catalog }) {
         </div>
 
         <div className="bundle-preview-head">
-          <span>پیش‌نمایش بستهٔ خروجی تولیدشده:</span>
+          <strong>گام نهایی — پیش‌نمایش و دانلود فایل تولیدشده:</strong>
           <div className="detail-actions">
             <button type="button" className="btn btn-with-icon" onClick={copyCustomBundle}>
               {copiedCustom ? <IconCheck size={15} /> : <IconCopy size={15} />}
@@ -231,31 +324,36 @@ export function InstallView({ catalog }) {
 
       {/* Multi-Agent Ready-Made Targets */}
       <div className="install-grid">
-        {AGENT_TARGETS.map((item) => (
-          <section key={item.id} className="surface-card install-card">
-            <div className="install-top">
-              <div>
-                <h3 className="install-card-title">
-                  <IconTerminal size={17} />
-                  <span>{item.title}</span>
-                </h3>
-                <span className="cat-pill">{item.badge}</span>
+        {AGENT_TARGETS.map((item) => {
+          const TIcon = item.Icon;
+          return (
+            <section key={item.id} className="surface-card install-card">
+              <div className="install-top">
+                <div className="section-head-title">
+                  <IconBadge tone={item.tone} size="sm">
+                    <TIcon size={17} />
+                  </IconBadge>
+                  <div>
+                    <h3 className="install-card-title">{item.title}</h3>
+                    <span className="cat-pill">{item.badge}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-with-icon"
+                  onClick={() => copySnippet(item.id, item.code)}
+                >
+                  {copiedId === item.id ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                  <span>{copiedId === item.id ? 'کپی شد ✓' : 'کپی دستور'}</span>
+                </button>
               </div>
-              <button
-                type="button"
-                className="btn btn-with-icon"
-                onClick={() => copySnippet(item.id, item.code)}
-              >
-                {copiedId === item.id ? <IconCheck size={14} /> : <IconCopy size={14} />}
-                <span>{copiedId === item.id ? 'کپی شد ✓' : 'کپی دستور'}</span>
-              </button>
-            </div>
-            <p>{item.desc}</p>
-            <pre className="code-block" dir="ltr">
-              <code>{item.code}</code>
-            </pre>
-          </section>
-        ))}
+              <p className="install-desc">{item.desc}</p>
+              <pre className="code-block" dir="ltr">
+                <code>{item.code}</code>
+              </pre>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

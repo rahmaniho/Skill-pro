@@ -9,12 +9,17 @@ import {
   IconCode,
   IconWand,
   IconCopy,
+  IconAlertTriangle,
+  IconSmartphone,
 } from './Icons.jsx';
 
 const PRESETS = [
   {
     id: 'bad-dropdown',
-    label: 'نمونه ۱: منو و صفحهٔ پر از خطا',
+    tone: 'rose',
+    Icon: IconAlertTriangle,
+    label: 'نمونه ۱: منو و انیمیشن پر از خطا',
+    sub: 'تست تشخیص transition: all، scale(0) و تلهٔ forwards',
     code: `.dropdown {
   transform-origin: center;
   transform: scale(0);
@@ -38,7 +43,10 @@ const PRESETS = [
   },
   {
     id: 'bad-a11y-rtl',
+    tone: 'amber',
+    Icon: IconSmartphone,
     label: 'نمونه ۲: باگ‌های موبایل و فارسی‌سازی',
+    sub: 'تست قفل زوم، فونت ریز اینپوت و جهت‌دهی فیزیکی',
     code: `<meta name="viewport" content="width=device-width, maximum-scale=1, user-scalable=no" />
 
 .persian-heading {
@@ -58,7 +66,10 @@ input {
   },
   {
     id: 'clean-pro',
-    label: 'نمونه ۳: کد استاندارد (۱۰۰ امتیاز)',
+    tone: 'emerald',
+    Icon: IconShieldCheck,
+    label: 'نمونه ۳: کد مرجع ۱۰۰٪ استاندارد',
+    sub: 'الگوی طلایی پاپ‌اور، 100dvh و کاهش حرکت',
     code: `.popover {
   transform-origin: var(--transform-origin);
   transition:
@@ -384,13 +395,28 @@ export function AuditorView({ onOpenSkill }) {
           </div>
         )}
 
-        <div className="preset-bar">
-          {PRESETS.map((p) => (
-            <button key={p.id} type="button" className="btn btn-sm" onClick={() => setCode(p.code)}>
-              <IconCode size={14} />
-              <span>{p.label}</span>
-            </button>
-          ))}
+        <div className="glass-options-grid three-col">
+          {PRESETS.map((p) => {
+            const PIcon = p.Icon || IconCode;
+            const isCurrent = code === p.code;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                className="glass-option-card"
+                data-active={isCurrent}
+                onClick={() => setCode(p.code)}
+              >
+                <IconBadge tone={p.tone} size="sm">
+                  <PIcon size={17} />
+                </IconBadge>
+                <div className="glass-option-body">
+                  <strong>{p.label}</strong>
+                  <span>{p.sub}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
         <div className="auditor-grid">

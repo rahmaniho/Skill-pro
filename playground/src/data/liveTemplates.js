@@ -12,10 +12,23 @@ export const BRAND_PALETTES = [
 export const RADIUS_PRESETS = [
   { id: 'sharp', label: 'تیز (۱۰px)', outer: 10, inner: 6 },
   { id: 'balanced', label: 'استاندارد (۱۶px)', outer: 16, inner: 10 },
-  { id: 'soft', label: 'نرم (۲۴px)', outer: 24, inner: 16 },
+  { id: 'soft', label: 'شیشه‌ای نرم (۲۴px)', outer: 24, inner: 16 },
+  { id: 'crystal', label: 'کریستالی (۲۸px)', outer: 28, inner: 20 },
 ];
 
 export const LIVE_TEMPLATES = [
+  {
+    id: 'glass-os-dashboard',
+    tone: 'cyan',
+    title: 'داشبورد شیشه‌ای فضایی (Glass OS)',
+    shortDesc: 'رابط فوق‌مدرن گلس‌مورفیسم با کارت‌های مات، کنترل صحنهٔ نوری و پایش زنده',
+    badge: 'ویژه · Glassmorphism',
+    usageHint:
+      'صحنه‌های نوری («تمرکز عمیق»، «شفق قطبی» یا «نشست خلاق») را تغییر دهید، کلیدهای شیشه‌ای ماژول‌ها را روشن و خاموش کنید و شدت نور محیطی را با اسلایدر بسنجید.',
+    skillsUsed: ['dark-mode-and-theming', 'polish', 'animate', 'accessibility-craft'],
+    aiPrompt:
+      'با استفاده از مهارت‌های اسکیل‌پرو (/dark-mode-and-theming، /polish و /accessibility-craft)، یک داشبورد مدرن به سبک Glassmorphism فارسی با پس‌زمینهٔ گوی‌های نوری (Aurora Mesh)، کارت‌های مات backdrop-filter: blur(20px) saturate(170%)، لبه‌های بازتابی ۱ پیکسلی و کنتراست خوانای استاندارد AA بساز.',
+  },
   {
     id: 'fintech-dashboard',
     tone: 'indigo',
@@ -151,16 +164,33 @@ export function buildStandaloneTemplateHtml(
       margin: 0;
       min-height: 100dvh;
       font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
-      background: var(--bg-0);
+      background:
+        radial-gradient(620px 380px at 88% 8%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+        radial-gradient(540px 360px at 12% 88%, rgba(6, 182, 212, 0.18), transparent 70%),
+        var(--bg-0);
       color: var(--text-1);
       line-height: 1.65;
       padding: 16px;
     }
     .wrap { max-width: 960px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r-out); padding: 18px; }
+    .card {
+      background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px -12px rgba(0, 0, 0, 0.28);
+      border-radius: var(--r-out);
+      padding: 18px;
+    }
     .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .kpi { background: var(--bg-2); border-radius: var(--r-in); padding: 14px; font-variant-numeric: tabular-nums; }
+    .kpi {
+      background: color-mix(in srgb, var(--bg-2) 76%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--r-in);
+      padding: 14px;
+      font-variant-numeric: tabular-nums;
+    }
     .kpi strong { display: block; font-size: 1.35rem; color: var(--accent); }
     .btn {
       min-height: 44px; padding: 8px 16px; border-radius: var(--r-in);
@@ -169,7 +199,7 @@ export function buildStandaloneTemplateHtml(
       transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
+    .btn-primary { background: var(--accent); border-color: transparent; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
     input, select {
       min-height: 44px; padding: 8px 12px; border-radius: var(--r-in);
       border: 1px solid var(--border); background: var(--bg-2); color: var(--text-1);
@@ -178,11 +208,45 @@ export function buildStandaloneTemplateHtml(
     .muted { color: var(--text-2); font-size: 0.88rem; }
     .list-item {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 12px 14px; background: var(--bg-2); border-radius: var(--r-in); margin-top: 8px;
+      padding: 12px 14px; background: color-mix(in srgb, var(--bg-2) 78%, transparent);
+      border: 1px solid var(--border); border-radius: var(--r-in); margin-top: 8px;
       font-variant-numeric: tabular-nums;
     }
   </style>
 </head>`;
+
+  if (templateId === 'glass-os-dashboard') {
+    return `${sharedHead}
+<body>
+  <div class="wrap">
+    <header class="card row">
+      <div>
+        <h2 style="margin:0">میزکار شیشه‌ای فضایی ${safeBrand} (Glass OS)</h2>
+        <span class="muted">رابط گلس‌مورفیسم استاندارد با لبه‌های بازتابی و صحنه‌های نوری زنده</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="setScene('تمرکز عمیق', 82)">صحنهٔ تمرکز عمیق</button>
+        <button class="btn" onclick="setScene('شفق قطبی', 96)">صحنهٔ شفق قطبی</button>
+      </div>
+    </header>
+    <div class="grid">
+      <div class="kpi"><span class="muted">صحنهٔ نوری فعال</span><strong id="sceneLbl">تمرکز عمیق</strong></div>
+      <div class="kpi"><span class="muted">شدت درخشش شیشه</span><strong id="glowVal">۸۲٪</strong></div>
+      <div class="kpi"><span class="muted">نرخ نوسازی رابط</span><strong>۱۲۰ fps</strong></div>
+    </div>
+    <section class="card">
+      <label style="display:block;font-weight:700;margin-bottom:8px">تنظیم زندهٔ شفافیت و نور پس‌زمینه</label>
+      <input type="range" min="20" max="100" value="82" style="width:100%" oninput="document.getElementById('glowVal').textContent=this.value+'٪'" />
+    </section>
+  </div>
+  <script>
+    function setScene(name, val){
+      document.getElementById('sceneLbl').textContent = name;
+      document.getElementById('glowVal').textContent = val + '٪';
+    }
+  </script>
+</body></html>`;
+  }
 
   if (templateId === 'booking-system') {
     return `${sharedHead}
@@ -455,17 +519,28 @@ export default function SkillProTemplate() {
   return (
     <div
       dir="rtl"
-      className="min-h-dvh bg-[#0b0e14] text-slate-100 p-4 md:p-8 font-sans"
+      className="relative min-h-dvh overflow-hidden bg-[#070b14] text-slate-100 p-4 md:p-8 font-sans"
       style={{ '--accent': '${accent}' }}
     >
-      <div className="max-w-4xl mx-auto space-y-4">
+      {/* گوی‌های نوری پس‌زمینه برای شکست نور واقعی در سطوح شیشه‌ای (Glassmorphism Aurora) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-10 h-72 w-72 rounded-full opacity-35 blur-3xl"
+        style={{ background: 'var(--accent)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 left-10 h-72 w-72 rounded-full bg-cyan-500/25 blur-3xl"
+      />
+
+      <div className="relative z-10 max-w-4xl mx-auto space-y-4">
         <header
-          className="bg-[#111620] border border-white/10 p-5 flex flex-wrap items-center justify-between gap-3"
+          className="backdrop-blur-xl bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] p-5 flex flex-wrap items-center justify-between gap-3"
           style={{ borderRadius: '${outerRadius}px' }}
         >
           <div>
             <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>
-              سامانهٔ هوشمند ${safeBrand}
+              سامانهٔ شیشه‌ای هوشمند ${safeBrand}
             </span>
             <h1 className="text-xl font-extrabold mt-0.5">${tpl.title}</h1>
           </div>
@@ -474,12 +549,12 @@ export default function SkillProTemplate() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="افزودن مورد جدید..."
-              className="min-h-11 px-3 bg-[#171e2b] border border-white/15 text-base flex-1"
+              className="min-h-11 px-3 bg-white/[0.07] backdrop-blur-md border border-white/20 text-base flex-1"
               style={{ borderRadius: '${innerRadius}px' }}
             />
             <button
               type="submit"
-              className="min-h-11 px-4 font-bold text-white transition-transform duration-150 active:scale-[0.97] touch-manipulation"
+              className="min-h-11 px-4 font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-transform duration-150 active:scale-[0.97] touch-manipulation"
               style={{ background: 'var(--accent)', borderRadius: '${innerRadius}px' }}
             >
               + ثبت سریع
@@ -488,13 +563,13 @@ export default function SkillProTemplate() {
         </header>
 
         <section
-          className="bg-[#111620] border border-white/10 p-5 space-y-2 tabular-nums"
+          className="backdrop-blur-xl bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-5 space-y-2 tabular-nums"
           style={{ borderRadius: '${outerRadius}px' }}
         >
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-3 p-3.5 bg-[#171e2b]"
+              className="flex items-center justify-between gap-3 p-3.5 bg-white/[0.05] border border-white/10"
               style={{ borderRadius: '${innerRadius}px' }}
             >
               <strong className="text-sm">{item.title}</strong>

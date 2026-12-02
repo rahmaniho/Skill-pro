@@ -38,10 +38,14 @@ import {
   IconSliders,
   IconHelp,
   IconX,
+  IconPrism,
+  IconWand,
 } from './Icons.jsx';
 
 function getTemplateIcon(id) {
   switch (id) {
+    case 'glass-os-dashboard':
+      return IconPrism;
     case 'fintech-dashboard':
       return IconGauge;
     case 'ecommerce-store':
@@ -61,6 +65,149 @@ function getTemplateIcon(id) {
     default:
       return IconSparkles;
   }
+}
+
+/* ============================================================================
+   0. NEW Flagship Template: Spatial Glassmorphism OS Dashboard (Glass OS)
+   ============================================================================ */
+function GlassOsLiveApp({ brand }) {
+  const [scene, setScene] = useState('aurora');
+  const [blurAmt, setBlurAmt] = useState(20);
+  const [ambientLevel, setAmbientLevel] = useState(84);
+  const [modules, setModules] = useState({
+    focus: true,
+    cloud: true,
+    shield: true,
+    spatialAudio: false,
+  });
+
+  const scenes = [
+    { id: 'aurora', label: 'شفق قطبی', orbA: '#6366f1', orbB: '#06b6d4', temp: '۲۲°C · بهینه' },
+    { id: 'cyber', label: 'کریستال نئون', orbA: '#8b5cf6', orbB: '#ec4899', temp: '۲۱°C · خلاق' },
+    { id: 'emerald', label: 'مه زمردی', orbA: '#10b981', orbB: '#0ea5e9', temp: '۲۳°C · آرام' },
+  ];
+  const activeScene = scenes.find((s) => s.id === scene) || scenes[0];
+
+  const toggleMod = (key) => setModules((m) => ({ ...m, [key]: !m[key] }));
+
+  return (
+    <div
+      className="tpl-app tpl-glass-os-stage"
+      style={{
+        '--gos-orb-a': activeScene.orbA,
+        '--gos-orb-b': activeScene.orbB,
+        '--gos-blur': `${blurAmt}px`,
+      }}
+    >
+      <div className="tpl-gos-orb orb-1" aria-hidden="true" />
+      <div className="tpl-gos-orb orb-2" aria-hidden="true" />
+
+      <div className="tpl-gos-header tpl-gos-panel">
+        <div className="tpl-brand-row">
+          <IconBadge tone="cyan" size="sm">
+            <IconPrism size={18} />
+          </IconBadge>
+          <div>
+            <strong>میزکار شیشه‌ای {brand}</strong>
+            <span className="tpl-muted">معماری Glassmorphism با لبه‌های بازتابی ۱ پیکسلی</span>
+          </div>
+        </div>
+
+        <div className="tpl-seg">
+          {scenes.map((sc) => (
+            <button
+              key={sc.id}
+              type="button"
+              className="tpl-seg-btn"
+              data-active={scene === sc.id}
+              onClick={() => setScene(sc.id)}
+            >
+              {sc.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="tpl-kpi-grid">
+        <div className="tpl-gos-panel tpl-stack-xs">
+          <span className="tpl-muted">صحنهٔ نوری فعال</span>
+          <strong className="tpl-kpi-val">{activeScene.label}</strong>
+          <small className="up">{activeScene.temp}</small>
+        </div>
+        <div className="tpl-gos-panel tpl-stack-xs">
+          <span className="tpl-muted">شدت ماتی شیشه (Blur)</span>
+          <strong className="tpl-kpi-val">{toFaNum(blurAmt)}px</strong>
+          <small className="up">اشباع نوری ۱۷۵٪</small>
+        </div>
+        <div className="tpl-gos-panel tpl-stack-xs">
+          <span className="tpl-muted">ماژول‌های روشن</span>
+          <strong className="tpl-kpi-val">
+            {toFaNum(Object.values(modules).filter(Boolean).length)} از ۴
+          </strong>
+          <small className="up">پایداری ۱۲۰ فریم بر ثانیه</small>
+        </div>
+      </div>
+
+      <div className="tpl-main-split">
+        <div className="tpl-gos-panel tpl-stack">
+          <strong>کنترل پنل ماژول‌های شیشه‌ای (برای تغییر لمس کنید)</strong>
+          <div className="tpl-gos-toggles">
+            {[
+              { key: 'focus', title: 'حالت تمرکز عمیق', sub: 'مسدودسازی اعلان‌های غیرضروری' },
+              { key: 'cloud', title: 'همگام‌سازی ابری آنی', sub: 'پشتیبان‌گیری رمزنگاری‌شده' },
+              { key: 'shield', title: 'سپر امنیتی نشست', sub: 'محافظت دو مرحله‌ای فعال' },
+              { key: 'spatialAudio', title: 'صدای فضایی سه‌بعدی', sub: 'تطبیق آکوستیک محیط کار' },
+            ].map((item) => {
+              const on = modules[item.key];
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className="tpl-gos-switch-card"
+                  data-on={on}
+                  onClick={() => toggleMod(item.key)}
+                >
+                  <div>
+                    <strong>{item.title}</strong>
+                    <span>{item.sub}</span>
+                  </div>
+                  <span className="tpl-gos-pill">{on ? 'روشن ●' : 'خاموش ○'}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="tpl-gos-panel tpl-stack">
+          <strong>تنظیم زندهٔ پارامترهای شیشه</strong>
+          <label className="slider-field">
+            <span>ماتی پس‌زمینه (backdrop-filter blur): {toFaNum(blurAmt)}px</span>
+            <input
+              type="range"
+              min="6"
+              max="32"
+              value={blurAmt}
+              onChange={(e) => setBlurAmt(Number(e.target.value))}
+            />
+          </label>
+          <label className="slider-field">
+            <span>روشنایی هالهٔ نوری محیط: {toFaNum(ambientLevel)}٪</span>
+            <input
+              type="range"
+              min="30"
+              max="100"
+              value={ambientLevel}
+              onChange={(e) => setAmbientLevel(Number(e.target.value))}
+            />
+          </label>
+          <div className="tpl-summary-line">
+            <span>کنتراست متن روی شیشه:</span>
+            <strong className="up">استاندارد AAA تاییدشده ✓</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /* ============================================================================
@@ -1212,11 +1359,14 @@ export function TemplateStudioView({ onOpenSkill }) {
     <div className="stack-lg">
       <SectionGuide sectionKey="studio" />
 
-      {/* 1. Mobile-Friendly Snap Carousel / Grid of 8 Live Templates */}
+      {/* 1. Mobile-Friendly Snap Carousel / Grid of 9 Live Glass Templates */}
       <section className="surface-card studio-picker-section">
         <div className="studio-top-intro">
           <div className="brand-inline-editor">
-            <label htmlFor="studio-brand-input">نام برند شما در قالب:</label>
+            <IconBadge tone="indigo" size="xs">
+              <IconWand size={15} />
+            </IconBadge>
+            <label htmlFor="studio-brand-input">نام برند شما در قالب‌ها و خروجی کد:</label>
             <input
               id="studio-brand-input"
               type="text"
@@ -1234,7 +1384,7 @@ export function TemplateStudioView({ onOpenSkill }) {
               onClick={() => copyToClipboard(reactCode, 'react')}
             >
               {copiedType === 'react' ? <IconCheck size={15} /> : <IconCopy size={15} />}
-              <span>{copiedType === 'react' ? 'کد React کپی شد ✓' : 'کپی کد React'}</span>
+              <span>{copiedType === 'react' ? 'کد شیشه‌ای React کپی شد ✓' : 'کپی کد شیشه‌ای React'}</span>
             </button>
             <button
               type="button"
@@ -1242,13 +1392,13 @@ export function TemplateStudioView({ onOpenSkill }) {
               onClick={handleDownloadHtml}
             >
               <IconDownload size={15} />
-              <span>دانلود فایل آماده (.html)</span>
+              <span>دانلود فایل مستقل (.html)</span>
             </button>
           </div>
         </div>
 
         <div className="mobile-swipe-hint">
-          <span>۸ قالب آماده — روی موبایل به چپ و راست بکشید:</span>
+          <span>۹ قالب شیشه‌ای زنده — روی موبایل به چپ و راست بکشید:</span>
         </div>
 
         <div className="template-cards-strip" role="listbox" aria-label="انتخاب قالب زنده">
@@ -1282,7 +1432,7 @@ export function TemplateStudioView({ onOpenSkill }) {
       {/* 2. Studio Control Bar + Live Running Viewport */}
       <section className={`surface-card studio-workbench ${fullscreen ? 'is-fullscreen' : ''}`}>
         <div className="studio-toolbar">
-          <div className="segmented studio-mode-seg">
+          <div className="segmented studio-mode-seg" role="tablist" aria-label="حالت نمایش استودیو">
             <button
               type="button"
               className="seg-btn"
@@ -1307,6 +1457,7 @@ export function TemplateStudioView({ onOpenSkill }) {
               data-active={studioMode === 'react'}
               onClick={() => setStudioMode('react')}
             >
+              <IconLayers size={14} />
               <span>کد React</span>
             </button>
             <button
@@ -1315,6 +1466,7 @@ export function TemplateStudioView({ onOpenSkill }) {
               data-active={studioMode === 'prompt'}
               onClick={() => setStudioMode('prompt')}
             >
+              <IconWand size={14} />
               <span>پرامپت AI</span>
             </button>
           </div>
@@ -1326,50 +1478,56 @@ export function TemplateStudioView({ onOpenSkill }) {
             onClick={() => setMobileCustomizerOpen((o) => !o)}
           >
             <IconSliders size={15} />
-            <span>{mobileCustomizerOpen ? 'بستن تنظیمات ظاهر' : 'شخصی‌سازی رنگ و قاب'}</span>
+            <span>{mobileCustomizerOpen ? 'بستن تنظیمات ظاهر' : 'شخصی‌سازی رنگ، شیشه و قاب'}</span>
           </button>
 
           <div className={`studio-customizers ${mobileCustomizerOpen ? 'is-open' : ''}`}>
-            <div className="swatch-group" role="group" aria-label="رنگ برند قالب">
-              {BRAND_PALETTES.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className="color-swatch"
-                  style={{ '--swatch': p.hex }}
-                  data-active={paletteId === p.id}
-                  onClick={() => setPaletteId(p.id)}
-                  title={`رنگ برند: ${p.label}`}
-                  aria-label={p.label}
-                />
-              ))}
+            <div className="option-pill-group">
+              <span className="option-micro-lbl">رنگ برند:</span>
+              <div className="swatch-group" role="group" aria-label="رنگ برند قالب">
+                {BRAND_PALETTES.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="color-swatch"
+                    style={{ '--swatch': p.hex }}
+                    data-active={paletteId === p.id}
+                    onClick={() => setPaletteId(p.id)}
+                    title={`رنگ برند: ${p.label}`}
+                    aria-label={p.label}
+                  />
+                ))}
+              </div>
             </div>
 
-            <div className="segmented">
-              {RADIUS_PRESETS.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className="seg-btn"
-                  data-active={radiusId === r.id}
-                  onClick={() => setRadiusId(r.id)}
-                >
-                  {r.label}
-                </button>
-              ))}
+            <div className="option-pill-group">
+              <span className="option-micro-lbl">گوشه‌ها:</span>
+              <div className="segmented">
+                {RADIUS_PRESETS.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="seg-btn"
+                    data-active={radiusId === r.id}
+                    onClick={() => setRadiusId(r.id)}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <button
               type="button"
               className="btn btn-sm"
               onClick={() => setPreviewDark((d) => !d)}
-              title="تغییر تم روشن/تاریک قالب"
+              title="تغییر تم شیشه‌ای روشن/تاریک قالب"
             >
               {previewDark ? <IconSun size={15} /> : <IconMoon size={15} />}
-              <span>{previewDark ? 'روشن' : 'تاریک'}</span>
+              <span>{previewDark ? 'شیشهٔ روشن' : 'شیشهٔ تاریک'}</span>
             </button>
 
-            <div className="segmented">
+            <div className="segmented" aria-label="قاب نمایشگر">
               <button
                 type="button"
                 className="seg-btn"
@@ -1455,6 +1613,7 @@ export function TemplateStudioView({ onOpenSkill }) {
               </div>
 
               <div className="studio-canvas-body">
+                {activeTemplateId === 'glass-os-dashboard' && <GlassOsLiveApp brand={displayBrand} />}
                 {activeTemplateId === 'fintech-dashboard' && <FintechLiveApp brand={displayBrand} />}
                 {activeTemplateId === 'ecommerce-store' && <EcommerceLiveApp brand={displayBrand} />}
                 {activeTemplateId === 'booking-system' && <BookingLiveApp brand={displayBrand} />}

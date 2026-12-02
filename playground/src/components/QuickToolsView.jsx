@@ -14,6 +14,9 @@ import {
   IconCheck,
   IconPlay,
   IconRefresh,
+  IconPrism,
+  IconSun,
+  IconMoon,
 } from './Icons.jsx';
 
 const MOTION_RECIPES = [
@@ -122,6 +125,13 @@ function contrastRatio(hex1, hex2) {
 }
 
 export function QuickToolsView() {
+  // Tool 0 (Flagship): Live Glassmorphism Generator
+  const [glassBlur, setGlassBlur] = useState(20);
+  const [glassAlpha, setGlassAlpha] = useState(8); // 8% -> 0.08
+  const [glassSat, setGlassSat] = useState(170);
+  const [glassBorderAlpha, setGlassBorderAlpha] = useState(22); // 22% -> 0.22
+  const [glassLightMode, setGlassLightMode] = useState(false);
+
   // Tool 1: Concentric Radius
   const [outerR, setOuterR] = useState(20);
   const [pad, setPad] = useState(8);
@@ -182,6 +192,15 @@ export function QuickToolsView() {
   const checkedCount = SHIP_CHECKLIST.filter((i) => checkedMap[i.id]).length;
   const progressPct = Math.round((checkedCount / SHIP_CHECKLIST.length) * 100);
 
+  const glassBaseRgb = glassLightMode ? '255, 255, 255' : '15, 23, 42';
+  const glassEffectiveAlpha = glassLightMode
+    ? Math.min(0.85, (glassAlpha + 52) / 100).toFixed(2)
+    : (glassAlpha / 100).toFixed(2);
+  const glassBorderDec = (glassBorderAlpha / 100).toFixed(2);
+
+  const glassCssCode = `.glass-surface {\n  background: rgba(${glassBaseRgb}, ${glassEffectiveAlpha});\n  backdrop-filter: blur(${glassBlur}px) saturate(${glassSat}%);\n  -webkit-backdrop-filter: blur(${glassBlur}px) saturate(${glassSat}%);\n  border: 1px solid rgba(255, 255, 255, ${glassBorderDec});\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, ${(Math.min(55, glassBorderAlpha + 8) / 100).toFixed(2)}),\n    0 18px 40px -12px rgba(2, 6, 23, 0.36);\n  border-radius: 20px;\n}`;
+  const glassTailwindCode = `backdrop-blur-[${glassBlur}px] backdrop-saturate-[${glassSat}%] ${glassLightMode ? `bg-white/[${glassEffectiveAlpha}]` : `bg-slate-900/[${glassEffectiveAlpha}]`} border border-white/[${glassBorderDec}] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_18px_40px_-12px_rgba(2,6,23,0.36)] rounded-[20px]`;
+
   const copySnippet = (txt, key) => {
     navigator.clipboard?.writeText(txt);
     setCopiedKey(key);
@@ -191,6 +210,140 @@ export function QuickToolsView() {
   return (
     <div className="stack-lg">
       <SectionGuide sectionKey="tools" />
+
+      {/* Flagship Tool: Live Glassmorphism CSS & Tailwind Studio */}
+      <section className="surface-card stack-md">
+        <div className="section-head">
+          <div className="section-head-title">
+            <IconBadge tone="cyan" size="md">
+              <IconPrism size={20} />
+            </IconBadge>
+            <div>
+              <h2>آزمایشگاه و کدساز زندهٔ گلس‌مورفیسم (Glassmorphism Studio)</h2>
+              <p className="hint-text">
+                هر ۴ لایهٔ فیزیکی شیشهٔ مات (ماتی، شفافیت، اشباع رنگ و لبهٔ بازتابی) را تنظیم کنید و کد استاندارد CSS یا Tailwind را کپی نمایید.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-sm btn-with-icon"
+            onClick={() => setGlassLightMode((m) => !m)}
+          >
+            {glassLightMode ? <IconMoon size={15} /> : <IconSun size={15} />}
+            <span>{glassLightMode ? 'تست شیشهٔ کریستالی تیره' : 'تست شیشهٔ یخی روشن'}</span>
+          </button>
+        </div>
+
+        <div className="glass-lab-grid">
+          <div className="stack-md">
+            <div className="tool-sliders">
+              <label className="slider-control">
+                <span>۱. ماتی شیشه (Blur): {toFaNum(glassBlur)}px</span>
+                <input
+                  type="range"
+                  min="4"
+                  max="36"
+                  value={glassBlur}
+                  onChange={(e) => setGlassBlur(Number(e.target.value))}
+                />
+              </label>
+
+              <label className="slider-control">
+                <span>۲. غلظت رنگ شیشه (Surface Alpha): {toFaNum(glassAlpha)}٪</span>
+                <input
+                  type="range"
+                  min="4"
+                  max="42"
+                  value={glassAlpha}
+                  onChange={(e) => setGlassAlpha(Number(e.target.value))}
+                />
+              </label>
+
+              <label className="slider-control">
+                <span>۳. اشباع نوری پشت شیشه (Saturate): {toFaNum(glassSat)}٪</span>
+                <input
+                  type="range"
+                  min="100"
+                  max="220"
+                  step="5"
+                  value={glassSat}
+                  onChange={(e) => setGlassSat(Number(e.target.value))}
+                />
+              </label>
+
+              <label className="slider-control">
+                <span>۴. درخشش لبهٔ بازتابی (Specular Rim): {toFaNum(glassBorderAlpha)}٪</span>
+                <input
+                  type="range"
+                  min="8"
+                  max="50"
+                  value={glassBorderAlpha}
+                  onChange={(e) => setGlassBorderAlpha(Number(e.target.value))}
+                />
+              </label>
+            </div>
+
+            <pre className="code-block" dir="ltr">
+              <code>{glassCssCode}</code>
+            </pre>
+
+            <div className="code-copy-grid">
+              <button
+                type="button"
+                className="btn btn-primary btn-with-icon"
+                onClick={() => copySnippet(glassCssCode, 'glass-css')}
+              >
+                {copiedKey === 'glass-css' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                <span>{copiedKey === 'glass-css' ? 'کد CSS کپی شد ✓' : 'کپی کد CSS گلس‌مورفیسم'}</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-with-icon"
+                onClick={() => copySnippet(glassTailwindCode, 'glass-tw')}
+              >
+                {copiedKey === 'glass-tw' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                <span>{copiedKey === 'glass-tw' ? 'کپی شد ✓' : 'کپی کلاس‌های Tailwind'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="glass-generator-stage" data-light={glassLightMode}>
+            <div className="glass-demo-orb orb-indigo" aria-hidden="true" />
+            <div className="glass-demo-orb orb-cyan" aria-hidden="true" />
+            <div className="glass-demo-orb orb-rose" aria-hidden="true" />
+
+            <div
+              className="glass-demo-live-card"
+              style={{
+                background: `rgba(${glassBaseRgb}, ${glassEffectiveAlpha})`,
+                backdropFilter: `blur(${glassBlur}px) saturate(${glassSat}%)`,
+                WebkitBackdropFilter: `blur(${glassBlur}px) saturate(${glassSat}%)`,
+                border: `1px solid rgba(255, 255, 255, ${glassBorderDec})`,
+                boxShadow: `inset 0 1px 0 rgba(255, 255, 255, ${(Math.min(55, glassBorderAlpha + 8) / 100).toFixed(2)}), 0 18px 40px -12px rgba(2, 6, 23, 0.36)`,
+                color: glassLightMode ? '#0f172a' : '#f8fafc',
+              }}
+            >
+              <div className="glass-demo-card-top">
+                <IconBadge tone="cyan" size="sm">
+                  <IconPrism size={18} />
+                </IconBadge>
+                <span className="glass-demo-chip">پیش‌نمایش زندهٔ شیشه</span>
+              </div>
+              <strong>کارت کریستالی استاندارد اسکیل‌پرو</strong>
+              <p>
+                ترکیب شکست نور، اشباع {toFaNum(glassSat)} درصدی و هایلایت ۱ پیکسلی بالا، عمق واقعی بدون افت خوانایی متن ایجاد می‌کند.
+              </p>
+              <div className="glass-demo-metrics">
+                <span>Blur: {toFaNum(glassBlur)}px</span>
+                <span>Alpha: {glassEffectiveAlpha}</span>
+                <span>کنتراست: استاندارد ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="tools-two-col">
         {/* Tool 1: Concentric Radius */}
