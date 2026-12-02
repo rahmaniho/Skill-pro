@@ -1,22 +1,43 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="dark" data-aura="aurora">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fa" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0e" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b14" />
     <meta name="color-scheme" content="dark light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="اسکیل‌پرو" />
     <meta
       name="description"
-      content="اسکیل‌پرو (Skill-pro) — پلتفرم جامع، دانشنامهٔ فارسی و آزمایشگاه زندهٔ ۲۸ مهارت مهندسی طراحی رابط کاربری و انیمیشن برای ایجنت‌های هوش مصنوعی"
+      content="استودیو اسکیل‌پرو (Skill-pro Studio Glass v6) — سوئیت کامل مهندسی طراحی شیشه‌ای با ۱۲ قالب زنده در مرورگر، ۱۰ ابزار تولید کد، ممیز هوشمند، کارگاه‌های قبل و بعد و ۲۸ مهارت هوش مصنوعی"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>اسکیل‌پرو | پلتفرم جامع مهندسی طراحی و انیمیشن رابط کاربری</title>
+    <title>استودیو اسکیل‌پرو | سوئیت جامع شیشه‌ای ۱۲ قالب زنده، ۱۰ ابزار مهندسی و ۲۸ مهارت</title>
+    <!-- Zero-Flash Theme, Aura & Direction Initialization (/surfaces-and-dark-mode) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('sp_theme');
+          var a = localStorage.getItem('sp_aura');
+          var d = localStorage.getItem('sp_dir');
+          var rt = localStorage.getItem('sp_reduced_transparency');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+          if (a) document.documentElement.dataset.aura = a;
+          if (d === 'ltr' || d === 'rtl') {
+            document.documentElement.dir = d;
+            document.documentElement.lang = d === 'rtl' ? 'fa' : 'en';
+          }
+          if (rt === 'true') document.documentElement.dataset.reducedTransparency = 'true';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

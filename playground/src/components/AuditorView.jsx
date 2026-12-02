@@ -1,11 +1,26 @@
 import React, { useState, useMemo } from 'react';
 import { toFaNum } from '../utils/fa.js';
-import { IconShieldCheck, IconCheck, IconX, IconCode } from './Icons.jsx';
+import { SectionGuide } from './SectionGuide.jsx';
+import {
+  IconBadge,
+  IconShieldCheck,
+  IconCheck,
+  IconX,
+  IconCode,
+  IconWand,
+  IconCopy,
+  IconAlertTriangle,
+  IconSmartphone,
+  IconPrism,
+} from './Icons.jsx';
 
 const PRESETS = [
   {
     id: 'bad-dropdown',
-    label: 'نمونه ۱: منو و کارت پر از ضدالگو',
+    tone: 'rose',
+    Icon: IconAlertTriangle,
+    label: 'نمونه ۱: منو و انیمیشن پر از خطا',
+    sub: 'تست تشخیص transition: all، scale(0) و تلهٔ forwards',
     code: `.dropdown {
   transform-origin: center;
   transform: scale(0);
@@ -29,7 +44,10 @@ const PRESETS = [
   },
   {
     id: 'bad-a11y-rtl',
-    label: 'نمونه ۲: باگ‌های موبایل، فوکوس و فارسی‌سازی',
+    tone: 'amber',
+    Icon: IconSmartphone,
+    label: 'نمونه ۲: باگ‌های موبایل و فارسی‌سازی',
+    sub: 'تست قفل زوم، فونت ریز اینپوت و جهت‌دهی فیزیکی',
     code: `<meta name="viewport" content="width=device-width, maximum-scale=1, user-scalable=no" />
 
 .persian-heading {
@@ -48,8 +66,23 @@ input {
 }`,
   },
   {
+    id: 'bad-glass',
+    tone: 'cyan',
+    Icon: IconPrism,
+    label: 'نمونه ۳: کارت شیشه‌ای ناقص (Glass)',
+    sub: 'تست نبود پیشوند سافاری و prefers-reduced-transparency',
+    code: `.glass-card {
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}`,
+  },
+  {
     id: 'clean-pro',
-    label: 'نمونه ۳: کد استاندارد اسکیل‌پرو (۱۰۰ امتیاز)',
+    tone: 'emerald',
+    Icon: IconShieldCheck,
+    label: 'نمونه ۴: کد مرجع ۱۰۰٪ استاندارد',
+    sub: 'الگوی طلایی پاپ‌اور، 100dvh و کاهش حرکت',
     code: `.popover {
   transform-origin: var(--transform-origin);
   transition:
@@ -82,6 +115,84 @@ input {
   },
 ];
 
+function autoFixCode(src) {
+  let out = src;
+
+  // 1. Fix viewport zoom lock
+  out = out.replace(/,?\s*maximum-scale\s*=\s*1(\.0)?/gi, '');
+  out = out.replace(/,?\s*user-scalable\s*=\s*no/gi, '');
+
+  // 2. Fix transition: all & ease-in & >300ms durations
+  out = out.replace(
+    /transition\s*:\s*all\s+\d+ms\s+ease-in\s*;/gi,
+    'transition:\n    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),\n    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);'
+  );
+  out = out.replace(/\bease-in\b(?!-out)/g, 'cubic-bezier(0.23, 1, 0.32, 1)');
+  out = out.replace(/(\b(?:3[1-9]\d|[4-9]\d\d))ms\b/g, '220ms');
+
+  // 3. Fix scale(0) & transform-origin: center on menus
+  out = out.replace(/scale\(\s*0\s*\)/g, 'scale(0.95)');
+  out = out.replace(/transform-origin\s*:\s*center\s*;/gi, 'transform-origin: var(--transform-origin);');
+
+  // 4. Fix 100vh -> 100dvh
+  out = out.replace(/\b100vh\b/g, '100dvh');
+
+  // 5. Fix physical left/right CSS properties -> logical RTL-safe properties
+  out = out.replace(/\bmargin-left\s*:/g, 'margin-inline-start:');
+  out = out.replace(/\bmargin-right\s*:/g, 'margin-inline-end:');
+  out = out.replace(/\bpadding-left\s*:/g, 'padding-inline-start:');
+  out = out.replace(/\bpadding-right\s*:/g, 'padding-inline-end:');
+  out = out.replace(/text-align\s*:\s*left\s*;/g, 'text-align: start;');
+  out = out.replace(/text-align\s*:\s*right\s*;/g, 'text-align: end;');
+
+  // 6. Fix RTL letter-spacing
+  out = out.replace(/letter-spacing\s*:\s*-?[0-9.]+(em|px|rem)\s*;/g, 'letter-spacing: 0;');
+
+  // 7. Fix forwards/both trap -> backwards
+  out = out.replace(/(animation\s*:[^;]*?)\b(forwards|both)\b/g, '$1backwards');
+
+  // 8. Fix outline: none without :focus-visible
+  out = out.replace(
+    /\.btn:focus\s*\{\s*outline\s*:\s*none\s*;\s*\}/g,
+    '.btn:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}'
+  );
+
+  // 9. Fix < 16px input font-size causing iOS zoom
+  out = out.replace(/font-size\s*:\s*(1[0-5]|[1-9])px\s*;/g, 'font-size: 16px;');
+
+  // 10. Wrap bare :hover in @media (hover: hover) and (pointer: fine)
+  if (/:hover\b/.test(out) && !/@media\s*\(\s*hover\s*:\s*hover\s*\)/.test(out)) {
+    out = out.replace(
+      /([.#a-zA-Z0-9_-]+:hover\s*\{[\s\S]*?\})/g,
+      '@media (hover: hover) and (pointer: fine) {\n  $1\n}'
+    );
+  }
+
+  // 11. Add -webkit-backdrop-filter for Safari/iOS Glassmorphism
+  if (/(?<![-\w])backdrop-filter\s*:/i.test(out) && !/-webkit-backdrop-filter/i.test(out)) {
+    out = out.replace(
+      /(^[ \t]*)(backdrop-filter\s*:\s*([^;]+);)/gim,
+      '$1$2\n$1-webkit-backdrop-filter: $3;'
+    );
+  }
+
+  // 12. Append prefers-reduced-transparency fallback for Glassmorphism
+  if (/backdrop-filter\s*:/i.test(out) && !/prefers-reduced-transparency/i.test(out)) {
+    out += `\n\n@media (prefers-reduced-transparency: reduce) {\n  .glass-card {\n    background: #111622;\n    backdrop-filter: none;\n    -webkit-backdrop-filter: none;\n  }\n}`;
+  }
+
+  // 13. Append prefers-reduced-motion if transform animation/transition exists without it
+  if (
+    /(transition|@keyframes)/i.test(out) &&
+    /transform|scale|translate/i.test(out) &&
+    !/prefers-reduced-motion/i.test(out)
+  ) {
+    out += `\n\n@media (prefers-reduced-motion: reduce) {\n  * {\n    animation-duration: 0.01ms !important;\n    transition-property: opacity, background-color;\n  }\n}`;
+  }
+
+  return out;
+}
+
 function runAudit(code) {
   const findings = [];
 
@@ -100,7 +211,7 @@ function runAudit(code) {
       severity: 'block',
       before: 'ease-in روی المان رابط کاربری',
       after: 'cubic-bezier(0.23, 1, 0.32, 1) (--ease-out)',
-      why: 'منحنی ease-in حرکت فریم‌های اول را به تأخیر می‌اندازد و رابط را کند و بی‌رمق نشان می‌دهد.',
+      why: 'منحنی ease-in حرکت فریم‌های اول را به تأخیر می‌اندازد و رابط را کند نشان می‌دهد.',
       skill: 'animate',
     });
   }
@@ -110,7 +221,7 @@ function runAudit(code) {
       severity: 'block',
       before: 'transform: scale(0)',
       after: 'transform: scale(0.95); opacity: 0',
-      why: 'هیچ جسمی در دنیای فیزیکی از ابعاد صفر مطلق ظاهر نمی‌شود؛ شروع از ۰.۹۵ طبیعی‌تر است.',
+      why: 'شروع از صفر مطلق مصنوعی است؛ شروع از ۰.۹۵ حس فیزیکی و نرم ایجاد می‌کند.',
       skill: 'emil-design-eng',
     });
   }
@@ -120,7 +231,7 @@ function runAudit(code) {
       severity: 'warn',
       before: 'transform-origin: center روی منو/پاپ‌اور',
       after: 'transform-origin: var(--transform-origin)',
-      why: 'پاپ‌اور و دراپ‌داون باید از محل دکمهٔ ماشه رشد کنند، نه از مرکز خود (فقط مودال مرکز می‌ماند).',
+      why: 'پاپ‌اور و دراپ‌داون باید از محل دکمهٔ ماشه باز شوند، نه از وسط خود.',
       skill: 'animate',
     });
   }
@@ -133,7 +244,7 @@ function runAudit(code) {
         severity: 'warn',
         before: `مدت‌زمان ${toFaNum(ms)} میلی‌ثانیه روی رابط کاربری`,
         after: '۱۵۰ تا ۲۵۰ میلی‌ثانیه با --ease-out',
-        why: 'سقف استاندارد انیمیشن‌های UI زیر ۳۰۰ میلی‌ثانیه است (به‌جز مودال، دراور و تست).',
+        why: 'سقف استاندارد انیمیشن‌های UI زیر ۳۰۰ میلی‌ثانیه است.',
         skill: 'review-animations',
       });
       break;
@@ -147,8 +258,8 @@ function runAudit(code) {
     findings.push({
       severity: 'block',
       before: 'animation: ... forwards / both همراه با transform',
-      after: 'animation: ... backwards (حذف استایل نهایی transform)',
-      why: 'نگه‌داشتن ماتریس همانی transform پس از پایان ورود، فرزندان position: fixed را به دام می‌اندازد.',
+      after: 'animation: ... backwards',
+      why: 'نگه‌داشتن ماتریس transform پس از پایان ورود، دکمه‌های position: fixed را به دام می‌اندازد.',
       skill: 'animation-performance',
     });
   }
@@ -156,7 +267,7 @@ function runAudit(code) {
   if (/:hover\b/.test(code) && !/@media\s*\(\s*hover\s*:\s*hover\s*\)/.test(code)) {
     findings.push({
       severity: 'warn',
-      before: 'استایل :hover بدون مدیاکوئری قابلیت اشاره‌گر',
+      before: 'استایل :hover بدون مدیاکوئری اشاره‌گر',
       after: '@media (hover: hover) and (pointer: fine) { ... }',
       why: 'مرورگرهای موبایل پس از اولین لمس، حالت hover را قفل‌شده نگه می‌دارند.',
       skill: 'mobile-native',
@@ -167,7 +278,7 @@ function runAudit(code) {
     findings.push({
       severity: 'warn',
       before: 'height: 100vh',
-      after: '100dvh (پوستهٔ اپ) یا 100svh (سکشن اول)',
+      after: '100dvh (پوستهٔ اپ) یا 100svh',
       why: 'واحد 100vh ارتفاع نوار آدرس موبایل را نادیده می‌گیرد و باعث بریده شدن پایین صفحه می‌شود.',
       skill: 'mobile-native',
     });
@@ -176,7 +287,7 @@ function runAudit(code) {
   if (/\b(margin-left|margin-right|padding-left|padding-right|text-align\s*:\s*(left|right))\b/i.test(code)) {
     findings.push({
       severity: 'warn',
-      before: 'ویژگی‌های فیزیکی left / right در چیدمان',
+      before: 'ویژگی‌های فیزیکی left / right',
       after: 'margin-inline-start / padding-inline-end / text-align: start',
       why: 'ویژگی‌های فیزیکی در حالت راست‌به‌چپ (RTL) برعکس نمی‌شوند و چیدمان فارسی را می‌شکنند.',
       skill: 'rtl-and-i18n',
@@ -186,9 +297,9 @@ function runAudit(code) {
   if (/rtl|persian|fa/i.test(code) && /letter-spacing\s*:\s*-?[0-9.]+/i.test(code) && !/letter-spacing\s*:\s*0\b/.test(code)) {
     findings.push({
       severity: 'block',
-      before: 'letter-spacing غیرصفر روی متن فارسی/راست‌به‌چپ',
+      before: 'letter-spacing غیرصفر روی متن فارسی',
       after: 'letter-spacing: 0',
-      why: 'فاصله‌اندازی بین حروف در خط متصل فارسی و عربی باعث گسستن حروف و تخریب خوانایی می‌شود.',
+      why: 'فاصله‌اندازی بین حروف در خط فارسی باعث گسستن حروف متصل می‌شود.',
       skill: 'rtl-and-i18n',
     });
   }
@@ -198,7 +309,17 @@ function runAudit(code) {
       severity: 'block',
       before: 'user-scalable=no / maximum-scale=1',
       after: 'حذف محدودیت زوم + تنظیم font-size: 16px روی اینپوت‌ها',
-      why: 'بستن بزرگ‌نمایی نقض مستقیم دسترس‌پذیری است؛ علت اصلی زوم خودکار iOS فونت زیر ۱۶ پیکسل است.',
+      why: 'بستن زوم نقض دسترس‌پذیری است؛ علت زوم خودکار iOS فونت زیر ۱۶ پیکسل است.',
+      skill: 'mobile-native',
+    });
+  }
+
+  if (/font-size\s*:\s*(1[0-5]|[1-9])px\b/i.test(code) && /input|textarea|select/i.test(code)) {
+    findings.push({
+      severity: 'block',
+      before: 'font-size زیر ۱۶ پیکسل روی فیلد ورودی',
+      after: 'font-size: 16px',
+      why: 'سافاری آیفون روی هر اینپوت با فونت کمتر از ۱۶ پیکسل به صورت ناخواسته زوم می‌کند.',
       skill: 'mobile-native',
     });
   }
@@ -207,8 +328,8 @@ function runAudit(code) {
     findings.push({
       severity: 'block',
       before: 'outline: none بدون جایگزین :focus-visible',
-      after: ':focus-visible با حلقهٔ دولایهٔ پرکنتراست',
-      why: 'حذف نشانگر فوکوس باعث سرگردانی کامل کاربران کیبورد و صفحه‌خوان می‌شود.',
+      after: ':focus-visible با حلقهٔ پرکنتراست',
+      why: 'حذف نشانگر فوکوس باعث سرگردانی کاربران کیبورد و صفحه‌خوان می‌شود.',
       skill: 'accessibility-craft',
     });
   }
@@ -220,14 +341,34 @@ function runAudit(code) {
   ) {
     findings.push({
       severity: 'warn',
-      before: 'حرکت مکانی بدون پشتیبانی از prefers-reduced-motion',
-      after: '@media (prefers-reduced-motion: reduce) { /* حفظ opacity، حذف حرکت */ }',
-      why: 'رعایت تنظیم کاهش حرکت سیستم‌عامل برای پیشگیری از سرگیجهٔ دهلیزی کاربران ضروری است.',
+      before: 'حرکت مکانی بدون prefers-reduced-motion',
+      after: '@media (prefers-reduced-motion: reduce)',
+      why: 'رعایت تنظیم کاهش حرکت سیستم‌عامل برای پیشگیری از سرگیجهٔ کاربران ضروری است.',
       skill: 'accessibility-craft',
     });
   }
 
-  const penalty = findings.reduce((acc, f) => acc + (f.severity === 'block' ? 22 : 11), 0);
+  if (/(?<![-\w])backdrop-filter\s*:/i.test(code) && !/-webkit-backdrop-filter/i.test(code)) {
+    findings.push({
+      severity: 'warn',
+      before: 'backdrop-filter بدون پیشوند -webkit-',
+      after: 'افزودن -webkit-backdrop-filter هم‌زمان با backdrop-filter',
+      why: 'نسخه‌هایی از سافاری و WebKit روی iOS بدون پیشوند -webkit- افکت شیشهٔ مات را رندر نمی‌کنند.',
+      skill: 'surfaces-and-dark-mode',
+    });
+  }
+
+  if (/backdrop-filter\s*:/i.test(code) && !/prefers-reduced-transparency/i.test(code)) {
+    findings.push({
+      severity: 'warn',
+      before: 'سطح شیشه‌ای بدون prefers-reduced-transparency',
+      after: '@media (prefers-reduced-transparency: reduce) { backdrop-filter: none; ... }',
+      why: 'کاربران دارای حساسیت بینایی در سیستم‌عامل گزینهٔ کاهش شفافیت را روشن می‌کنند و نیازمند پس‌زمینهٔ مات و پرکنتراست هستند.',
+      skill: 'accessibility-craft',
+    });
+  }
+
+  const penalty = findings.reduce((acc, f) => acc + (f.severity === 'block' ? 20 : 10), 0);
   const score = Math.max(0, 100 - penalty);
   const hasBlock = findings.some((f) => f.severity === 'block');
 
@@ -240,47 +381,94 @@ function runAudit(code) {
 
 export function AuditorView({ onOpenSkill }) {
   const [code, setCode] = useState(PRESETS[0].code);
+  const [fixedNotice, setFixedNotice] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const report = useMemo(() => runAudit(code), [code]);
 
+  const handleAutoFix = () => {
+    setCode((prev) => autoFixCode(prev));
+    setFixedNotice(true);
+    setTimeout(() => setFixedNotice(false), 2400);
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(code);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 1600);
+  };
+
   return (
     <div className="stack-lg">
+      <SectionGuide sectionKey="auditor" />
+
       <section className="surface-card">
         <div className="section-head">
           <div className="section-head-title">
-            <span className="icon-badge">
-              <IconShieldCheck size={18} />
-            </span>
+            <IconBadge tone="emerald" size="md">
+              <IconShieldCheck size={19} />
+            </IconBadge>
             <div>
-              <h2>ممیز زندهٔ کدهای حرکتی، چیدمان و فارسی‌سازی (Live Craft Auditor)</h2>
+              <h2>ممیز زنده و اصلاح‌گر خودکار کد (CSS / HTML / JSX)</h2>
               <p>
-                کد CSS، HTML یا JSX خود را وارد کنید تا مطابق قوانین سخت‌گیرانهٔ{' '}
-                <bdi>/review-animations</bdi>، <bdi>/rtl-and-i18n</bdi> و <bdi>/mobile-native</bdi> بررسی و
-                جدول استاندارد «قبل | بعد | چرایی» صادر شود.
+                کد خود را وارد کنید؛ خطاهای موبایل، فارسی‌سازی و حرکت را ببینید و با یک کلیک همه را خودکار اصلاح نمایید.
               </p>
             </div>
           </div>
-          <span className="skill-tag" dir="ltr">/review-animations</span>
+
+          <div className="detail-actions">
+            {report.findings.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-primary btn-with-icon"
+                onClick={handleAutoFix}
+              >
+                <IconWand size={16} />
+                <span>اصلاح خودکار ضدالگوها ✨</span>
+              </button>
+            )}
+            <button type="button" className="btn btn-with-icon" onClick={handleCopy}>
+              {copiedCode ? <IconCheck size={15} /> : <IconCopy size={15} />}
+              <span>{copiedCode ? 'کد کپی شد ✓' : 'کپی کد فعلی'}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="preset-bar">
-          {PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className="btn"
-              onClick={() => setCode(p.code)}
-            >
-              <IconCode size={15} />
-              <span>{p.label}</span>
-            </button>
-          ))}
+        {fixedNotice && (
+          <div className="autofix-toast">
+            <IconCheck size={16} />
+            <span>کد شما به صورت خودکار مطابق استانداردهای اسکیل‌پرو بازنویسی و بهینه شد!</span>
+          </div>
+        )}
+
+        <div className="glass-options-grid four-col">
+          {PRESETS.map((p) => {
+            const PIcon = p.Icon || IconCode;
+            const isCurrent = code === p.code;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                className="glass-option-card"
+                data-active={isCurrent}
+                onClick={() => setCode(p.code)}
+              >
+                <IconBadge tone={p.tone} size="sm">
+                  <PIcon size={17} />
+                </IconBadge>
+                <div className="glass-option-body">
+                  <strong>{p.label}</strong>
+                  <span>{p.sub}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
         <div className="auditor-grid">
           <div className="auditor-editor-pane">
             <label htmlFor="audit-code-input" className="field-label">
-              کد ورودی جهت ممیزی (CSS / HTML / JSX):
+              ویرایشگر کد ورودی:
             </label>
             <textarea
               id="audit-code-input"
@@ -301,15 +489,15 @@ export function AuditorView({ onOpenSkill }) {
                 <div>
                   <strong>
                     {report.verdict === 'approve'
-                      ? 'حکم نهایی: تایید شده (Approve) — منطبق بر استاندارد اسکیل‌پرو'
+                      ? 'تایید نهایی (Approve) — کد کاملاً استاندارد است'
                       : report.verdict === 'block'
-                      ? 'حکم نهایی: مسدود (Block) — دارای خطای شکنندهٔ حس رابط'
-                      : 'حکم نهایی: نیازمند پولیش پیش از انتشار'}
+                      ? 'مسدود (Block) — دارای خطاهای مهم تجربهٔ کاربری یا موبایل'
+                      : 'نیازمند پولیش — چند بهبود پیشنهادی وجود دارد'}
                   </strong>
                   <span>
                     {report.findings.length === 0
-                      ? 'هیچ ضدالگوی حرکتی، چیدمانی یا بومی‌سازی در این قطعه کد شناسایی نشد.'
-                      : `${toFaNum(report.findings.length)} مورد مغایرت با استانداردهای مهندسی طراحی کشف شد.`}
+                      ? 'هیچ ضدالگویی در این قطعه کد یافت نشد.'
+                      : `${toFaNum(report.findings.length)} مورد قابل بهبود شناسایی شد (می‌توانید دکمهٔ اصلاح خودکار را بزنید).`}
                   </span>
                 </div>
               </div>
@@ -320,38 +508,32 @@ export function AuditorView({ onOpenSkill }) {
             </div>
 
             {report.findings.length > 0 && (
-              <div className="md-table-wrap">
-                <table className="md-table">
-                  <thead>
-                    <tr>
-                      <th>قبل (ضدالگو)</th>
-                      <th>بعد (استاندارد اسکیل‌پرو)</th>
-                      <th>چرایی فنی و مهارت مرجع</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {report.findings.map((f, idx) => (
-                      <tr key={idx}>
-                        <td>
-                          <code dir="ltr">{f.before}</code>
-                        </td>
-                        <td>
-                          <code dir="ltr">{f.after}</code>
-                        </td>
-                        <td>
-                          <div>{f.why}</div>
-                          <button
-                            type="button"
-                            className="inline-skill-link"
-                            onClick={() => onOpenSkill(f.skill)}
-                          >
-                            مشاهدهٔ مهارت /{f.skill} ←
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="findings-cards-list">
+                {report.findings.map((f, idx) => (
+                  <div key={idx} className="finding-card" data-sev={f.severity}>
+                    <div className="finding-pair">
+                      <div className="finding-box bad">
+                        <small>ضدالگوی فعلی</small>
+                        <code dir="ltr">{f.before}</code>
+                      </div>
+                      <div className="finding-box good">
+                        <small>استاندارد جایگزین</small>
+                        <code dir="ltr">{f.after}</code>
+                      </div>
+                    </div>
+                    <div className="finding-foot">
+                      <p>{f.why}</p>
+                      <button
+                        type="button"
+                        className="inline-skill-link"
+                        dir="ltr"
+                        onClick={() => onOpenSkill(f.skill)}
+                      >
+                        /{f.skill} ←
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </div>
