@@ -1,0 +1,15 @@
+{
+  "name": "skill-pro",
+  "description": "Skill-pro marketplace: Expanded design-engineering skills for designers and engineers.",
+  "owner": {
+    "name": "rahmaniho",
+    "url": "https://github.com/rahmaniho/Skill-pro"
+  },
+  "plugins": [
+    {
+      "name": "skill-pro",
+      "source": "./",
+      "description": "Design-engineering skills for AI agents — animation, motion, gestures, typography, surfaces & dark mode, optical layout, RTL/i18n, forms, accessibility, Expo, and SwiftUI."
+    }
+  ]
+}

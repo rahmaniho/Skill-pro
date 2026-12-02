@@ -1,0 +1,25 @@
+{
+  "name": "skill-pro",
+  "description": "Skill-pro: Design-engineering skills for AI agents — motion, typography, surfaces, dark mode, optical layout, RTL/i18n, forms, accessibility, Web/Expo/SwiftUI, and adversarial UI testing.",
+  "author": {
+    "name": "Skill-pro (built on Emil Kowalski's skills)",
+    "url": "https://github.com/rahmaniho/Skill-pro"
+  },
+  "homepage": "https://github.com/rahmaniho/Skill-pro",
+  "repository": "https://github.com/rahmaniho/Skill-pro",
+  "license": "MIT",
+  "keywords": [
+    "skill-pro",
+    "agent-skills",
+    "design-engineering",
+    "animation",
+    "motion",
+    "ui",
+    "typography",
+    "rtl",
+    "accessibility",
+    "swiftui",
+    "expo"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
