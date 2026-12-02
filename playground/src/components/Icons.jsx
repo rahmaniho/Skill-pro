@@ -376,6 +376,124 @@ export function IconTerminal({ size, className }) {
   );
 }
 
+export function IconTemplate({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="3.5" width="18" height="17" rx="3" />
+      <path d="M3 9h18" />
+      <path d="M9.5 9v11.5" />
+    </svg>
+  );
+}
+
+export function IconDesktop({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="2.5" y="4" width="19" height="12.5" rx="2.2" />
+      <path d="M8.5 20h7" />
+      <path d="M12 16.5V20" />
+    </svg>
+  );
+}
+
+export function IconTablet({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+      <path d="M11 18.2h2" />
+    </svg>
+  );
+}
+
+export function IconMaximize({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M8 3.5H5.5a2 2 0 0 0-2 2V8" />
+      <path d="M16 3.5h2.5a2 2 0 0 1 2 2V8" />
+      <path d="M8 20.5H5.5a2 2 0 0 1-2-2V16" />
+      <path d="M16 20.5h2.5a2 2 0 0 0 2-2V16" />
+    </svg>
+  );
+}
+
+export function IconPalette({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 3a9 9 0 1 0 0 18h1.4a2.4 2.4 0 0 0 1.8-4 2 2 0 0 1 1.5-3.3H18a3 3 0 0 0 3-3A7.8 7.8 0 0 0 12 3Z" />
+      <circle cx="8" cy="10" r="1" fill="currentColor" />
+      <circle cx="11.5" cy="7.5" r="1" fill="currentColor" />
+      <circle cx="15.5" cy="9.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconSliders({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 6h9M17 6h3" />
+      <circle cx="15" cy="6" r="2" />
+      <path d="M4 12h3M11 12h9" />
+      <circle cx="9" cy="12" r="2" />
+      <path d="M4 18h11M19 18h1" />
+      <circle cx="17" cy="18" r="2" />
+    </svg>
+  );
+}
+
+export function IconCart({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M3.5 5h2.2l1.8 9.2a1.8 1.8 0 0 0 1.8 1.4h7.4a1.8 1.8 0 0 0 1.7-1.3L20 7.5H6.3" />
+      <circle cx="9.5" cy="19" r="1.4" />
+      <circle cx="16.5" cy="19" r="1.4" />
+    </svg>
+  );
+}
+
+export function IconSend({ size, className }) {
+  return (
+    <svg {...baseProps(size, className, true)}>
+      <path d="m21 3-9.5 18-2.8-7.7L1 10.5 21 3Z" />
+      <path d="m21 3-12.3 10.3" />
+    </svg>
+  );
+}
+
+export function IconPlus({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function IconMessage({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.8V16H6.5A2.5 2.5 0 0 1 4 13.5v-8Z" />
+    </svg>
+  );
+}
+
+export function IconKanban({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3.5" y="4" width="4.5" height="14" rx="1.4" />
+      <rect x="9.75" y="4" width="4.5" height="10" rx="1.4" />
+      <rect x="16" y="4" width="4.5" height="16" rx="1.4" />
+    </svg>
+  );
+}
+
+export function IconLock({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
 export function getSkillIconComponent(skillName) {
   switch (skillName) {
     case 'ask-emil':
