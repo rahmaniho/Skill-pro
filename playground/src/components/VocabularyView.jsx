@@ -125,7 +125,14 @@ export function VocabularyView({ vocabulary, initialTerm, onOpenSkill }) {
                 </p>
               </div>
             </div>
-            <span className="skill-tag" dir="ltr">/motion-vocabulary</span>
+            <button
+              type="button"
+              className="skill-tag skill-tag-btn"
+              dir="ltr"
+              onClick={() => onOpenSkill('animation-vocabulary')}
+            >
+              /animation-vocabulary
+            </button>
           </div>
 
           <div className="vocab-toolbar">

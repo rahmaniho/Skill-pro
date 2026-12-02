@@ -20,6 +20,7 @@ import {
   IconPrism,
   IconCompass,
   IconVocabulary,
+  IconAccessibility,
 } from './components/Icons.jsx';
 import { SectionGuide } from './components/SectionGuide.jsx';
 import { TemplateStudioView } from './components/TemplateStudioView.jsx';
@@ -95,6 +96,7 @@ const NAV_ITEMS = [
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [aura, setAura] = useState('aurora');
+  const [reducedTransparency, setReducedTransparency] = useState(false);
   const [dir, setDir] = useState('rtl');
   const [activeNav, setActiveNav] = useState('studio');
   const [labsSubTab, setLabsSubTab] = useState('labs');
@@ -103,14 +105,23 @@ export default function App() {
   const [focusedVocab, setFocusedVocab] = useState('');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimerRef = useRef(null);
   const searchBtnRef = useRef(null);
+
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(''), 2400);
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.aura = aura;
+    document.documentElement.dataset.reducedTransparency = reducedTransparency ? 'true' : 'false';
     document.documentElement.dir = dir;
     document.documentElement.lang = dir === 'rtl' ? 'fa' : 'en';
-  }, [theme, aura, dir]);
+  }, [theme, aura, reducedTransparency, dir]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -161,12 +172,15 @@ export default function App() {
   const copyInstallCli = () => {
     navigator.clipboard?.writeText(INSTALL_CLI);
     setCopiedCli(true);
+    showToast('دستور نصب npx skills در کلیپ‌بورد کپی شد');
     setTimeout(() => setCopiedCli(false), 1800);
   };
 
   const cycleAura = () => {
     const idx = GLASS_AURAS.findIndex((a) => a.id === aura);
-    setAura(GLASS_AURAS[(idx + 1) % GLASS_AURAS.length].id);
+    const next = GLASS_AURAS[(idx + 1) % GLASS_AURAS.length];
+    setAura(next.id);
+    showToast(`فضای نوری شیشه: ${next.label}`);
   };
 
   const activeAuraObj = GLASS_AURAS.find((a) => a.id === aura) || GLASS_AURAS[0];
@@ -312,13 +326,32 @@ export default function App() {
                   type="button"
                   className="aura-chip-btn"
                   data-active={aura === item.id}
-                  onClick={() => setAura(item.id)}
+                  onClick={() => {
+                    setAura(item.id);
+                    showToast(`فضای نوری شیشه: ${item.label}`);
+                  }}
                 >
                   <span className="aura-dot" style={{ background: item.swatch }} />
                   <span>{item.label}</span>
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              className="btn btn-sm btn-with-icon"
+              data-active={reducedTransparency}
+              onClick={() => {
+                setReducedTransparency((r) => {
+                  const next = !r;
+                  showToast(next ? 'حالت کاهش شفافیت (دسترس‌پذیری) فعال شد' : 'حالت شیشهٔ مات استاندارد فعال شد');
+                  return next;
+                });
+              }}
+              title="شبیه‌ساز prefers-reduced-transparency مطابق مهارت /accessibility-craft"
+            >
+              <IconAccessibility size={14} />
+              <span>{reducedTransparency ? 'شفافیت کاهش‌یافته: فعال ✓' : 'تست کاهش شفافیت (A11y)'}</span>
+            </button>
           </div>
 
           <div className="sidebar-mini-card">
@@ -458,10 +491,21 @@ export default function App() {
           {activeNav === 'install' && (
             <div className="stack-lg">
               <SectionGuide sectionKey="install" />
-              <InstallView catalog={catalog} />
+              <InstallView catalog={catalog} onNotify={showToast} />
             </div>
           )}
         </main>
+      </div>
+
+      {/* Sonner-Inspired Tactile Frosted Glass Toast (/ask-sonner) */}
+      <div
+        className="glass-sonner-toast"
+        role="status"
+        aria-live="polite"
+        data-open={Boolean(toastMsg)}
+      >
+        <IconCheck size={15} />
+        <span>{toastMsg}</span>
       </div>
 
       {/* Floating Frosted Glass Mobile Bottom Dock */}

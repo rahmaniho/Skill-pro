@@ -4558,6 +4558,177 @@ html[data-theme='light'] {
   }
 }
 
+/* ==========================================================================
+   28-Skill Full Engineering Compliance Layer
+   (/accessibility-craft · /typography-craft · /mobile-native · /ask-sonner)
+   ========================================================================== */
+
+/* Typography Craft: Balanced headings, 65ch prose measure & tabular numerals */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] p,
+html[dir='rtl'] button {
+  letter-spacing: 0;
+}
+.section-head p,
+.hero-banner p,
+.detail-summary,
+.section-guide-what {
+  max-width: 68ch;
+}
+.metric-num,
+.score-ring,
+.slider-control span,
+.slider-field span,
+.cat-pill,
+.step-num,
+.checklist-progress-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-Native Touch Feel: No tap flash, no accidental label selection on tap */
+.btn,
+.seg-btn,
+.chip-btn,
+.sidebar-item,
+.mobile-tab-btn,
+.glass-option-card,
+.template-select-card,
+.scenario-card,
+.pipeline-step-card {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Accessibility Craft: Double-Ring High-Contrast :focus-visible Indicator */
+.btn:focus-visible,
+.seg-btn:focus-visible,
+.chip-btn:focus-visible,
+.sidebar-item:focus-visible,
+.mobile-tab-btn:focus-visible,
+.glass-option-card:focus-visible,
+.template-select-card:focus-visible,
+.skill-list-item:focus-visible,
+.scenario-card:focus-visible,
+.pipeline-step-card:focus-visible,
+.section-guide-header:focus-visible,
+.cmd-trigger-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-canvas),
+    0 0 0 4px var(--accent);
+}
+
+/* Sonner-Inspired Compositor-Only Frosted Glass Toast (/ask-sonner) */
+.glass-sonner-toast {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-start: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--glass-surface-elevated);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--success) 42%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 16px 36px -8px rgba(2, 6, 23, 0.5);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition:
+    opacity 190ms var(--ease-out),
+    transform 190ms var(--ease-out);
+}
+.glass-sonner-toast svg {
+  color: var(--success);
+  flex-shrink: 0;
+}
+.glass-sonner-toast[data-open='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (max-width: 960px) {
+  .glass-sonner-toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    inset-inline: 16px;
+    justify-content: center;
+  }
+}
+
+/* Sensory Triad Part 1: Reduced Transparency (OS Setting OR Live App Toggle) */
+html[data-reduced-transparency='true'] {
+  --glass-surface: #111622;
+  --glass-surface-elevated: #171e2e;
+  --glass-border: rgba(255, 255, 255, 0.22);
+}
+html[data-theme='light'][data-reduced-transparency='true'] {
+  --glass-surface: #ffffff;
+  --glass-surface-elevated: #f1f5f9;
+  --glass-border: rgba(15, 23, 42, 0.22);
+}
+html[data-reduced-transparency='true'] .software-topbar,
+html[data-reduced-transparency='true'] .software-sidebar,
+html[data-reduced-transparency='true'] .surface-card,
+html[data-reduced-transparency='true'] .section-guide-card,
+html[data-reduced-transparency='true'] .glass-option-card,
+html[data-reduced-transparency='true'] .mobile-bottom-nav,
+html[data-reduced-transparency='true'] .cmd-dialog {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-reduced-transparency='true'] .glass-aurora-canvas {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-surface: #111622;
+    --glass-surface-elevated: #171e2e;
+    --glass-border: rgba(255, 255, 255, 0.22);
+  }
+  html[data-theme='light'] {
+    --glass-surface: #ffffff;
+    --glass-surface-elevated: #f1f5f9;
+    --glass-border: rgba(15, 23, 42, 0.22);
+  }
+  .software-topbar,
+  .software-sidebar,
+  .surface-card,
+  .section-guide-card,
+  .glass-option-card,
+  .mobile-bottom-nav,
+  .cmd-dialog {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Sensory Triad Part 2: Increased Contrast & Forced Colors */
+@media (prefers-contrast: more) {
+  :root {
+    --glass-border: rgba(255, 255, 255, 0.42);
+  }
+  html[data-theme='light'] {
+    --glass-border: rgba(15, 23, 42, 0.45);
+  }
+}
+
+/* Sensory Triad Part 3: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -4569,7 +4740,9 @@ html[data-theme='light'] {
   .bad-popover,
   .btn,
   .nav-tab,
-  .proto-card {
+  .proto-card,
+  .glass-option-card,
+  .glass-sonner-toast {
     transition-property: opacity, background-color, border-color;
     transform: none !important;
   }

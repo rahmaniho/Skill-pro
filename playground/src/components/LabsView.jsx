@@ -296,9 +296,9 @@ export function LabsView({ onOpenSkill }) {
             type="button"
             className="skill-tag skill-tag-btn"
             dir="ltr"
-            onClick={() => onOpenSkill('polish')}
+            onClick={() => onOpenSkill('layout-and-optical-alignment')}
           >
-            /polish
+            /layout-and-optical-alignment
           </button>
         </div>
 
@@ -486,9 +486,9 @@ export function LabsView({ onOpenSkill }) {
             type="button"
             className="skill-tag skill-tag-btn"
             dir="ltr"
-            onClick={() => onOpenSkill('forms-and-inputs')}
+            onClick={() => onOpenSkill('forms-and-states')}
           >
-            /forms-and-inputs
+            /forms-and-states
           </button>
         </div>
 
@@ -701,9 +701,9 @@ export function LabsView({ onOpenSkill }) {
             type="button"
             className="skill-tag skill-tag-btn"
             dir="ltr"
-            onClick={() => onOpenSkill('dark-mode-and-theming')}
+            onClick={() => onOpenSkill('surfaces-and-dark-mode')}
           >
-            /dark-mode-and-theming
+            /surfaces-and-dark-mode
           </button>
         </div>
 

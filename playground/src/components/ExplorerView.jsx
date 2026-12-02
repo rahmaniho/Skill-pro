@@ -10,16 +10,10 @@ import {
   IconCode,
   IconArrowForward,
   getSkillIconComponent,
+  getSkillTone,
 } from './Icons.jsx';
 
 const CATEGORIES = ['all', 'new', 'motion', 'craft', 'workflow', 'platform'];
-
-const CAT_TONE = {
-  motion: 'violet',
-  craft: 'indigo',
-  workflow: 'amber',
-  platform: 'cyan',
-};
 
 export function ExplorerView({ skills, initialSkillName }) {
   const [query, setQuery] = useState('');
@@ -129,7 +123,7 @@ export function ExplorerView({ skills, initialSkillName }) {
           {filtered.map((s) => {
             const fa = SKILLS_FA[s.name] || {};
             const IconComp = getSkillIconComponent(s.name);
-            const tone = CAT_TONE[s.category] || 'indigo';
+            const tone = getSkillTone(s.name);
             return (
               <button
                 key={s.name}
@@ -184,7 +178,7 @@ export function ExplorerView({ skills, initialSkillName }) {
               </div>
               <h2 className="detail-h2">
                 {SelectedIcon && (
-                  <IconBadge tone={CAT_TONE[selected.category] || 'indigo'} size="md">
+                  <IconBadge tone={getSkillTone(selected.name)} size="md">
                     <SelectedIcon size={20} />
                   </IconBadge>
                 )}

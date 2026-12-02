@@ -686,48 +686,144 @@ export function IconStar({ size, className }) {
   );
 }
 
+export function IconBell({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M6 9.5a6 6 0 0 1 12 0c0 4.5 1.8 6.2 2.2 6.8H3.8C4.2 15.7 6 14 6 9.5Z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M10 19.5a2.2 2.2 0 0 0 4 0" />
+    </svg>
+  );
+}
+
+export function IconHand({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M8.5 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-4a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.2 4.5l-2.3-2.6a1.5 1.5 0 0 1 2.2-2l2.3 1.6V11Z" fill="currentColor" fillOpacity="0.16" />
+    </svg>
+  );
+}
+
+export function IconPackage({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <polygon points="12 2.8 20.5 7.5 12 12.2 3.5 7.5 12 2.8" fill="currentColor" fillOpacity="0.22" />
+      <path d="M3.5 7.5v9L12 21.2l8.5-4.7v-9" />
+      <path d="M12 12.2v9" />
+    </svg>
+  );
+}
+
+export function IconMinusCircle({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.16" />
+      <path d="M8 12h8" />
+    </svg>
+  );
+}
+
+export function IconChoreo({ size, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4" width="10" height="4.5" rx="1.6" fill="currentColor" fillOpacity="0.24" />
+      <rect x="7" y="9.8" width="10" height="4.5" rx="1.6" fill="currentColor" fillOpacity="0.16" />
+      <rect x="11" y="15.5" width="10" height="4.5" rx="1.6" />
+    </svg>
+  );
+}
+
 export function getSkillIconComponent(skillName) {
   switch (skillName) {
-    case 'ask-emil':
-      return IconCompass;
-    case 'learn-taste':
-    case 'emil-design-eng':
-    case 'polish':
-      return IconSparkles;
-    case 'design-system-tokens':
-    case 'dark-mode-and-theming':
-      return IconLayers;
-    case 'layout':
-    case 'prototype':
-      return IconLayout;
-    case 'rtl-and-i18n':
-      return IconRtl;
-    case 'forms-and-inputs':
-    case 'buttons':
-      return IconForm;
     case 'accessibility-craft':
       return IconAccessibility;
-    case 'mobile-native':
+    case 'animate':
+      return IconMotion;
     case 'animate-expo':
       return IconSmartphone;
-    case 'write-swift':
     case 'animate-swiftui':
       return IconSwift;
     case 'animation-performance':
-    case 'data-viz-and-dashboards':
       return IconGauge;
+    case 'animation-vocabulary':
+      return IconVocabulary;
+    case 'apple-design':
+      return IconPrism;
+    case 'ask-emil':
+      return IconCompass;
+    case 'ask-sonner':
+      return IconBell;
     case 'break-ui':
       return IconBug;
-    case 'review-animations':
-    case 'review-ui':
+    case 'choreograph':
+      return IconChoreo;
+    case 'emil-design-eng':
+      return IconSparkles;
+    case 'find-animation-opportunities':
+      return IconEye;
+    case 'forms-and-states':
+      return IconForm;
+    case 'gestures':
+      return IconHand;
     case 'improve-animations':
-    case 'simplify':
+      return IconWand;
+    case 'layout-and-optical-alignment':
+      return IconLayout;
+    case 'learn-taste':
+      return IconStar;
+    case 'mobile-native':
+      return IconSmartphone;
+    case 'modern-web-motion':
+      return IconZap;
+    case 'pick-ui-library':
+      return IconPackage;
+    case 'prototype':
+      return IconGrid;
+    case 'remove-animations':
+      return IconMinusCircle;
+    case 'review-animations':
       return IconShieldCheck;
-    case 'motion-vocabulary':
-      return IconVocabulary;
-    case 'command-menus':
-      return IconCommand;
+    case 'rtl-and-i18n':
+      return IconRtl;
+    case 'surfaces-and-dark-mode':
+      return IconLayers;
+    case 'typography-craft':
+      return IconType;
+    case 'write-swift':
+      return IconCode;
     default:
-      return IconMotion;
+      return IconSparkles;
+  }
+}
+
+export function getSkillTone(skillName) {
+  switch (skillName) {
+    case 'accessibility-craft':
+    case 'review-animations':
+    case 'forms-and-states':
+    case 'rtl-and-i18n':
+      return 'emerald';
+    case 'surfaces-and-dark-mode':
+    case 'apple-design':
+    case 'modern-web-motion':
+    case 'mobile-native':
+    case 'animate-expo':
+      return 'cyan';
+    case 'animate':
+    case 'choreograph':
+    case 'gestures':
+    case 'improve-animations':
+    case 'find-animation-opportunities':
+      return 'violet';
+    case 'break-ui':
+    case 'animation-vocabulary':
+    case 'learn-taste':
+    case 'ask-sonner':
+      return 'amber';
+    case 'remove-animations':
+    case 'animate-swiftui':
+    case 'write-swift':
+      return 'rose';
+    default:
+      return 'indigo';
   }
 }

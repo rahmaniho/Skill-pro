@@ -11,7 +11,9 @@ import {
   IconSparkles,
   IconCode,
   IconSmartphone,
+  IconMotion,
   getSkillIconComponent,
+  getSkillTone,
 } from './Icons.jsx';
 
 const AGENT_TARGETS = [
@@ -21,7 +23,7 @@ const AGENT_TARGETS = [
     Icon: IconSparkles,
     title: 'Claude Code و Skills CLI',
     badge: 'پلاگین بومی ۲۸ مهارت',
-    desc: 'نصب مستقیم تمام ۲۸ مهارت به‌صورت اسلش‌کامند (مانند /animate، /polish و /rtl-and-i18n).',
+    desc: 'نصب مستقیم تمام ۲۸ مهارت به‌صورت اسلش‌کامند (مانند /animate، /layout-and-optical-alignment و /rtl-and-i18n).',
     code: `# نصب کامل بستهٔ اسکیل‌پرو
 npx skills add https://github.com/rahmaniho/Skill-pro
 
@@ -95,24 +97,27 @@ const FORMAT_OPTIONS = [
   },
 ];
 
-export function InstallView({ catalog }) {
+export function InstallView({ catalog, onNotify }) {
   const [copiedId, setCopiedId] = useState(null);
   const [selectedSkills, setSelectedSkills] = useState(() => [
     'emil-design-eng',
     'animate',
-    'polish',
+    'layout-and-optical-alignment',
     'rtl-and-i18n',
-    'dark-mode-and-theming',
-    'forms-and-inputs',
+    'surfaces-and-dark-mode',
+    'forms-and-states',
+    'typography-craft',
     'accessibility-craft',
     'mobile-native',
   ]);
   const [exportFormat, setExportFormat] = useState('agents-md');
+  const [detailLevel, setDetailLevel] = useState('full'); // 'full' | 'concise'
   const [copiedCustom, setCopiedCustom] = useState(false);
 
   const copySnippet = (id, text) => {
     navigator.clipboard?.writeText(text);
     setCopiedId(id);
+    onNotify?.('دستور نصب در کلیپ‌بورد کپی شد');
     setTimeout(() => setCopiedId(null), 1600);
   };
 
@@ -129,21 +134,33 @@ export function InstallView({ catalog }) {
     setSelectedSkills([
       'emil-design-eng',
       'animate',
-      'polish',
+      'layout-and-optical-alignment',
       'rtl-and-i18n',
-      'dark-mode-and-theming',
-      'forms-and-inputs',
+      'surfaces-and-dark-mode',
+      'forms-and-states',
+      'typography-craft',
       'accessibility-craft',
       'mobile-native',
     ]);
   const selectMobileAppsPreset = () =>
     setSelectedSkills([
+      'apple-design',
       'mobile-native',
+      'gestures',
       'animate-expo',
       'animate-swiftui',
       'write-swift',
-      'buttons',
       'accessibility-craft',
+    ]);
+  const selectMotionPreset = () =>
+    setSelectedSkills([
+      'animate',
+      'choreograph',
+      'animation-performance',
+      'modern-web-motion',
+      'review-animations',
+      'remove-animations',
+      'improve-animations',
     ]);
 
   const buildCustomBundle = () => {
@@ -162,10 +179,10 @@ export function InstallView({ catalog }) {
       '## Core Tokens & Glassmorphism Standards',
       '- `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` (150–250ms, max 300ms for UI)',
       '- `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`',
-      '- Frosted glass surfaces: `backdrop-filter: blur(20px) saturate(170%)`, 1px specular border, WCAG AA contrast.',
-      '- Compositor-only motion (`transform`, `opacity`), `scale(0.95)` floor, `animation-fill-mode: backwards`, logical RTL properties, and `prefers-reduced-motion` support.',
+      '- Frosted glass surfaces: `backdrop-filter: blur(20px) saturate(170%)`, `-webkit-backdrop-filter`, 1px specular border, WCAG AA contrast, and `@media (prefers-reduced-transparency: reduce)` opaque fallback.',
+      '- Compositor-only motion (`transform`, `opacity`), `scale(0.95)` floor, `animation-fill-mode: backwards`, concentric radii (`R_outer = R_inner + padding`), `tabular-nums`, logical RTL properties, and `prefers-reduced-motion` support.',
       '',
-      '## Selected Skills & Rules',
+      '## Selected Skills & Actionable Rules',
       '',
     ];
 
@@ -173,10 +190,21 @@ export function InstallView({ catalog }) {
       const fa = SKILLS_FA[s.name];
       lines.push(`### /${s.name} — ${s.title}`);
       lines.push(s.description);
-      if (fa?.keyRulesFa) {
-        lines.push('');
-        for (const r of fa.keyRulesFa) {
-          lines.push(`- ${r}`);
+
+      if (detailLevel === 'full' && fa) {
+        if (fa.goldenRulesFa?.length) {
+          lines.push('');
+          lines.push('**قوانین طلایی اجرایی (Golden Rules):**');
+          for (const rule of fa.goldenRulesFa) {
+            lines.push(`- ${rule}`);
+          }
+        }
+        if (fa.neverShipFa?.length) {
+          lines.push('');
+          lines.push('**خط قرمزهای انتشار (Never Ship -> Ship Instead):**');
+          for (const [bad, good, why] of fa.neverShipFa) {
+            lines.push(`- ❌ هرگز: ${bad} ← ✅ استاندارد: ${good} (${why})`);
+          }
         }
       }
       lines.push('');
@@ -202,11 +230,13 @@ export function InstallView({ catalog }) {
     a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+    onNotify?.(`فایل ${filename} با ${toFaNum(selectedSkills.length)} مهارت دانلود شد`);
   };
 
   const copyCustomBundle = () => {
     navigator.clipboard?.writeText(bundleText);
     setCopiedCustom(true);
+    onNotify?.(`بستهٔ کامل ${toFaNum(selectedSkills.length)} مهارت در کلیپ‌بورد کپی شد`);
     setTimeout(() => setCopiedCustom(false), 1600);
   };
 
@@ -222,10 +252,28 @@ export function InstallView({ catalog }) {
             <div>
               <h2>سازندهٔ هوشمند بستهٔ سفارشی قوانین (Custom Rule-Pack Builder)</h2>
               <p>
-                فرمت خروجی و مهارت‌های موردنیاز پروژهٔ خود را انتخاب کنید تا فایل استاندارد بلافاصله تولید و آمادهٔ
-                دانلود شود ({toFaNum(selectedSkills.length)} مهارت انتخاب شده).
+                فرمت خروجی، سطح جزئیات و مهارت‌های موردنیاز پروژهٔ خود را انتخاب کنید تا فایل استاندارد همراه با قوانین طلایی و خط قرمزها تولید شود ({toFaNum(selectedSkills.length)} از {toFaNum(catalog.skills.length)} مهارت انتخاب شده).
               </p>
             </div>
+          </div>
+
+          <div className="segmented" aria-label="سطح جزئیات قوانین خروجی">
+            <button
+              type="button"
+              className="seg-btn"
+              data-active={detailLevel === 'full'}
+              onClick={() => setDetailLevel('full')}
+            >
+              کامل (همراه با قوانین طلایی و خط قرمزها)
+            </button>
+            <button
+              type="button"
+              className="seg-btn"
+              data-active={detailLevel === 'concise'}
+              onClick={() => setDetailLevel('concise')}
+            >
+              فشرده (خلاصهٔ انگلیسی)
+            </button>
           </div>
         </div>
 
@@ -257,29 +305,34 @@ export function InstallView({ catalog }) {
 
         {/* Step 2: Quick Preset Bundles */}
         <div className="controls-bar">
-          <span className="option-micro-lbl">بسته‌های آمادهٔ انتخاب سریع:</span>
+          <span className="option-micro-lbl">گام ۲ — بسته‌های آمادهٔ انتخاب سریع:</span>
           <button type="button" className="btn btn-sm btn-with-icon" onClick={selectPersianWebPreset}>
             <IconSparkles size={14} />
-            <span>بستهٔ وب فارسی و شیشه‌ای (۸ مهارت)</span>
+            <span>وب فارسی و شیشه‌ای (۹ مهارت)</span>
+          </button>
+          <button type="button" className="btn btn-sm btn-with-icon" onClick={selectMotionPreset}>
+            <IconMotion size={14} />
+            <span>مهندسی انیمیشن (۷ مهارت)</span>
           </button>
           <button type="button" className="btn btn-sm btn-with-icon" onClick={selectMobileAppsPreset}>
             <IconSmartphone size={14} />
-            <span>بستهٔ اپ موبایل (۶ مهارت)</span>
+            <span>اپ بومی موبایل (۷ مهارت)</span>
           </button>
           <button type="button" className="btn btn-sm" onClick={selectAll}>
-            هر ۲۸ مهارت کامل
+            انتخاب هر ۲۸ مهارت
           </button>
           <button type="button" className="btn btn-sm" onClick={selectNewOnly}>
-            ۸ مهارت اختصاصی اسکیل‌پرو
+            ۸ مهارت جدید اسکیل‌پرو
           </button>
         </div>
 
-        {/* Step 3: Skill Checkboxes with Glass Icons */}
+        {/* Step 3: Skill Checkboxes with Bespoke 3D Glass Icons */}
         <div className="builder-skills-grid">
           {catalog.skills.map((s) => {
             const checked = selectedSkills.includes(s.name);
             const fa = SKILLS_FA[s.name] || {};
             const SkillIcon = getSkillIconComponent(s.name);
+            const tone = getSkillTone(s.name);
             return (
               <label key={s.name} className="builder-check-card" data-checked={checked}>
                 <input
@@ -287,7 +340,7 @@ export function InstallView({ catalog }) {
                   checked={checked}
                   onChange={() => toggleSkill(s.name)}
                 />
-                <IconBadge tone={s.isSkillProAddition ? 'emerald' : 'indigo'} size="xs">
+                <IconBadge tone={tone} size="xs">
                   <SkillIcon size={14} />
                 </IconBadge>
                 <div className="builder-check-text">

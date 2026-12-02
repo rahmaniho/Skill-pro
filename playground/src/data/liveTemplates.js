@@ -25,9 +25,9 @@ export const LIVE_TEMPLATES = [
     badge: 'ویژه · Glassmorphism',
     usageHint:
       'صحنه‌های نوری («تمرکز عمیق»، «شفق قطبی» یا «نشست خلاق») را تغییر دهید، کلیدهای شیشه‌ای ماژول‌ها را روشن و خاموش کنید و شدت نور محیطی را با اسلایدر بسنجید.',
-    skillsUsed: ['dark-mode-and-theming', 'polish', 'animate', 'accessibility-craft'],
+    skillsUsed: ['surfaces-and-dark-mode', 'apple-design', 'layout-and-optical-alignment', 'accessibility-craft'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/dark-mode-and-theming، /polish و /accessibility-craft)، یک داشبورد مدرن به سبک Glassmorphism فارسی با پس‌زمینهٔ گوی‌های نوری (Aurora Mesh)، کارت‌های مات backdrop-filter: blur(20px) saturate(170%)، لبه‌های بازتابی ۱ پیکسلی و کنتراست خوانای استاندارد AA بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/surfaces-and-dark-mode، /apple-design، /layout-and-optical-alignment و /accessibility-craft)، یک داشبورد مدرن به سبک Glassmorphism فارسی با پس‌زمینهٔ گوی‌های نوری (Aurora Mesh)، کارت‌های مات backdrop-filter: blur(20px) saturate(170%)، لبه‌های بازتابی ۱ پیکسلی و پشتیبانی از prefers-reduced-transparency بساز.',
   },
   {
     id: 'fintech-dashboard',
@@ -37,9 +37,9 @@ export const LIVE_TEMPLATES = [
     badge: 'پرکاربرد',
     usageHint:
       'روی ستون‌های نمودار کلیک کنید، در جدول جستجو یا فیلتر انجام دهید و از فرم سمت چپ یک تراکنش جدید اضافه کنید تا جمع کل درجا به‌روز شود.',
-    skillsUsed: ['data-viz-and-dashboards', 'dark-mode-and-theming', 'rtl-and-i18n', 'forms-and-inputs'],
+    skillsUsed: ['typography-craft', 'surfaces-and-dark-mode', 'rtl-and-i18n', 'forms-and-states'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/data-viz-and-dashboards، /dark-mode-and-theming و /rtl-and-i18n)، یک داشبورد مدیریت مالی فارسی کاملاً موبایل‌فرندلی با کارت‌های KPI دارای tabular-nums، نمودار میله‌ای تعاملی، فیلتر تراکنش‌ها و فرم ثبت رکورد جدید بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/typography-craft، /surfaces-and-dark-mode، /rtl-and-i18n و /forms-and-states)، یک داشبورد مدیریت مالی فارسی کاملاً موبایل‌فرندلی با کارت‌های KPI دارای tabular-nums، نمودار میله‌ای تعاملی، فیلتر تراکنش‌ها و فرم ثبت رکورد جدید بساز.',
   },
   {
     id: 'ecommerce-store',
@@ -49,9 +49,9 @@ export const LIVE_TEMPLATES = [
     badge: 'فروشگاهی',
     usageHint:
       'روی «+ خرید» بزنید تا سبد کشویی باز شود؛ تعداد را کم‌وزیاد کنید و کد تخفیف آزمایشی PRO20 را وارد نمایید تا ۲۰٪ تخفیف در لحظه محاسبه شود.',
-    skillsUsed: ['animate', 'buttons', 'polish', 'mobile-native'],
+    skillsUsed: ['animate', 'gestures', 'layout-and-optical-alignment', 'mobile-native'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/animate، /buttons و /mobile-native)، یک فروشگاه آنلاین فارسی موبایل‌فرندلی با کارت‌های محصول هم‌مرکز، دکمه‌های دارای بازخورد scale(0.97)، سبد خرید کشویی نرم و سیستم کد تخفیف بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/animate، /gestures، /layout-and-optical-alignment و /mobile-native)، یک فروشگاه آنلاین فارسی موبایل‌فرندلی با کارت‌های محصول هم‌مرکز، دکمه‌های دارای بازخورد scale(0.97)، سبد خرید کشویی نرم و سیستم کد تخفیف بساز.',
   },
   {
     id: 'booking-system',
@@ -61,9 +61,9 @@ export const LIVE_TEMPLATES = [
     badge: 'جدید · خدماتی',
     usageHint:
       'نوع خدمت (مشاوره، ویزیت یا جلسهٔ فنی)، روز دلخواه و یکی از ساعت‌های آزاد را لمس کنید، نام خود را بنویسید و رسید آنی نوبت را دریافت نمایید.',
-    skillsUsed: ['forms-and-inputs', 'mobile-native', 'buttons', 'rtl-and-i18n'],
+    skillsUsed: ['forms-and-states', 'mobile-native', 'emil-design-eng', 'rtl-and-i18n'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-inputs و /mobile-native)، یک سامانهٔ نوبت‌دهی آنلاین فارسی و موبایل‌فرندلی با انتخاب سرویس، تقویم روزهای هفته، چیپ‌های ساعت آزاد با حداقل ابعاد لمسی ۴۴ پیکسل و صدور کد رهگیری بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-states، /mobile-native و /rtl-and-i18n)، یک سامانهٔ نوبت‌دهی آنلاین فارسی و موبایل‌فرندلی با انتخاب سرویس، تقویم روزهای هفته، چیپ‌های ساعت آزاد با حداقل ابعاد لمسی ۴۴ پیکسل و صدور کد رهگیری بساز.',
   },
   {
     id: 'smart-bio',
@@ -73,9 +73,9 @@ export const LIVE_TEMPLATES = [
     badge: 'جدید · موبایل',
     usageHint:
       'قاب نمایشگر را روی حالت «موبایل» بگذارید تا ببینید این قالب چطور مثل یک کارت ویزیت دیجیتال مدرن با تب‌بندی خدمات، نمونه کار و ثبت پیام فوری کار می‌کند.',
-    skillsUsed: ['mobile-native', 'polish', 'dark-mode-and-theming', 'layout'],
+    skillsUsed: ['mobile-native', 'layout-and-optical-alignment', 'surfaces-and-dark-mode', 'choreograph'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/mobile-native و /polish)، یک صفحهٔ لینک‌بیو و کارت ویزیت دیجیتال فارسی موبایل‌فرندلی با پروفایل تاییدشده، دکمه‌های اقدام سریع، تب نمونه کارها و فرم ارسال پیام مستقیم بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/mobile-native، /layout-and-optical-alignment و /surfaces-and-dark-mode)، یک صفحهٔ لینک‌بیو و کارت ویزیت دیجیتال فارسی موبایل‌فرندلی با پروفایل تاییدشده، دکمه‌های اقدام سریع، تب نمونه کارها و فرم ارسال پیام مستقیم بساز.',
   },
   {
     id: 'ai-workspace',
@@ -85,9 +85,9 @@ export const LIVE_TEMPLATES = [
     badge: 'هوش مصنوعی',
     usageHint:
       'یکی از چیپ‌های سوال آماده را لمس کنید یا پیام دلخواهتان را بفرستید تا دستیار هوشمند پاسخ فنی همراه با قطعه کد استاندارد تولید کند.',
-    skillsUsed: ['command-menus', 'layout', 'rtl-and-i18n', 'accessibility-craft'],
+    skillsUsed: ['remove-animations', 'layout-and-optical-alignment', 'rtl-and-i18n', 'accessibility-craft'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /command-menus و /rtl-and-i18n)، یک رابط چت هوش مصنوعی فارسی واکنش‌گرا با چیپ‌های پیشنهاد سریع، انتخابگر مدل و بلوک کد چپ‌به‌راست ایزوله بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/remove-animations، /layout-and-optical-alignment و /rtl-and-i18n)، یک رابط چت هوش مصنوعی فارسی واکنش‌گرا با چیپ‌های پیشنهاد سریع، انتخابگر مدل بدون انیمیشن مزاحم و بلوک کد چپ‌به‌راست ایزوله بساز.',
   },
   {
     id: 'kanban-board',
@@ -97,9 +97,9 @@ export const LIVE_TEMPLATES = [
     badge: 'بهره‌وری',
     usageHint:
       'یک وظیفهٔ جدید با اولویت فوری یا عادی ثبت کنید و با دکمهٔ پایین هر کارت، آن را بین ستون‌های «در صف»، «در حال اجرا» و «تکمیل‌شده» حرکت دهید.',
-    skillsUsed: ['layout', 'buttons', 'break-ui', 'animate'],
+    skillsUsed: ['layout-and-optical-alignment', 'gestures', 'break-ui', 'animate'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/layout، /buttons و /break-ui)، یک برد کانبان فارسی سه ستونه با قابلیت ثبت تسک، اولویت‌بندی و چیدمان مقاوم در برابر متون طولانی بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/layout-and-optical-alignment، /gestures و /break-ui)، یک برد کانبان فارسی سه ستونه با قابلیت ثبت تسک، اولویت‌بندی و چیدمان مقاوم در برابر متون طولانی بساز.',
   },
   {
     id: 'saas-landing',
@@ -109,9 +109,9 @@ export const LIVE_TEMPLATES = [
     badge: 'مارکتینگ',
     usageHint:
       'سوییچ «پرداخت ماهانه / سالانه» را تغییر دهید تا قیمت پلن‌ها با ۲۰٪ تخفیف به‌روز شود، سوالات متداول را باز کنید و فرم شروع رایگان را تست نمایید.',
-    skillsUsed: ['emil-design-eng', 'polish', 'forms-and-inputs', 'modern-web-motion'],
+    skillsUsed: ['emil-design-eng', 'typography-craft', 'forms-and-states', 'modern-web-motion'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/emil-design-eng، /polish و /forms-and-inputs)، یک لندینگ‌پیج فارسی استارتاپی موبایل‌فرندلی با سوییچ تعرفهٔ ماهانه/سالانه، آکاردئون سوالات متداول و فرم ثبت ایمیل بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/emil-design-eng، /typography-craft، /forms-and-states و /modern-web-motion)، یک لندینگ‌پیج فارسی استارتاپی موبایل‌فرندلی با سوییچ تعرفهٔ ماهانه/سالانه، آکاردئون سوالات متداول و فرم ثبت ایمیل بساز.',
   },
   {
     id: 'auth-otp',
@@ -121,9 +121,9 @@ export const LIVE_TEMPLATES = [
     badge: 'احراز هویت',
     usageHint:
       'شماره موبایل را تایید کنید تا وارد مرحلهٔ کد ۴ رقمی شوید؛ فیلد OTP با dir="ltr" و کیبورد عددی موبایل تنظیم شده تا در فارسی برعکس تایپ نشود.',
-    skillsUsed: ['forms-and-inputs', 'rtl-and-i18n', 'mobile-native', 'accessibility-craft'],
+    skillsUsed: ['forms-and-states', 'rtl-and-i18n', 'mobile-native', 'accessibility-craft'],
     aiPrompt:
-      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-inputs، /rtl-and-i18n و /mobile-native)، یک فرم ورود دو مرحله‌ای فارسی با فیلد موبایل ۱۶ پیکسلی (ضد زوم خودکار iOS) و کد تایید OTP چپ‌به‌راست بساز.',
+      'با استفاده از مهارت‌های اسکیل‌پرو (/forms-and-states، /rtl-and-i18n و /mobile-native)، یک فرم ورود دو مرحله‌ای فارسی با فیلد موبایل ۱۶ پیکسلی (ضد زوم خودکار iOS) و کد تایید OTP چپ‌به‌راست بساز.',
   },
 ];
 

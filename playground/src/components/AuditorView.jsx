@@ -11,6 +11,7 @@ import {
   IconCopy,
   IconAlertTriangle,
   IconSmartphone,
+  IconPrism,
 } from './Icons.jsx';
 
 const PRESETS = [
@@ -65,10 +66,22 @@ input {
 }`,
   },
   {
+    id: 'bad-glass',
+    tone: 'cyan',
+    Icon: IconPrism,
+    label: 'نمونه ۳: کارت شیشه‌ای ناقص (Glass)',
+    sub: 'تست نبود پیشوند سافاری و prefers-reduced-transparency',
+    code: `.glass-card {
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}`,
+  },
+  {
     id: 'clean-pro',
     tone: 'emerald',
     Icon: IconShieldCheck,
-    label: 'نمونه ۳: کد مرجع ۱۰۰٪ استاندارد',
+    label: 'نمونه ۴: کد مرجع ۱۰۰٪ استاندارد',
     sub: 'الگوی طلایی پاپ‌اور، 100dvh و کاهش حرکت',
     code: `.popover {
   transform-origin: var(--transform-origin);
@@ -155,7 +168,20 @@ function autoFixCode(src) {
     );
   }
 
-  // 11. Append prefers-reduced-motion if transform animation/transition exists without it
+  // 11. Add -webkit-backdrop-filter for Safari/iOS Glassmorphism
+  if (/(?<![-\w])backdrop-filter\s*:/i.test(out) && !/-webkit-backdrop-filter/i.test(out)) {
+    out = out.replace(
+      /(^[ \t]*)(backdrop-filter\s*:\s*([^;]+);)/gim,
+      '$1$2\n$1-webkit-backdrop-filter: $3;'
+    );
+  }
+
+  // 12. Append prefers-reduced-transparency fallback for Glassmorphism
+  if (/backdrop-filter\s*:/i.test(out) && !/prefers-reduced-transparency/i.test(out)) {
+    out += `\n\n@media (prefers-reduced-transparency: reduce) {\n  .glass-card {\n    background: #111622;\n    backdrop-filter: none;\n    -webkit-backdrop-filter: none;\n  }\n}`;
+  }
+
+  // 13. Append prefers-reduced-motion if transform animation/transition exists without it
   if (
     /(transition|@keyframes)/i.test(out) &&
     /transform|scale|translate/i.test(out) &&
@@ -322,6 +348,26 @@ function runAudit(code) {
     });
   }
 
+  if (/(?<![-\w])backdrop-filter\s*:/i.test(code) && !/-webkit-backdrop-filter/i.test(code)) {
+    findings.push({
+      severity: 'warn',
+      before: 'backdrop-filter بدون پیشوند -webkit-',
+      after: 'افزودن -webkit-backdrop-filter هم‌زمان با backdrop-filter',
+      why: 'نسخه‌هایی از سافاری و WebKit روی iOS بدون پیشوند -webkit- افکت شیشهٔ مات را رندر نمی‌کنند.',
+      skill: 'surfaces-and-dark-mode',
+    });
+  }
+
+  if (/backdrop-filter\s*:/i.test(code) && !/prefers-reduced-transparency/i.test(code)) {
+    findings.push({
+      severity: 'warn',
+      before: 'سطح شیشه‌ای بدون prefers-reduced-transparency',
+      after: '@media (prefers-reduced-transparency: reduce) { backdrop-filter: none; ... }',
+      why: 'کاربران دارای حساسیت بینایی در سیستم‌عامل گزینهٔ کاهش شفافیت را روشن می‌کنند و نیازمند پس‌زمینهٔ مات و پرکنتراست هستند.',
+      skill: 'accessibility-craft',
+    });
+  }
+
   const penalty = findings.reduce((acc, f) => acc + (f.severity === 'block' ? 20 : 10), 0);
   const score = Math.max(0, 100 - penalty);
   const hasBlock = findings.some((f) => f.severity === 'block');
@@ -395,7 +441,7 @@ export function AuditorView({ onOpenSkill }) {
           </div>
         )}
 
-        <div className="glass-options-grid three-col">
+        <div className="glass-options-grid four-col">
           {PRESETS.map((p) => {
             const PIcon = p.Icon || IconCode;
             const isCurrent = code === p.code;
